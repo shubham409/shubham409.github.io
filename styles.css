@@ -3,7 +3,6 @@
    ========================================================================== */
 :root {
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-serif: 'Instrument Serif', Georgia, serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --container: 1180px;
@@ -285,10 +284,11 @@ kbd {
   border-radius: 9px;
   border: 1px solid var(--accent-line);
   background: var(--accent-soft);
-  color: var(--ink);
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.02rem;
+  color: var(--accent-hi);
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
   line-height: 1;
 }
 
@@ -484,10 +484,10 @@ kbd {
 }
 
 .serif-italic {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: inherit;
+  letter-spacing: inherit;
 }
 
 /* ==========================================================================
@@ -516,12 +516,14 @@ kbd {
 }
 
 .hero__italic {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  color: var(--accent-hi);
-  letter-spacing: -0.02em;
-  padding-inline: 0.04em;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 800;
+  background: linear-gradient(120deg, var(--accent-hi) 10%, var(--cyan) 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: -0.04em;
 }
 
 .hero__subgrid {
@@ -751,11 +753,13 @@ kbd {
 }
 
 .impact-stat__num {
-  font-family: var(--font-serif);
-  font-size: clamp(2rem, 3.2vw, 2.7rem);
-  line-height: 1;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.85rem, 2.8vw, 2.35rem);
+  line-height: 1.05;
   color: var(--ink);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.04em;
 }
 
 .impact-stat__label {
@@ -805,7 +809,7 @@ kbd {
 }
 
 .section__title .serif-italic {
-  font-size: 1.08em;
+  font-size: 1em;
   color: var(--accent-hi);
 }
 
@@ -883,9 +887,12 @@ kbd {
 .bento-card__bigmetric {
   margin-top: auto;
   margin-bottom: 1rem;
-  font-family: var(--font-serif);
-  font-size: 2.85rem;
-  line-height: 1;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  font-size: 2.35rem;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
   color: var(--ink);
 }
 
@@ -926,7 +933,7 @@ kbd {
 .md-t1 { font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; letter-spacing: 0.06em; fill: var(--ink); }
 .md-t1--accent { fill: var(--accent-hi); }
 .md-t2 { font-family: var(--font-mono); font-size: 8.5px; fill: var(--ink-3); }
-.md-score { font-family: var(--font-serif); font-size: 16px; fill: var(--ink); font-style: italic; }
+.md-score { font-family: var(--font-sans); font-size: 13px; font-weight: 800; fill: var(--ink); letter-spacing: 0.04em; }
 
 /* ==========================================================================
    Interactive EXPLAIN ANALYZE SQL Lab
@@ -1157,9 +1164,9 @@ kbd {
 }
 
 .ledger__company {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.35rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1.08rem;
   color: var(--accent-hi);
   margin-bottom: 1.1rem;
 }
@@ -1447,7 +1454,7 @@ kbd {
 
 .contact-display .serif-italic {
   color: var(--accent-hi);
-  font-size: 1.08em;
+  font-size: 1em;
 }
 
 .contact-sub {
