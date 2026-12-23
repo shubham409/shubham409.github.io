@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shubham Kumar Mishra — Backend Software Developer</title>
+  <meta
+    name="description"
+    content="Portfolio of Shubham Kumar Mishra, Backend Software Developer with 4+ years of experience building scalable B2B SaaS systems, authentication flows, payment integrations, and high-performance PostgreSQL backends."
+  />
+  <meta property="og:title" content="Shubham Kumar Mishra — Backend Software Developer" />
+  <meta
+    property="og:description"
+    content="Backend developer specializing in Python, Django, DRF, PostgreSQL, Celery, SSO/WebAuthn, and distributed SaaS architecture serving 1M+ users."
+  />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2310b981' stroke-opacity='0.45' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='26' fill='%2310b981'%3ESK%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient grid backdrop -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--one" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--two" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a href="#top" class="brand" aria-label="Shubham Kumar Mishra Home">
+        <span class="brand__mark" aria-hidden="true">&lt;SKM/&gt;</span>
+        <span class="brand__name">Shubham<span class="brand__dot">.</span></span>
+      </a>
+
+      <nav class="nav" id="primary-nav" aria-label="Primary Navigation">
+        <a href="#impact" class="nav__link">Impact</a>
+        <a href="#experience" class="nav__link">Experience</a>
+        <a href="#systems" class="nav__link">Systems</a>
+        <a href="#skills" class="nav__link">Skills</a>
+        <a href="#credentials" class="nav__link">CP &amp; Education</a>
+        <a href="#contact" class="nav__link">Contact</a>
+      </nav>
+
+      <div class="header__actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="Toggle light and dark theme"
+          title="Toggle theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+          </svg>
+        </button>
+
+        <a href="#contact" class="btn btn--sm btn--primary header__cta">Hire Me</a>
+
+        <button
+          type="button"
+          class="icon-btn menu-toggle"
+          id="menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="status-pill reveal">
+            <span class="status-pill__dot" aria-hidden="true"></span>
+            <span>Open to Backend Engineering Roles · Delhi, India</span>
+          </div>
+
+          <h1 class="hero__title reveal">
+            Shubham Kumar Mishra
+          </h1>
+
+          <p class="hero__subtitle reveal">
+            Backend Software Developer architecting
+            <span class="text-gradient">scalable B2B SaaS systems</span>,
+            enterprise auth flows &amp; high-throughput data pipelines.
+          </p>
+
+          <p class="hero__desc reveal">
+            4+ years building production backends across Enpass Technologies and Leegality.
+            Specialized in Python, Django, PostgreSQL optimization, SSO/WebAuthn security,
+            payment &amp; CRM integrations, and async workflows serving
+            <strong>1M+ users</strong> and <strong>500+ enterprise businesses</strong>.
+          </p>
+
+          <div class="hero__actions reveal">
+            <a href="#experience" class="btn btn--primary">
+              <span>Explore Experience</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn--ghost">Get in Touch</a>
+          </div>
+
+          <div class="hero__socials reveal">
+            <a href="https://github.com/shubham409" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="GitHub profile">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.01c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+              </svg>
+              <span>GitHub</span>
+            </a>
+
+            <a href="https://linkedin.com/in/shubham409" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="LinkedIn profile">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+
+            <a href="https://leetcode.com/u/shubham_409" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="LeetCode profile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+              <span>LeetCode · 1600+</span>
+            </a>
+
+            <a href="https://codeforces.com/profile/shubham_409" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="Codeforces profile">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="3" y="10" width="4.5" height="10" rx="1.2"></rect>
+                <rect x="9.75" y="4" width="4.5" height="16" rx="1.2"></rect>
+                <rect x="16.5" y="13" width="4.5" height="7" rx="1.2"></rect>
+              </svg>
+              <span>Codeforces · 600+</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive Engineering Inspector Card -->
+        <div class="hero__terminal reveal">
+          <div class="terminal">
+            <div class="terminal__chrome">
+              <div class="terminal__dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="terminal__tabs" role="tablist" aria-label="Backend profile views">
+                <button type="button" class="terminal__tab is-active" role="tab" aria-selected="true" data-tab="profile">
+                  profile.json
+                </button>
+                <button type="button" class="terminal__tab" role="tab" aria-selected="false" data-tab="query">
+                  optimize.sql
+                </button>
+                <button type="button" class="terminal__tab" role="tab" aria-selected="false" data-tab="auth">
+                  auth_flow.py
+                </button>
+              </div>
+            </div>
+
+            <div class="terminal__body">
+              <div class="terminal__pane is-active" role="tabpanel" data-panel="profile">
+<pre><code><span class="tok-punc">{</span>
+  <span class="tok-key">"developer"</span>: <span class="tok-str">"Shubham Kumar Mishra"</span>,
+  <span class="tok-key">"role"</span>: <span class="tok-str">"Backend Software Developer"</span>,
+  <span class="tok-key">"experience"</span>: <span class="tok-str">"4+ years"</span>,
+  <span class="tok-key">"location"</span>: <span class="tok-str">"Delhi, India"</span>,
+  <span class="tok-key">"core_stack"</span>: [
+    <span class="tok-str">"Python"</span>, <span class="tok-str">"Django"</span>, <span class="tok-str">"DRF"</span>,
+    <span class="tok-str">"PostgreSQL"</span>, <span class="tok-str">"Redis"</span>, <span class="tok-str">"Celery"</span>
+  ],
+  <span class="tok-key">"specialties"</span>: [
+    <span class="tok-str">"SSO &amp; WebAuthn / Passkey"</span>,
+    <span class="tok-str">"B2B Billing &amp; CRM Sync"</span>,
+    <span class="tok-str">"DSPM &amp; Access Exposure"</span>,
+    <span class="tok-str">"SQL Query Optimization"</span>
+  ],
+  <span class="tok-key">"production_scale"</span>: <span class="tok-punc">{</span>
+    <span class="tok-key">"users"</span>: <span class="tok-str">"1M+"</span>,
+    <span class="tok-key">"enterprise_clients"</span>: <span class="tok-str">"500+"</span>,
+    <span class="tok-key">"status"</span>: <span class="tok-num">"200 OK"</span>
+  <span class="tok-punc">}</span>
+<span class="tok-punc">}</span></code></pre>
+              </div>
+
+              <div class="terminal__pane" role="tabpanel" data-panel="query" hidden>
+<pre><code><span class="tok-com">-- N+1 elimination &amp; composite indexing</span>
+<span class="tok-kw">EXPLAIN ANALYZE</span>
+<span class="tok-kw">SELECT</span> org.id,
+       <span class="tok-fn">COUNT</span>(usr.id) <span class="tok-kw">AS</span> active_users,
+       <span class="tok-fn">COUNT</span>(lic.id) <span class="tok-kw">AS</span> assigned_seats
+<span class="tok-kw">FROM</span> enterprise_org org
+<span class="tok-kw">LEFT JOIN</span> org_members usr
+  <span class="tok-kw">ON</span> usr.org_id = org.id <span class="tok-kw">AND</span> usr.is_active = <span class="tok-kw">true</span>
+<span class="tok-kw">LEFT JOIN</span> license_alloc lic
+  <span class="tok-kw">ON</span> lic.org_id = org.id
+<span class="tok-kw">GROUP BY</span> org.id;
+
+<span class="tok-com">-- Result: 4–10× reduction in DB query count</span>
+<span class="tok-com">-- Verified via Silk, Debug Toolbar &amp; Grafana</span>
+<span class="tok-com">-- Concurrency: SELECT ... FOR UPDATE + atomic()</span></code></pre>
+              </div>
+
+              <div class="terminal__pane" role="tabpanel" data-panel="auth" hidden>
+<pre><code><span class="tok-com"># Enterprise identity pipeline (5,000+ admins)</span>
+<span class="tok-kw">class</span> <span class="tok-fn">EnterpriseAuthService</span>:
+    providers = (
+        <span class="tok-str">"Okta (SAML2 / OAuth 2.0)"</span>,
+        <span class="tok-str">"Azure AD"</span>,
+        <span class="tok-str">"Google Workspace"</span>,
+    )
+
+    <span class="tok-kw">def</span> <span class="tok-fn">authenticate</span>(self, request):
+        identity = self.verify_sso_or_passkey(
+            request,
+            webauthn=<span class="tok-kw">True</span>,
+        )
+        <span class="tok-kw">with</span> transaction.atomic():
+            session = self.issue_jwt_pair(identity)
+            self.audit_log(identity, status=<span class="tok-str">"verified"</span>)
+        <span class="tok-kw">return</span> session</code></pre>
+              </div>
+            </div>
+
+            <div class="terminal__footer">
+              <span class="terminal__pill">
+                <span class="status-pill__dot" aria-hidden="true"></span>
+                Production Proven
+              </span>
+              <span class="terminal__meta">B.Tech CS · CGPA 9.1 · 800+ DSA Solved</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Impact Metrics Strip -->
+    <section class="section section--tight" id="impact" aria-label="Key production metrics">
+      <div class="container">
+        <div class="metrics-grid reveal">
+          <article class="metric-card">
+            <span class="metric-card__value" data-count="1" data-suffix="M+">1M+</span>
+            <span class="metric-card__label">Users Served</span>
+            <span class="metric-card__sub">Async workflows &amp; campaigns</span>
+          </article>
+          <article class="metric-card">
+            <span class="metric-card__value" data-count="500" data-suffix="+">500+</span>
+            <span class="metric-card__label">Enterprise Clients</span>
+            <span class="metric-card__sub">B2B SaaS &amp; CRM pipelines</span>
+          </article>
+          <article class="metric-card">
+            <span class="metric-card__value">4–10×</span>
+            <span class="metric-card__label">Fewer DB Queries</span>
+            <span class="metric-card__sub">Via EXPLAIN ANALYZE tuning</span>
+          </article>
+          <article class="metric-card">
+            <span class="metric-card__value">$50K+</span>
+            <span class="metric-card__label">Revenue Enabled</span>
+            <span class="metric-card__sub">Reseller Console launch</span>
+          </article>
+          <article class="metric-card">
+            <span class="metric-card__value" data-count="5000" data-suffix="+">5,000+</span>
+            <span class="metric-card__label">Enterprise Admins</span>
+            <span class="metric-card__sub">SSO, Passkey &amp; JWT auth</span>
+          </article>
+          <article class="metric-card">
+            <span class="metric-card__value" data-count="20" data-suffix="+">20+</span>
+            <span class="metric-card__label">Apps Migrated</span>
+            <span class="metric-card__sub">Django 2.2 → 4.2, 0 downtime</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <p class="eyebrow">Work Experience</p>
+            <h2 class="section__title">Building reliable backend systems end-to-end</h2>
+          </div>
+          <p class="section__lead">
+            From fintech Data Security Posture Management to high-ownership enterprise password management serving over a million users.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <!-- Leegality -->
+          <article class="exp-card reveal">
+            <div class="exp-card__aside">
+              <span class="exp-card__date">Jun 2026 – Aug 2026</span>
+              <span class="exp-card__duration">2+ months · Remote</span>
+              <div class="exp-card__badges">
+                <span class="tag tag--accent">DSPM</span>
+                <span class="tag">Fintech Security</span>
+              </div>
+            </div>
+
+            <div class="exp-card__content">
+              <div class="exp-card__header">
+                <div>
+                  <h3 class="exp-card__role">Software Development Engineer II</h3>
+                  <p class="exp-card__company">Leegality</p>
+                </div>
+                <span class="exp-pill">Security Engineering</span>
+              </div>
+
+              <ul class="exp-list">
+                <li>
+                  Built <strong>access exposure detection</strong> for a Data Security Posture Management (DSPM) product, analyzing permissions at the <strong>schema, table, and column level</strong> across fintech clients' databases to surface over-permissioned roles and users.
+                </li>
+                <li>
+                  Built <strong>background workers</strong> that compute access exposure and encryption gap scores at each level (column, table, schema) and aggregate them into a unified posture score per database.
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Enpass -->
+          <article class="exp-card exp-card--featured reveal">
+            <div class="exp-card__aside">
+              <span class="exp-card__date">Feb 2022 – Apr 2026</span>
+              <span class="exp-card__duration">4+ years · Delhi, India</span>
+              <div class="exp-card__badges">
+                <span class="tag tag--accent">B2B SaaS</span>
+                <span class="tag">1M+ Users</span>
+                <span class="tag">500+ Businesses</span>
+              </div>
+            </div>
+
+            <div class="exp-card__content">
+              <div class="exp-card__header">
+                <div>
+                  <h3 class="exp-card__role">Backend Developer</h3>
+                  <p class="exp-card__company">Enpass Technologies</p>
+                </div>
+                <span class="exp-pill">High-Ownership Team</span>
+              </div>
+
+              <div class="filter-bar" role="group" aria-label="Filter Enpass achievements by domain">
+                <button type="button" class="filter-chip is-active" data-filter="all">All (12)</button>
+                <button type="button" class="filter-chip" data-filter="architecture">Architecture</button>
+                <button type="button" class="filter-chip" data-filter="auth">Auth &amp; Security</button>
+                <button type="button" class="filter-chip" data-filter="integrations">Billing &amp; CRM</button>
+                <button type="button" class="filter-chip" data-filter="performance">Performance &amp; Async</button>
+              </div>
+
+              <ul class="exp-list" id="enpass-list">
+                <li data-category="architecture">
+                  Designed and led end-to-end development of the <strong>Reseller Console</strong> supporting 10–20 resellers to distribute Enpass enterprise licenses to corporate clients — directly contributing to <strong>$50K+ in subscription revenue</strong>.
+                </li>
+                <li data-category="auth">
+                  Implemented authentication flows including <strong>SSO (Okta, Azure AD, Google Workspace)</strong>, <strong>Passkey (WebAuthn)</strong>, and JWT-based session management — delivering secure, scalable access control for <strong>5,000+ enterprise admins</strong>.
+                </li>
+                <li data-category="integrations">
+                  Onboarded <strong>Paddle</strong> as the B2B payment gateway, enabling automated billing workflows and subscription management for enterprise customers.
+                </li>
+                <li data-category="integrations">
+                  Designed CRM integrations with <strong>Pipedrive, HubSpot, and ChartMogul</strong> — synchronizing data across <strong>500+ business clients</strong> and <strong>10,000+ financial records</strong> for actionable sales and revenue visibility.
+                </li>
+                <li data-category="performance">
+                  Led the <strong>Django 2.2 to 4.2 migration</strong> across <strong>20+ Django apps</strong> and third-party libraries, resolving breaking changes and refactoring deprecated APIs with <strong>zero downtime</strong>.
+                </li>
+                <li data-category="performance">
+                  Identified and resolved <strong>N+1 query problems</strong>, optimizing APIs and admin endpoints with bulk operations, PostgreSQL aggregations, and composite indexes — verified via <strong>EXPLAIN ANALYZE</strong> for a <strong>4–10× reduction</strong> in query count.
+                </li>
+                <li data-category="performance">
+                  Built and maintained <strong>Celery-based async workflows</strong> including periodic tasks, runtime async functions, and retry logic powering background operations across <strong>1M+ users</strong>.
+                </li>
+                <li data-category="performance">
+                  Implemented <strong>database-level locking and atomic transactions</strong> to eliminate race conditions and guarantee data consistency under concurrent load.
+                </li>
+                <li data-category="architecture">
+                  Built management commands powering automated campaign email workflows at scale — reaching <strong>1M+ users</strong> and <strong>500+ business clients</strong> across targeted campaigns.
+                </li>
+                <li data-category="architecture">
+                  Designed backend architecture including <strong>API contracts, relational data models, and data flow pipelines</strong> to ensure consistency, scalability, and clean external integrations.
+                </li>
+                <li data-category="architecture">
+                  Overhauled <strong>Django Admin</strong> with custom filters, column views, and CSV export actions — enabling sales and marketing teams to run data operations independently without engineering intervention.
+                </li>
+                <li data-category="architecture">
+                  Maintained high code quality through unit test coverage, performance profiling, structured KT sessions, and thorough API documentation in <strong>Confluence</strong>.
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Systems & Production Deep-Dives -->
+    <section class="section section--alt" id="systems">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <p class="eyebrow">Selected Production Systems</p>
+            <h2 class="section__title">Engineering deep-dives from production</h2>
+          </div>
+          <p class="section__lead">
+            Click any system card to inspect its problem statement, backend architecture flow, and measurable production outcome.
+          </p>
+        </div>
+
+        <div class="systems-grid">
+          <button type="button" class="system-card reveal" data-system="dspm">
+            <div class="system-card__top">
+              <div class="system-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+              </div>
+              <span class="system-card__company">Leegality</span>
+            </div>
+            <h3 class="system-card__title">DSPM Access Exposure Engine</h3>
+            <p class="system-card__desc">
+              Multi-level database permission analyzer and async scoring workers that surface over-permissioned roles across fintech databases.
+            </p>
+            <div class="system-card__footer">
+              <span class="system-card__metric">Column → Schema scoring</span>
+              <span class="system-card__more">Inspect architecture →</span>
+            </div>
+          </button>
+
+          <button type="button" class="system-card reveal" data-system="reseller">
+            <div class="system-card__top">
+              <div class="system-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+              </div>
+              <span class="system-card__company">Enpass</span>
+            </div>
+            <h3 class="system-card__title">B2B Reseller Console</h3>
+            <p class="system-card__desc">
+              End-to-end enterprise licensing portal empowering 10–20 channel resellers to provision and manage corporate accounts.
+            </p>
+            <div class="system-card__footer">
+              <span class="system-card__metric">$50K+ revenue impact</span>
+              <span class="system-card__more">Inspect architecture →</span>
+            </div>
+          </button>
+
+          <button type="button" class="system-card reveal" data-system="auth">
+            <div class="system-card__top">
+              <div class="system-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </div>
+              <span class="system-card__company">Enpass</span>
+            </div>
+            <h3 class="system-card__title">Enterprise SSO &amp; Passkey Auth</h3>
+            <p class="system-card__desc">
+              Unified identity layer supporting Okta, Azure AD, Google Workspace, WebAuthn Passkeys, SAML2, OAuth 2.0, and JWT sessions.
+            </p>
+            <div class="system-card__footer">
+              <span class="system-card__metric">5,000+ enterprise admins</span>
+              <span class="system-card__more">Inspect architecture →</span>
+            </div>
+          </button>
+
+          <button type="button" class="system-card reveal" data-system="migration">
+            <div class="system-card__top">
+              <div class="system-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                  <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path>
+                </svg>
+              </div>
+              <span class="system-card__company">Enpass</span>
+            </div>
+            <h3 class="system-card__title">Zero-Downtime Migration &amp; DB Tuning</h3>
+            <p class="system-card__desc">
+              Upgraded 20+ Django apps (2.2 → 4.2) with zero downtime and eliminated N+1 bottlenecks using composite indexes and aggregations.
+            </p>
+            <div class="system-card__footer">
+              <span class="system-card__metric">4–10× query reduction</span>
+              <span class="system-card__more">Inspect architecture →</span>
+            </div>
+          </button>
+
+          <button type="button" class="system-card reveal" data-system="billing">
+            <div class="system-card__top">
+              <div class="system-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12a9 9 0 0 1-9 9m9-9a9 9 0 0 0-9-9m9 9H3m9 9a9 9 0 0 1-9-9m9 9c1.66 0 3-4.03 3-9s-1.34-9-3-9m0 18c-1.66 0-3-4.03-3-9s1.34-9 3-9"></path>
+                </svg>
+              </div>
+              <span class="system-card__company">Enpass</span>
+            </div>
+            <h3 class="system-card__title">Billing &amp; CRM Sync Pipeline</h3>
+            <p class="system-card__desc">
+              Paddle B2B payment automation synchronized with Pipedrive, HubSpot, and ChartMogul across enterprise customer accounts.
+            </p>
+            <div class="system-card__footer">
+              <span class="system-card__metric">10,000+ financial records</span>
+              <span class="system-card__more">Inspect architecture →</span>
+            </div>
+          </button>
+
+          <button type="button" class="system-card reveal" data-system="async">
+            <div class="system-card__top">
+              <div class="system-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+              </div>
+              <span class="system-card__company">Enpass</span>
+            </div>
+            <h3 class="system-card__title">Async Workflows &amp; Campaign Engine</h3>
+            <p class="system-card__desc">
+              Fault-tolerant Celery task orchestration with retry logic, DB locking, atomic transactions, and high-scale campaign delivery.
+            </p>
+            <div class="system-card__footer">
+              <span class="system-card__metric">1M+ users reached</span>
+              <span class="system-card__more">Inspect architecture →</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills Section -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <p class="eyebrow">Technical Toolkit</p>
+            <h2 class="section__title">Stack built for resilient, observable APIs</h2>
+          </div>
+          <p class="section__lead">
+            Deep focus on the Python &amp; PostgreSQL ecosystem, backed by cloud infrastructure, identity protocols, and production profiling.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <h3 class="skill-card__title">Languages</h3>
+            <div class="skill-card__tags">
+              <span class="tag tag--accent">Python</span>
+              <span class="tag">Java</span>
+              <span class="tag">C++</span>
+              <span class="tag">JavaScript</span>
+            </div>
+          </article>
+
+          <article class="skill-card reveal">
+            <h3 class="skill-card__title">Frameworks &amp; Async</h3>
+            <div class="skill-card__tags">
+              <span class="tag tag--accent">Django</span>
+              <span class="tag tag--accent">Django REST Framework (DRF)</span>
+              <span class="tag">Celery</span>
+            </div>
+          </article>
+
+          <article class="skill-card reveal">
+            <h3 class="skill-card__title">Databases &amp; Query Optimization</h3>
+            <div class="skill-card__tags">
+              <span class="tag tag--accent">PostgreSQL</span>
+              <span class="tag">Redis</span>
+              <span class="tag">Django ORM</span>
+              <span class="tag">SQL Query Optimization</span>
+            </div>
+          </article>
+
+          <article class="skill-card reveal">
+            <h3 class="skill-card__title">Authentication &amp; Security</h3>
+            <div class="skill-card__tags">
+              <span class="tag tag--accent">SSO (Okta / Azure AD / Google Workspace)</span>
+              <span class="tag">WebAuthn / Passkey</span>
+              <span class="tag">JWT</span>
+              <span class="tag">SAML2</span>
+              <span class="tag">OAuth 2.0</span>
+            </div>
+          </article>
+
+          <article class="skill-card reveal">
+            <h3 class="skill-card__title">Integrations &amp; Billing</h3>
+            <div class="skill-card__tags">
+              <span class="tag">Paddle</span>
+              <span class="tag">Pipedrive</span>
+              <span class="tag">HubSpot</span>
+              <span class="tag">ChartMogul</span>
+            </div>
+          </article>
+
+          <article class="skill-card reveal">
+            <h3 class="skill-card__title">DevOps, Cloud &amp; Brokers</h3>
+            <div class="skill-card__tags">
+              <span class="tag">Docker</span>
+              <span class="tag">Docker Compose</span>
+              <span class="tag">Nginx</span>
+              <span class="tag">Gunicorn</span>
+              <span class="tag">AWS (S3, SQS, Fargate, EC2)</span>
+              <span class="tag">Redis</span>
+              <span class="tag">Git</span>
+            </div>
+          </article>
+
+          <article class="skill-card reveal">
+            <h3 class="skill-card__title">Testing &amp; Profiling</h3>
+            <div class="skill-card__tags">
+              <span class="tag">Pytest</span>
+              <span class="tag">Unit Testing</span>
+              <span class="tag">Silk</span>
+              <span class="tag">Django Debug Toolbar</span>
+              <span class="tag">Grafana</span>
+            </div>
+          </article>
+
+          <article class="skill-card reveal">
+            <h3 class="skill-card__title">API &amp; Documentation</h3>
+            <div class="skill-card__tags">
+              <span class="tag">Postman</span>
+              <span class="tag">Confluence</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Competitive Programming & Education -->
+    <section class="section section--alt" id="credentials">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <p class="eyebrow">Problem Solving &amp; Academics</p>
+            <h2 class="section__title">Competitive programming &amp; education</h2>
+          </div>
+        </div>
+
+        <div class="bento-two">
+          <!-- Competitive Programming -->
+          <div class="panel reveal">
+            <div class="panel__head">
+              <h3 class="panel__title">Competitive Programming</h3>
+              <span class="exp-pill">800+ Problems Solved</span>
+            </div>
+
+            <div class="cp-list">
+              <a href="https://leetcode.com/u/shubham_409" target="_blank" rel="noopener noreferrer" class="cp-item">
+                <div class="cp-item__info">
+                  <span class="cp-item__platform">LeetCode</span>
+                  <span class="cp-item__handle">leetcode.com/u/shubham_409</span>
+                </div>
+                <div class="cp-item__stats">
+                  <span class="cp-item__rating">1600+ Rating</span>
+                  <span class="cp-item__solved">200+ solved</span>
+                </div>
+              </a>
+
+              <a href="https://codeforces.com/profile/shubham_409" target="_blank" rel="noopener noreferrer" class="cp-item">
+                <div class="cp-item__info">
+                  <span class="cp-item__platform">Codeforces</span>
+                  <span class="cp-item__handle">codeforces.com/profile/shubham_409</span>
+                </div>
+                <div class="cp-item__stats">
+                  <span class="cp-item__rating">1160 Rating</span>
+                  <span class="cp-item__solved">600+ solved</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Education -->
+          <div class="panel reveal">
+            <div class="panel__head">
+              <h3 class="panel__title">Education</h3>
+              <span class="exp-pill">Computer Science</span>
+            </div>
+
+            <div class="edu-list">
+              <div class="edu-item">
+                <div class="edu-item__top">
+                  <h4 class="edu-item__degree">B.Tech — Computer Science</h4>
+                  <span class="edu-item__score">CGPA 9.1</span>
+                </div>
+                <p class="edu-item__school">Dr. Akhilesh Das Gupta Institute of Technology and Management</p>
+                <span class="edu-item__year">2018 – 2022</span>
+              </div>
+
+              <div class="edu-item">
+                <div class="edu-item__top">
+                  <h4 class="edu-item__degree">12th Standard</h4>
+                </div>
+                <p class="edu-item__school">Govt. Sarvodaya Boys Sr. Sec. School</p>
+                <span class="edu-item__year">2016</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-card__info">
+            <p class="eyebrow">Get In Touch</p>
+            <h2 class="section__title">Let's build something scalable together</h2>
+            <p class="contact-card__desc">
+              Looking for backend engineering roles where I can contribute to robust, scalable systems, distributed architectures, and high-trust APIs. Reach out directly or send a quick note.
+            </p>
+
+            <div class="contact-methods">
+              <div class="contact-method">
+                <div>
+                  <span class="contact-method__label">Email</span>
+                  <a href="mailto:shubhamkmishra409@gmail.com" class="contact-method__value">
+                    shubhamkmishra409@gmail.com
+                  </a>
+                </div>
+                <button type="button" class="btn btn--sm btn--ghost" id="copy-email-btn" data-email="shubhamkmishra409@gmail.com">
+                  Copy
+                </button>
+              </div>
+
+              <div class="contact-method">
+                <div>
+                  <span class="contact-method__label">Phone</span>
+                  <a href="tel:+918810215362" class="contact-method__value">+91 8810215362</a>
+                </div>
+              </div>
+
+              <div class="contact-method">
+                <div>
+                  <span class="contact-method__label">Location</span>
+                  <span class="contact-method__value">Delhi, India (Open to Remote &amp; Hybrid)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contact-form">
+            <div class="form-group">
+              <label for="sender-name">Your Name</label>
+              <input type="text" id="sender-name" name="name" placeholder="Jane Doe" required />
+            </div>
+
+            <div class="form-group">
+              <label for="sender-email">Email Address</label>
+              <input type="email" id="sender-email" name="email" placeholder="jane@company.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="sender-subject">Subject</label>
+              <input type="text" id="sender-subject" name="subject" placeholder="Backend Engineer Role at Company" required />
+            </div>
+
+            <div class="form-group">
+              <label for="sender-message">Message</label>
+              <textarea id="sender-message" name="message" rows="4" placeholder="Hi Shubham, we'd love to chat about..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--full">
+              <span>Send via Email Client</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 2L11 13"></path>
+                <path d="M22 2l-7 20-4-9-9-4 20-7z"></path>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__copy">
+        © <span id="year">2026</span> Shubham Kumar Mishra · Built with clean HTML, CSS &amp; JS
+      </p>
+      <div class="footer__links">
+        <a href="https://github.com/shubham409" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/shubham409" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://leetcode.com/u/shubham_409" target="_blank" rel="noopener noreferrer">LeetCode</a>
+        <a href="https://codeforces.com/profile/shubham_409" target="_blank" rel="noopener noreferrer">Codeforces</a>
+        <a href="#top" class="footer__top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Architecture Deep-Dive Modal -->
+  <div class="modal" id="system-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel">
+      <div class="modal__header">
+        <div>
+          <span class="eyebrow" id="modal-company">Company</span>
+          <h3 class="modal__title" id="modal-title">System Title</h3>
+        </div>
+        <button type="button" class="icon-btn" id="modal-close" aria-label="Close modal" data-close-modal>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal__body">
+        <div class="modal__section">
+          <h4 class="modal__label">Problem</h4>
+          <p id="modal-problem"></p>
+        </div>
+
+        <div class="modal__section">
+          <h4 class="modal__label">Backend Architecture Flow</h4>
+          <div class="arch-flow" id="modal-flow"></div>
+        </div>
+
+        <div class="modal__section">
+          <h4 class="modal__label">Key Highlights &amp; Impact</h4>
+          <ul class="exp-list" id="modal-highlights"></ul>
+        </div>
+
+        <div class="modal__section">
+          <h4 class="modal__label">Technologies Used</h4>
+          <div class="skill-card__tags" id="modal-tech"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
