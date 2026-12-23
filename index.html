@@ -23,7 +23,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=4.2" />
+  <link rel="stylesheet" href="styles.css?v=5.0" />
 </head>
 <body>
   <!-- Scroll progress indicator -->
@@ -149,7 +149,7 @@
                   <polyline points="16 18 22 12 16 6"></polyline>
                   <polyline points="8 6 2 12 8 18"></polyline>
                 </svg>
-                <span>LeetCode · 1600+</span>
+                <span>LeetCode · 270+</span>
               </a>
               <a href="https://codeforces.com/profile/shubham_409" target="_blank" rel="noopener noreferrer" class="social-link">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -157,7 +157,7 @@
                   <rect x="9.75" y="4" width="4.5" height="16" rx="1.2"></rect>
                   <rect x="16.5" y="13" width="4.5" height="7" rx="1.2"></rect>
                 </svg>
-                <span>Codeforces · 600+</span>
+                <span>Codeforces · 650+</span>
               </a>
             </div>
           </div>
@@ -176,36 +176,36 @@
             </div>
 
             <div class="telemetry-grid">
-              <div class="kpi">
+              <button type="button" class="kpi" data-kpi-action="lab:async" title="See Async Campaign Queue lab">
                 <span class="kpi__value" data-count="1" data-suffix="M+">1M+</span>
                 <span class="kpi__label">Users served</span>
-                <span class="kpi__sub">Async &amp; campaigns</span>
-              </div>
-              <div class="kpi">
+                <span class="kpi__sub">Async lab ↗</span>
+              </button>
+              <button type="button" class="kpi" data-kpi-action="bp:billing" title="Open Billing & CRM blueprint">
                 <span class="kpi__value" data-count="500" data-suffix="+">500+</span>
                 <span class="kpi__label">B2B enterprises</span>
-                <span class="kpi__sub">CRM &amp; billing sync</span>
-              </div>
-              <div class="kpi kpi--accent">
+                <span class="kpi__sub">CRM blueprint ↗</span>
+              </button>
+              <button type="button" class="kpi kpi--accent" data-kpi-action="lab:nplus1" title="See N+1 Query Elimination lab">
                 <span class="kpi__value">4–10×</span>
                 <span class="kpi__label">Fewer DB queries</span>
-                <span class="kpi__sub">EXPLAIN ANALYZE</span>
-              </div>
-              <div class="kpi">
+                <span class="kpi__sub">SQL lab ↗</span>
+              </button>
+              <button type="button" class="kpi" data-kpi-action="bp:reseller" title="Open B2B Reseller Console blueprint">
                 <span class="kpi__value">$50K+</span>
                 <span class="kpi__label">Revenue enabled</span>
-                <span class="kpi__sub">Reseller Console</span>
-              </div>
-              <div class="kpi">
+                <span class="kpi__sub">Reseller ↗</span>
+              </button>
+              <button type="button" class="kpi" data-kpi-action="trace:sso" title="Trace SSO Login flow">
                 <span class="kpi__value" data-count="5000" data-suffix="+">5,000+</span>
                 <span class="kpi__label">Enterprise admins</span>
-                <span class="kpi__sub">SSO &amp; Passkeys</span>
-              </div>
-              <div class="kpi">
+                <span class="kpi__sub">Trace SSO ↗</span>
+              </button>
+              <button type="button" class="kpi" data-kpi-action="bp:migration" title="Open Django 2.2 → 4.2 blueprint">
                 <span class="kpi__value" data-count="20" data-suffix="+">20+</span>
                 <span class="kpi__label">Apps migrated</span>
-                <span class="kpi__sub">Django 2.2 → 4.2</span>
-              </div>
+                <span class="kpi__sub">Upgrade ↗</span>
+              </button>
             </div>
 
             <div class="telemetry-card__foot">
@@ -217,7 +217,7 @@
                 <span>Celery</span>
                 <span>Redis</span>
               </div>
-              <span class="telemetry-card__cgpa">CGPA 9.1 · 800+ DSA</span>
+              <span class="telemetry-card__cgpa">CGPA 9.1 · 920+ DSA</span>
             </div>
 
             <!-- Live Grafana-style Throughput Sparkline -->
@@ -273,16 +273,25 @@
                 <path id="e-core-celery" class="topo-edge" data-from="core" data-to="celery" d="M 598 162 C 640 162, 640 228, 682 228" />
                 <path id="e-pg-dspm" class="topo-edge" data-from="pg" data-to="dspm" d="M 814 72 L 854 72" />
                 <path id="e-celery-crm" class="topo-edge" data-from="celery" data-to="crm" d="M 814 228 L 854 228" />
-                <path id="e-celery-pg" class="topo-edge topo-edge--dashed" data-from="celery" data-to="pg" d="M 748 196 L 748 106" />
+                <path id="e-celery-pg" class="topo-edge" data-from="celery" data-to="pg" d="M 748 196 L 748 106" />
+                <!-- Continuous end-to-end routes (strictly behind opaque cards, zero dead ends) -->
+                <path id="rt-sso-dspm" fill="none" stroke="none" d="M 94 150 L 164 150 C 210 150, 210 88, 248 88 L 388 88 C 420 88, 420 138, 452 138 L 598 138 C 640 138, 640 72, 682 72 L 916 72" />
+                <path id="rt-api-crm" fill="none" stroke="none" d="M 94 150 L 452 150 L 598 162 C 640 162, 640 228, 682 228 L 916 228" />
+                <path id="rt-worker-dspm" fill="none" stroke="none" d="M 748 228 L 748 72 L 916 72" />
               </g>
 
               <g class="topo-packets" id="topo-ambient-packets" filter="url(#pulseGlow)" aria-hidden="true">
-                <circle r="3.2" fill="#34d399"><animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#e-clients-auth" /></animateMotion></circle>
-                <circle r="3.2" fill="#38bdf8" opacity="0"><set attributeName="opacity" to="1" begin="0.6s" /><animateMotion dur="2.5s" begin="0.6s" repeatCount="indefinite"><mpath href="#e-auth-core" /></animateMotion></circle>
-                <circle r="3.2" fill="#34d399" opacity="0"><set attributeName="opacity" to="1" begin="0.2s" /><animateMotion dur="2.4s" begin="0.2s" repeatCount="indefinite"><mpath href="#e-core-pg" /></animateMotion></circle>
-                <circle r="3.2" fill="#fbbf24" opacity="0"><set attributeName="opacity" to="1" begin="1.0s" /><animateMotion dur="2.9s" begin="1.0s" repeatCount="indefinite"><mpath href="#e-core-celery" /></animateMotion></circle>
-                <circle r="3.0" fill="#34d399" opacity="0"><set attributeName="opacity" to="1" begin="1.3s" /><animateMotion dur="2.1s" begin="1.3s" repeatCount="indefinite"><mpath href="#e-pg-dspm" /></animateMotion></circle>
-                <circle r="3.0" fill="#38bdf8" opacity="0"><set attributeName="opacity" to="1" begin="0.4s" /><animateMotion dur="2.2s" begin="0.4s" repeatCount="indefinite"><mpath href="#e-celery-crm" /></animateMotion></circle>
+                <!-- Route 1: Clients -> Auth -> Core -> PostgreSQL -> DSPM (multi-color continuous stream) -->
+                <circle r="3.4" fill="#34d399"><animateMotion dur="3.4s" begin="0s" repeatCount="indefinite"><mpath href="#rt-sso-dspm" /></animateMotion></circle>
+                <circle r="3.4" fill="#38bdf8"><animateMotion dur="3.4s" begin="-1.13s" repeatCount="indefinite"><mpath href="#rt-sso-dspm" /></animateMotion></circle>
+                <circle r="3.4" fill="#fbbf24"><animateMotion dur="3.4s" begin="-2.26s" repeatCount="indefinite"><mpath href="#rt-sso-dspm" /></animateMotion></circle>
+                <!-- Route 2: Clients -> Core -> Celery -> Billing & CRM -->
+                <circle r="3.4" fill="#fbbf24"><animateMotion dur="3.0s" begin="-0.3s" repeatCount="indefinite"><mpath href="#rt-api-crm" /></animateMotion></circle>
+                <circle r="3.4" fill="#34d399"><animateMotion dur="3.0s" begin="-1.3s" repeatCount="indefinite"><mpath href="#rt-api-crm" /></animateMotion></circle>
+                <circle r="3.4" fill="#38bdf8"><animateMotion dur="3.0s" begin="-2.3s" repeatCount="indefinite"><mpath href="#rt-api-crm" /></animateMotion></circle>
+                <!-- Route 3: Celery -> PostgreSQL -> DSPM -->
+                <circle r="3.1" fill="#38bdf8"><animateMotion dur="2.1s" begin="-0.4s" repeatCount="indefinite"><mpath href="#rt-worker-dspm" /></animateMotion></circle>
+                <circle r="3.1" fill="#34d399"><animateMotion dur="2.1s" begin="-1.45s" repeatCount="indefinite"><mpath href="#rt-worker-dspm" /></animateMotion></circle>
               </g>
 
               <!-- Dynamic trace runner packet layer -->
@@ -365,6 +374,11 @@
     <section class="section section--tight" aria-label="Engineering principles">
       <div class="container">
         <div class="principles-grid reveal">
+          <div class="principles-rail" aria-hidden="true">
+            <span class="principles-rail__pulse"></span>
+            <span class="principles-rail__pulse principles-rail__pulse--2"></span>
+            <span class="principles-rail__pulse principles-rail__pulse--3"></span>
+          </div>
           <article class="principle">
             <span class="principle__num">01</span>
             <h3>Measure before optimizing</h3>
@@ -399,171 +413,106 @@
           </p>
         </div>
 
-        <div class="bento-grid">
-          <!-- Featured Wide 1 -->
-          <button type="button" class="bento-card bento-card--wide spotlight-card reveal" data-system="dspm">
+        <div class="bento-grid bento-grid--unified">
+          <!-- 1. DSPM Access Exposure Engine -->
+          <button type="button" class="bento-card spotlight-card reveal" data-system="dspm">
             <div class="bento-card__head">
               <span class="card-pill">Leegality · Security Engineering</span>
               <span class="card-arrow" aria-hidden="true">↗</span>
             </div>
             <h3 class="bento-card__title">DSPM Access Exposure Engine</h3>
             <p class="bento-card__desc">
-              Analyzes fintech database permissions at schema, table, and column granularity to surface over-permissioned roles and compute weighted access + encryption posture scores.
+              Analyzes fintech database permissions at schema, table, and column granularity to surface over-permissioned roles and compute unified posture scores.
             </p>
-            <div class="mini-diagram" aria-hidden="true">
-              <svg viewBox="0 0 540 108" class="mini-svg">
-                <path d="M112 54 H146" class="md-line md-line--flow" />
-                <path d="M252 54 H286" class="md-line md-line--flow" />
-                <path d="M392 54 H424" class="md-line md-line--accent md-line--flow" />
-                <!-- Synchronized instant block-to-block handoff packets (0s wait inside boxes) -->
-                <circle r="3.4" fill="#34d399">
-                  <animateMotion dur="1.5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.333;1" path="M112 54 H146" />
-                  <animate attributeName="opacity" dur="1.5s" repeatCount="indefinite" calcMode="discrete" values="1;0" keyTimes="0;0.333" />
-                </circle>
-                <circle r="3.4" fill="#34d399" opacity="0">
-                  <animateMotion dur="1.5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.333;0.667;1" path="M252 54 H286" />
-                  <animate attributeName="opacity" dur="1.5s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.333;0.667" />
-                </circle>
-                <circle r="3.4" fill="#34d399" opacity="0">
-                  <animateMotion dur="1.5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1" keyTimes="0;0.667;1" path="M392 54 H424" />
-                  <animate attributeName="opacity" dur="1.5s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.667" />
-                </circle>
-                <rect x="6" y="28" width="106" height="52" rx="9" class="md-box" />
-                <text x="59" y="51" class="md-t1" text-anchor="middle">Column</text>
-                <text x="59" y="66" class="md-t2" text-anchor="middle">Grants &amp; PII</text>
-                <rect x="146" y="28" width="106" height="52" rx="9" class="md-box" />
-                <text x="199" y="51" class="md-t1" text-anchor="middle">Table</text>
-                <text x="199" y="66" class="md-t2" text-anchor="middle">Encryption gap</text>
-                <rect x="286" y="28" width="106" height="52" rx="9" class="md-box" />
-                <text x="339" y="51" class="md-t1" text-anchor="middle">Schema</text>
-                <text x="339" y="66" class="md-t2" text-anchor="middle">Role roll-up</text>
-                <rect x="424" y="18" width="110" height="72" rx="10" class="md-box md-box--accent" />
-                <text x="479" y="45" class="md-t1 md-t1--accent" text-anchor="middle">Posture</text>
-                <text x="479" y="63" class="md-score" text-anchor="middle">SCORE</text>
-                <text x="479" y="78" class="md-t2" text-anchor="middle">Per database</text>
-              </svg>
-            </div>
+            <div class="mini-diagram" data-mini-flow="dspm" aria-hidden="true"></div>
             <div class="bento-card__foot">
               <span>Column → Schema aggregation workers</span>
               <span class="foot-cta">Inspect blueprint</span>
             </div>
           </button>
 
-          <!-- Featured Wide 2 -->
-          <button type="button" class="bento-card bento-card--wide spotlight-card reveal" data-system="auth">
+          <!-- 2. Enterprise SSO & Passkey Auth -->
+          <button type="button" class="bento-card spotlight-card reveal" data-system="auth">
             <div class="bento-card__head">
               <span class="card-pill">Enpass · Identity &amp; Access</span>
               <span class="card-arrow" aria-hidden="true">↗</span>
             </div>
             <h3 class="bento-card__title">Enterprise SSO &amp; Passkey Auth</h3>
             <p class="bento-card__desc">
-              Unified identity pipeline combining Okta, Azure AD, and Google Workspace (SAML2 / OAuth 2.0) with passwordless WebAuthn Passkeys and JWT session management.
+              Unified identity pipeline combining Okta, Azure AD, and Google Workspace (SAML2 / OAuth 2.0) with WebAuthn Passkeys and JWT session management.
             </p>
-            <div class="mini-diagram" aria-hidden="true">
-              <svg viewBox="0 0 540 108" class="mini-svg">
-                <path id="md-auth-1" d="M132 21 C172 21, 172 54, 206 54" class="md-line md-line--flow" />
-                <path id="md-auth-2" d="M132 54 H206" class="md-line md-line--flow" />
-                <path id="md-auth-3" d="M132 87 C172 87, 172 54, 206 54" class="md-line md-line--flow" />
-                <path id="md-auth-out" d="M350 54 H392" class="md-line md-line--accent md-line--flow" />
-                <!-- Synchronized instant handoff: IdP -> Auth Gateway -> JWT Sessions (0s wait inside gateway) -->
-                <circle r="3.2" fill="#34d399">
-                  <animateMotion dur="1.4s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.55;1" path="M132 21 C172 21, 172 54, 206 54" />
-                  <animate attributeName="opacity" dur="1.4s" repeatCount="indefinite" calcMode="discrete" values="1;0" keyTimes="0;0.55" />
-                </circle>
-                <circle r="3.2" fill="#38bdf8" opacity="0">
-                  <animateMotion dur="1.4s" begin="0.46s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.55;1" path="M132 54 H206" />
-                  <animate attributeName="opacity" dur="1.4s" begin="0.46s" repeatCount="indefinite" calcMode="discrete" values="1;0" keyTimes="0;0.55" />
-                </circle>
-                <circle r="3.2" fill="#fbbf24" opacity="0">
-                  <animateMotion dur="1.4s" begin="0.93s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.55;1" path="M132 87 C172 87, 172 54, 206 54" />
-                  <animate attributeName="opacity" dur="1.4s" begin="0.93s" repeatCount="indefinite" calcMode="discrete" values="1;0" keyTimes="0;0.55" />
-                </circle>
-                <circle r="3.2" fill="#34d399" opacity="0">
-                  <animateMotion dur="1.4s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1" keyTimes="0;0.55;1" path="M350 54 H392" />
-                  <animate attributeName="opacity" dur="1.4s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.55" />
-                </circle>
-                <circle r="3.2" fill="#38bdf8" opacity="0">
-                  <animateMotion dur="1.4s" begin="0.46s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1" keyTimes="0;0.55;1" path="M350 54 H392" />
-                  <animate attributeName="opacity" dur="1.4s" begin="0.46s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.55" />
-                </circle>
-                <circle r="3.2" fill="#fbbf24" opacity="0">
-                  <animateMotion dur="1.4s" begin="0.93s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1" keyTimes="0;0.55;1" path="M350 54 H392" />
-                  <animate attributeName="opacity" dur="1.4s" begin="0.93s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.55" />
-                </circle>
-                <rect x="6" y="8" width="126" height="26" rx="6" class="md-box" />
-                <text x="69" y="25" class="md-t2" text-anchor="middle">Okta (SAML2)</text>
-                <rect x="6" y="41" width="126" height="26" rx="6" class="md-box" />
-                <text x="69" y="58" class="md-t2" text-anchor="middle">Azure AD</text>
-                <rect x="6" y="74" width="126" height="26" rx="6" class="md-box" />
-                <text x="69" y="91" class="md-t2" text-anchor="middle">Google Workspace</text>
-                <rect x="206" y="24" width="144" height="60" rx="10" class="md-box md-box--accent" />
-                <text x="278" y="49" class="md-t1 md-t1--accent" text-anchor="middle">Auth Gateway</text>
-                <text x="278" y="66" class="md-t2" text-anchor="middle">WebAuthn / Passkey</text>
-                <rect x="392" y="24" width="142" height="60" rx="10" class="md-box" />
-                <text x="463" y="49" class="md-t1" text-anchor="middle">JWT Sessions</text>
-                <text x="463" y="66" class="md-t2" text-anchor="middle">5,000+ admins</text>
-              </svg>
-            </div>
+            <div class="mini-diagram" data-mini-flow="auth" aria-hidden="true"></div>
             <div class="bento-card__foot">
               <span>5,000+ enterprise admins secured</span>
               <span class="foot-cta">Inspect blueprint</span>
             </div>
           </button>
 
-          <!-- Standard 4 -->
+          <!-- 3. B2B Reseller Console -->
           <button type="button" class="bento-card spotlight-card reveal" data-system="reseller">
             <div class="bento-card__head">
               <span class="card-pill">Enpass · 0→1 Product</span>
               <span class="card-arrow" aria-hidden="true">↗</span>
             </div>
             <h3 class="bento-card__title">B2B Reseller Console</h3>
-            <p class="bento-card__desc">End-to-end enterprise licensing portal for 10–20 channel resellers provisioning corporate accounts.</p>
-            <div class="bento-metric">$50K+</div>
+            <p class="bento-card__desc">
+              End-to-end enterprise licensing portal empowering 10–20 channel resellers to provision and manage corporate accounts safely.
+            </p>
+            <div class="mini-diagram" data-mini-flow="reseller" aria-hidden="true"></div>
             <div class="bento-card__foot">
-              <span>Subscription revenue</span>
-              <span class="foot-cta">Details</span>
+              <span>$50K+ subscription revenue</span>
+              <span class="foot-cta">Inspect blueprint</span>
             </div>
           </button>
 
+          <!-- 4. Django 2.2 -> 4.2 Upgrade -->
           <button type="button" class="bento-card spotlight-card reveal" data-system="migration">
             <div class="bento-card__head">
               <span class="card-pill">Enpass · Core Upgrade</span>
               <span class="card-arrow" aria-hidden="true">↗</span>
             </div>
-            <h3 class="bento-card__title">Django 2.2 → 4.2</h3>
-            <p class="bento-card__desc">Upgraded 20+ Django apps and dependencies while removing deprecated APIs with zero downtime.</p>
-            <div class="bento-metric">20+ <span class="bento-unit">apps</span></div>
+            <h3 class="bento-card__title">Django 2.2 → 4.2 Migration</h3>
+            <p class="bento-card__desc">
+              Upgraded 20+ Django apps and dependencies while resolving breaking changes and cutting N+1 query count by 4–10× with zero downtime.
+            </p>
+            <div class="mini-diagram" data-mini-flow="migration" aria-hidden="true"></div>
             <div class="bento-card__foot">
-              <span>Zero downtime rollout</span>
-              <span class="foot-cta">Details</span>
+              <span>20+ apps · Zero downtime rollout</span>
+              <span class="foot-cta">Inspect blueprint</span>
             </div>
           </button>
 
+          <!-- 5. Billing & CRM Sync -->
           <button type="button" class="bento-card spotlight-card reveal" data-system="billing">
             <div class="bento-card__head">
               <span class="card-pill">Enpass · Integrations</span>
               <span class="card-arrow" aria-hidden="true">↗</span>
             </div>
             <h3 class="bento-card__title">Billing &amp; CRM Sync</h3>
-            <p class="bento-card__desc">Paddle B2B payment automation synchronized with Pipedrive, HubSpot, and ChartMogul.</p>
-            <div class="bento-metric">10K+ <span class="bento-unit">records</span></div>
+            <p class="bento-card__desc">
+              Paddle B2B payment automation synchronized with Pipedrive, HubSpot, and ChartMogul across enterprise customer accounts.
+            </p>
+            <div class="mini-diagram" data-mini-flow="billing" aria-hidden="true"></div>
             <div class="bento-card__foot">
-              <span>500+ enterprise orgs</span>
-              <span class="foot-cta">Details</span>
+              <span>500+ orgs · 10,000+ records</span>
+              <span class="foot-cta">Inspect blueprint</span>
             </div>
           </button>
 
+          <!-- 6. Async & Campaigns -->
           <button type="button" class="bento-card spotlight-card reveal" data-system="async">
             <div class="bento-card__head">
               <span class="card-pill">Enpass · Concurrency</span>
               <span class="card-arrow" aria-hidden="true">↗</span>
             </div>
             <h3 class="bento-card__title">Async &amp; Campaigns</h3>
-            <p class="bento-card__desc">Celery periodic tasks, retry logic, DB locking, and atomic transactions at production scale.</p>
-            <div class="bento-metric">1M+ <span class="bento-unit">users</span></div>
+            <p class="bento-card__desc">
+              Celery periodic tasks, retry logic, DB locking, and atomic transactions powering background jobs and campaigns at scale.
+            </p>
+            <div class="mini-diagram" data-mini-flow="async" aria-hidden="true"></div>
             <div class="bento-card__foot">
-              <span>Race-condition free</span>
-              <span class="foot-cta">Details</span>
+              <span>1M+ users · Race-condition free</span>
+              <span class="foot-cta">Inspect blueprint</span>
             </div>
           </button>
         </div>
@@ -752,19 +701,19 @@
           </div>
           <div class="stack-card">
             <h3>Frameworks &amp; Async</h3>
-            <div class="tag-group"><span class="tag tag--accent">Django</span><span class="tag tag--accent">DRF</span><span class="tag">Celery</span><span class="tag">Redis</span><span class="tag">AWS SQS</span></div>
+            <div class="tag-group"><button type="button" class="tag tag--accent tag--link" data-kpi-action="bp:migration">Django ↗</button><button type="button" class="tag tag--accent tag--link" data-kpi-action="bp:reseller">DRF ↗</button><button type="button" class="tag tag--link" data-kpi-action="lab:async">Celery ↗</button><button type="button" class="tag tag--link" data-kpi-action="lab:async">Redis ↗</button><button type="button" class="tag tag--link" data-kpi-action="bp:async">AWS SQS ↗</button></div>
           </div>
           <div class="stack-card">
             <h3>Databases &amp; Tuning</h3>
-            <div class="tag-group"><span class="tag tag--accent">PostgreSQL</span><span class="tag">Redis</span><span class="tag">Django ORM</span><span class="tag">SQL Optimization</span></div>
+            <div class="tag-group"><button type="button" class="tag tag--accent tag--link" data-kpi-action="lab:nplus1">PostgreSQL ↗</button><span class="tag">Redis</span><button type="button" class="tag tag--link" data-kpi-action="lab:locking">Django ORM ↗</button><button type="button" class="tag tag--link" data-kpi-action="lab:nplus1">SQL Optimization ↗</button></div>
           </div>
           <div class="stack-card">
             <h3>Auth &amp; Security</h3>
-            <div class="tag-group"><span class="tag tag--accent">SSO (Okta / Azure AD / Google)</span><span class="tag">WebAuthn / Passkey</span><span class="tag">JWT</span><span class="tag">SAML2</span><span class="tag">OAuth 2.0</span></div>
+            <div class="tag-group"><button type="button" class="tag tag--accent tag--link" data-kpi-action="trace:sso">SSO (Okta / Azure / Google) ↗</button><button type="button" class="tag tag--link" data-kpi-action="bp:auth">WebAuthn / Passkey ↗</button><button type="button" class="tag tag--link" data-kpi-action="bp:auth">JWT ↗</button><span class="tag">SAML2</span><span class="tag">OAuth 2.0</span></div>
           </div>
           <div class="stack-card">
             <h3>Billing &amp; CRM</h3>
-            <div class="tag-group"><span class="tag">Paddle</span><span class="tag">Pipedrive</span><span class="tag">HubSpot</span><span class="tag">ChartMogul</span></div>
+            <div class="tag-group"><button type="button" class="tag tag--link" data-kpi-action="trace:billing">Paddle ↗</button><button type="button" class="tag tag--link" data-kpi-action="bp:billing">Pipedrive ↗</button><button type="button" class="tag tag--link" data-kpi-action="bp:billing">HubSpot ↗</button><button type="button" class="tag tag--link" data-kpi-action="bp:billing">ChartMogul ↗</button></div>
           </div>
           <div class="stack-card">
             <h3>DevOps &amp; Cloud</h3>
@@ -772,7 +721,7 @@
           </div>
           <div class="stack-card">
             <h3>Testing &amp; Profiling</h3>
-            <div class="tag-group"><span class="tag">Pytest</span><span class="tag">Unit Testing</span><span class="tag">Silk</span><span class="tag">Debug Toolbar</span><span class="tag">Grafana</span></div>
+            <div class="tag-group"><span class="tag">Pytest</span><span class="tag">Unit Testing</span><button type="button" class="tag tag--link" data-kpi-action="lab:nplus1">Silk ↗</button><button type="button" class="tag tag--link" data-kpi-action="lab:nplus1">Debug Toolbar ↗</button><span class="tag">Grafana</span></div>
           </div>
           <div class="stack-card">
             <h3>API &amp; Docs</h3>
@@ -808,15 +757,21 @@
           <div class="cred-card spotlight-card">
             <div class="cred-card__head">
               <h3>Competitive Programming</h3>
-              <span class="card-pill card-pill--accent">800+ solved</span>
+              <span class="card-pill card-pill--accent">920+ solved</span>
             </div>
-            <a href="https://leetcode.com/u/shubham_409" target="_blank" rel="noopener noreferrer" class="cred-row">
-              <div><strong>LeetCode</strong><span>leetcode.com/u/shubham_409</span></div>
-              <div class="cred-row__right"><strong>1600+ Rating</strong><span>200+ solved</span></div>
+            <a href="https://leetcode.com/u/shubham_409" target="_blank" rel="noopener noreferrer" class="cred-row cred-row--bar">
+              <div class="cred-row__top">
+                <div><strong>LeetCode</strong><span>leetcode.com/u/shubham_409</span></div>
+                <div class="cred-row__right"><strong>1600+ Rating</strong><span>270+ solved</span></div>
+              </div>
+              <div class="cp-track" aria-hidden="true"><span class="cp-fill cp-fill--em" style="width:78%"></span></div>
             </a>
-            <a href="https://codeforces.com/profile/shubham_409" target="_blank" rel="noopener noreferrer" class="cred-row">
-              <div><strong>Codeforces</strong><span>codeforces.com/profile/shubham_409</span></div>
-              <div class="cred-row__right"><strong>1160 Rating</strong><span>600+ solved</span></div>
+            <a href="https://codeforces.com/profile/shubham_409" target="_blank" rel="noopener noreferrer" class="cred-row cred-row--bar">
+              <div class="cred-row__top">
+                <div><strong>Codeforces</strong><span>codeforces.com/profile/shubham_409</span></div>
+                <div class="cred-row__right"><strong>1160 Rating</strong><span>650+ solved</span></div>
+              </div>
+              <div class="cp-track" aria-hidden="true"><span class="cp-fill cp-fill--sky" style="width:86%"></span></div>
             </a>
           </div>
 
@@ -947,7 +902,7 @@
     <p><strong>Languages:</strong> Python, Java, C++, JavaScript · <strong>Frameworks:</strong> Django, DRF, Celery · <strong>Databases:</strong> PostgreSQL, Redis · <strong>Auth:</strong> SSO (Okta/Azure AD/Google Workspace), WebAuthn/Passkey, JWT, SAML2, OAuth 2.0 · <strong>Integrations:</strong> Paddle, Pipedrive, HubSpot, ChartMogul · <strong>DevOps:</strong> Docker, Nginx, Gunicorn, AWS (S3, SQS, Fargate, EC2), Git · <strong>Testing/Profiling:</strong> Pytest, Silk, Django Debug Toolbar, Grafana, Postman, Confluence</p>
 
     <h2>Competitive Programming</h2>
-    <p>LeetCode: Rating 1600+ · 200+ solved (leetcode.com/u/shubham_409) &nbsp;|&nbsp; Codeforces: Rating 1160 · 600+ solved (codeforces.com/profile/shubham_409)</p>
+    <p>LeetCode: Rating 1600+ · 270+ solved (leetcode.com/u/shubham_409) &nbsp;|&nbsp; Codeforces: Rating 1160 · 650+ solved (codeforces.com/profile/shubham_409)</p>
   </section>
 
   <!-- ================================================================
@@ -1014,8 +969,15 @@
     </div>
   </div>
 
+  <!-- Subtle Exploration Tracker Pill -->
+  <button type="button" class="explore-pill" id="explore-pill" aria-label="Exploration progress" title="Explore blueprints, labs & traces">
+    <span class="explore-pill__bar" id="explore-pill-bar" aria-hidden="true"></span>
+    <span class="explore-pill__dot" aria-hidden="true"></span>
+    <span id="explore-pill-text">Explored 0 / 12 interactions</span>
+  </button>
+
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js?v=4.2"></script>
+  <script src="script.js?v=5.0"></script>
 </body>
 </html>

@@ -32,8 +32,72 @@ const showToast = (msg) => {
   toastEl.textContent = msg;
   toastEl.hidden = false;
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2400);
+  toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2500);
 };
+
+/* ==========================================================================
+   Unified Continuous Multi-Color Dot Stream Engine (Version 5)
+   - Solid 2px rails everywhere (zero dashed/dotted mismatch)
+   - Soft glow filter on every dot (consistent brightness)
+   - Negative begin offsets => evenly spaced dots ALREADY flowing at frame 0
+   - Always painted BEFORE 100% opaque node boxes => never visible over text
+   ========================================================================== */
+const STREAM_OK = ['#34d399', '#38bdf8', '#fbbf24'];
+const STREAM_WARN = ['#f87171', '#fbbf24', '#f87171'];
+
+const glowDef = (id) =>
+  `<defs><filter id="${id}" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+
+const streamDots = (pathD, dur, colors = STREAM_OK, r = 3.5, offsetPhase = 0) => {
+  const n = colors.length;
+  return colors
+    .map((c, i) => {
+      const negBegin = -(((i / n) + offsetPhase) * dur).toFixed(2);
+      return `<circle r="${r}" fill="${c}"><animateMotion dur="${dur}s" begin="${negBegin}s" repeatCount="indefinite" path="${pathD}" /></circle>`;
+    })
+    .join('');
+};
+
+/* ==========================================================================
+   Subtle Exploration Progress Tracker (12 total: 6 systems + 3 labs + 3 traces)
+   ========================================================================== */
+const explored = new Set();
+const TOTAL_EXPLORE = 12;
+const explorePill = document.getElementById('explore-pill');
+const exploreBar = document.getElementById('explore-pill-bar');
+const exploreText = document.getElementById('explore-pill-text');
+let celebratedAll = false;
+
+const markExplored = (key) => {
+  if (!key || explored.has(key)) return;
+  explored.add(key);
+  const count = explored.size;
+  if (exploreBar) exploreBar.style.width = `${Math.min((count / TOTAL_EXPLORE) * 100, 100)}%`;
+  if (count >= TOTAL_EXPLORE) {
+    if (exploreText) exploreText.textContent = 'Explored 12 / 12 — Say hi!';
+    explorePill?.classList.add('is-complete');
+    if (!celebratedAll) {
+      celebratedAll = true;
+      showToast('You explored every system, lab & trace — let’s connect!');
+    }
+  } else if (exploreText) {
+    exploreText.textContent = `Explored ${count} / ${TOTAL_EXPLORE} interactions`;
+  }
+};
+
+explorePill?.addEventListener('click', () => {
+  if (explored.size >= TOTAL_EXPLORE) {
+    jumpTo('#contact');
+    return;
+  }
+  const allKeys = [
+    'trace:sso', 'trace:dspm', 'trace:billing',
+    'bp:dspm', 'bp:auth', 'bp:reseller', 'bp:migration', 'bp:billing', 'bp:async',
+    'lab:nplus1', 'lab:locking', 'lab:async',
+  ];
+  const next = allKeys.find((k) => !explored.has(k));
+  if (next) runKpiAction(next);
+});
 
 /* ==========================================================================
    Reusable Sliding Indicator Helper
@@ -227,6 +291,7 @@ const runTrace = (key) => {
   const tr = TRACES[key];
   if (!tr || !traceStrip || !traceStepsEl) return;
   clearTrace();
+  markExplored(`trace:${key}`);
 
   document.querySelector(`.trace-btn[data-trace="${key}"]`)?.classList.add('is-running');
   traceStrip.hidden = false;
@@ -236,24 +301,22 @@ const runTrace = (key) => {
     .join('');
 
   const stepEls = traceStepsEl.querySelectorAll('.trace-step');
-  const stepDelay = prefersReduced ? 0 : 620;
+  const stepDelay = prefersReduced ? 0 : 540;
 
   tr.nodes.forEach((nodeId, idx) => {
-    const t = setTimeout(() => {
-      const nodeEl = document.querySelector(`.topo-node[data-node="${nodeId}"]`);
-      nodeEl?.classList.add('is-traced');
+    traceTimers.push(setTimeout(() => {
+      document.querySelector(`.topo-node[data-node="${nodeId}"]`)?.classList.add('is-traced');
       selectTopoNode(nodeId);
 
       if (tr.edges[idx]) {
-        const edgeEl = document.getElementById(tr.edges[idx]);
-        edgeEl?.classList.add('is-traced');
+        document.getElementById(tr.edges[idx])?.classList.add('is-traced');
         if (traceLayer && !prefersReduced) {
           const ns = 'http://www.w3.org/2000/svg';
           const c = document.createElementNS(ns, 'circle');
           c.setAttribute('r', '5.5');
           c.setAttribute('fill', tr.color);
           const am = document.createElementNS(ns, 'animateMotion');
-          am.setAttribute('dur', '0.62s');
+          am.setAttribute('dur', '0.54s');
           am.setAttribute('fill', 'freeze');
           const mp = document.createElementNS(ns, 'mpath');
           mp.setAttributeNS('http://www.w3.org/1999/xlink', 'href', `#${tr.edges[idx]}`);
@@ -268,11 +331,9 @@ const runTrace = (key) => {
         el.classList.toggle('is-done', si < idx);
         el.classList.toggle('is-current', si === idx);
       });
-    }, idx * stepDelay);
-    traceTimers.push(t);
+    }, idx * stepDelay));
   });
 
-  // Final completion state
   traceTimers.push(setTimeout(() => {
     stepEls.forEach((el, si) => {
       el.classList.add('is-done');
@@ -287,64 +348,132 @@ document.querySelectorAll('.trace-btn').forEach((btn) => {
 });
 
 /* ==========================================================================
-   3-Scenario Interactive Performance Lab + Live SVG Data-Flow Lanes
+   Unified Mini-Flow SVG Generator (ALL 6 Bento Cards — Same Style!)
    ========================================================================== */
-const wireHop = (path, color, r, idx, total, cycleDur, beginDelay = 0) => {
-  const t0 = +(idx / total).toFixed(3);
-  const t1 = +((idx + 1) / total).toFixed(3);
-  const bAttr = beginDelay > 0 ? ` begin="${beginDelay}s"` : '';
-  if (total === 1) {
-    return `<circle r="${r}" fill="${color}"${beginDelay > 0 ? ' opacity="0"' : ''}>${beginDelay > 0 ? `<set attributeName="opacity" to="1" begin="${beginDelay}s" />` : ''}<animateMotion dur="${cycleDur}s"${bAttr} repeatCount="indefinite" path="${path}" /></circle>`;
-  }
-  if (idx === 0) {
-    return `<circle r="${r}" fill="${color}"${beginDelay > 0 ? ' opacity="0"' : ''}>
-      <animateMotion dur="${cycleDur}s"${bAttr} repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;${t1};1" path="${path}" />
-      <animate attributeName="opacity" dur="${cycleDur}s"${bAttr} repeatCount="indefinite" calcMode="discrete" values="1;0" keyTimes="0;${t1}" />
-    </circle>`;
-  }
-  if (idx === total - 1) {
-    return `<circle r="${r}" fill="${color}" opacity="0">
-      <animateMotion dur="${cycleDur}s"${bAttr} repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1" keyTimes="0;${t0};1" path="${path}" />
-      <animate attributeName="opacity" dur="${cycleDur}s"${bAttr} repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;${t0}" />
-    </circle>`;
-  }
-  return `<circle r="${r}" fill="${color}" opacity="0">
-    <animateMotion dur="${cycleDur}s"${bAttr} repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;${t0};${t1};1" path="${path}" />
-    <animate attributeName="opacity" dur="${cycleDur}s"${bAttr} repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;${t0};${t1}" />
-  </circle>`;
+const MINI_FLOWS = {
+  dspm: {
+    type: 'linear4',
+    steps: [['Column', 'Grants & PII'], ['Table', 'Encryption gap'], ['Schema', 'Role roll-up'], ['Posture', 'Per DB score']],
+  },
+  auth: {
+    type: 'converge',
+    sources: ['Okta (SAML2)', 'Azure AD', 'Google SSO'],
+    mid: ['Auth Gateway', 'WebAuthn / Passkey'],
+    end: ['JWT Sessions', '5,000+ admins'],
+  },
+  reseller: {
+    type: 'linear4',
+    steps: [['Reseller', '10–20 partners'], ['RBAC', 'Scoped orgs'], ['Seat Lock', 'Atomic tx'], ['$50K+', 'Revenue']],
+  },
+  migration: {
+    type: 'linear4',
+    steps: [['Django 2.2', 'Legacy base'], ['Audit', 'Silk & SQL'], ['20+ Apps', 'Refactored'], ['Django 4.2', '0 downtime']],
+  },
+  billing: {
+    type: 'linear4',
+    steps: [['Paddle', 'B2B billing'], ['Pipeline', 'Validated'], ['Core DB', '500+ orgs'], ['CRM Sync', '10K+ records']],
+  },
+  async: {
+    type: 'linear4',
+    steps: [['Command', 'Campaign'], ['Redis / SQS', 'Broker queue'], ['Celery', 'Retry workers'], ['1M+ Users', 'Delivered']],
+  },
 };
 
+const buildMiniFlowSvg = (key, spec) => {
+  const fId = `mf-glow-${key}`;
+  if (spec.type === 'converge') {
+    const p1 = 'M 69 21 H 132 C 172 21, 172 54, 206 54 H 463';
+    const p2 = 'M 69 54 H 463';
+    const p3 = 'M 69 87 H 132 C 172 87, 172 54, 206 54 H 463';
+    return `<svg viewBox="0 0 540 108" class="mini-svg">
+      ${glowDef(fId)}
+      <path d="M132 21 C172 21, 172 54, 206 54 H392" class="md-line" />
+      <path d="M132 54 H392" class="md-line" />
+      <path d="M132 87 C172 87, 172 54, 206 54" class="md-line" />
+      <path d="M350 54 H392" class="md-line md-line--accent" />
+      <g filter="url(#${fId})">
+        ${streamDots(p1, 2.2, ['#34d399', '#38bdf8'], 3.2, 0)}
+        ${streamDots(p2, 2.0, ['#38bdf8', '#fbbf24'], 3.2, 0.25)}
+        ${streamDots(p3, 2.3, ['#fbbf24', '#34d399'], 3.2, 0.5)}
+      </g>
+      <rect x="6" y="8" width="126" height="26" rx="6" class="md-box" />
+      <text x="69" y="25" class="md-t2" text-anchor="middle">${spec.sources[0]}</text>
+      <rect x="6" y="41" width="126" height="26" rx="6" class="md-box" />
+      <text x="69" y="58" class="md-t2" text-anchor="middle">${spec.sources[1]}</text>
+      <rect x="6" y="74" width="126" height="26" rx="6" class="md-box" />
+      <text x="69" y="91" class="md-t2" text-anchor="middle">${spec.sources[2]}</text>
+      <rect x="206" y="24" width="144" height="60" rx="10" class="md-box md-box--accent" />
+      <text x="278" y="49" class="md-t1 md-t1--accent" text-anchor="middle">${spec.mid[0]}</text>
+      <text x="278" y="66" class="md-t2" text-anchor="middle">${spec.mid[1]}</text>
+      <rect x="392" y="24" width="142" height="60" rx="10" class="md-box" />
+      <text x="463" y="49" class="md-t1" text-anchor="middle">${spec.end[0]}</text>
+      <text x="463" y="66" class="md-t2" text-anchor="middle">${spec.end[1]}</text>
+    </svg>`;
+  }
+
+  // Unified 4-node horizontal solid-rail flow
+  const xs = [6, 146, 286, 424];
+  const ws = [108, 108, 108, 110];
+  const route = 'M 60 54 H 479';
+  const rails = [0, 1, 2]
+    .map((i) => `<path d="M ${xs[i] + ws[i]} 54 H ${xs[i + 1]}" class="md-line ${i === 2 ? 'md-line--accent' : ''}" />`)
+    .join('');
+  const nodes = spec.steps
+    .map((s, i) => {
+      const last = i === 3;
+      return `<rect x="${xs[i]}" y="${last ? 22 : 28}" width="${ws[i]}" height="${last ? 64 : 52}" rx="10" class="md-box ${last ? 'md-box--accent' : ''}" />
+        <text x="${xs[i] + ws[i] / 2}" y="${last ? 49 : 50}" class="md-t1 ${last ? 'md-t1--accent' : ''}" text-anchor="middle">${s[0]}</text>
+        <text x="${xs[i] + ws[i] / 2}" y="${last ? 67 : 66}" class="md-t2" text-anchor="middle">${s[1]}</text>`;
+    })
+    .join('');
+
+  return `<svg viewBox="0 0 540 108" class="mini-svg">
+    ${glowDef(fId)}
+    ${rails}
+    <g filter="url(#${fId})">${streamDots(route, 2.3, STREAM_OK, 3.4)}</g>
+    ${nodes}
+  </svg>`;
+};
+
+document.querySelectorAll('[data-mini-flow]').forEach((el) => {
+  const key = el.dataset.miniFlow;
+  if (MINI_FLOWS[key]) el.innerHTML = buildMiniFlowSvg(key, MINI_FLOWS[key]);
+});
+
+/* ==========================================================================
+   3-Scenario Interactive Performance Lab (Unified Solid Rails + Multi-Dot Flow)
+   ========================================================================== */
 const buildFlowSvg = (scenario, mode) => {
   const isAfter = mode === 'after';
+  const fId = `fl-glow-${scenario}-${mode}`;
 
   if (scenario === 'nplus1') {
     if (!isAfter) {
-      const dots = [0, 0.35, 0.7, 1.05, 1.4, 1.75]
-        .map((d, i) => {
-          const fill = i % 2 ? '#fbbf24' : '#f87171';
-          const path = i % 2 ? 'M 630 66 L 230 66' : 'M 230 48 L 630 48';
-          const vis = d > 0 ? ` opacity="0"><set attributeName="opacity" to="1" begin="${d}s" /` : '';
-          return `<circle r="3.6" fill="${fill}"${vis}><animateMotion dur="1.3s" begin="${d}s" repeatCount="indefinite" path="${path}" /></circle>`;
-        })
-        .join('');
       return `<svg viewBox="0 0 860 112" class="flow-lane__svg" role="img" aria-label="N+1 unoptimized chattiness between Django API and PostgreSQL">
-        <path d="M 230 48 L 630 48" class="fl-wire fl-wire--warn" />
-        <path d="M 630 66 L 230 66" class="fl-wire fl-wire--warn" />
-        ${dots}
+        ${glowDef(fId)}
+        <path d="M 129 48 H 731" class="fl-wire fl-wire--warn" />
+        <path d="M 731 66 H 129" class="fl-wire fl-wire--warn" />
+        <g filter="url(#${fId})">
+          ${streamDots('M 129 48 H 731', 1.65, STREAM_WARN, 3.8)}
+          ${streamDots('M 731 66 H 129', 1.65, ['#fbbf24', '#f87171', '#fbbf24'], 3.8, 0.18)}
+        </g>
         <rect x="28" y="24" width="202" height="64" rx="12" class="fl-box" />
         <text x="129" y="51" class="fl-title" text-anchor="middle">Django API View</text>
         <text x="129" y="69" class="fl-sub" text-anchor="middle">for org in orgs: (loop)</text>
         <rect x="630" y="24" width="202" height="64" rx="12" class="fl-box fl-box--warn" />
         <text x="731" y="51" class="fl-title" text-anchor="middle">PostgreSQL</text>
         <text x="731" y="69" class="fl-sub" text-anchor="middle">1 + 2N repeated round-trips</text>
-        <text x="430" y="34" class="fl-badge-txt" fill="#f87171" text-anchor="middle">Multiple sequential queries per row → high latency</text>
+        <text x="430" y="34" class="fl-badge-txt" fill="#f87171" text-anchor="middle">Repeated sequential queries per row → high latency</text>
       </svg>`;
     }
     return `<svg viewBox="0 0 860 112" class="flow-lane__svg" role="img" aria-label="Single aggregated query between Django API and PostgreSQL">
-      <path d="M 230 48 L 630 48" class="fl-wire fl-wire--ok" />
-      <path d="M 630 66 L 230 66" class="fl-wire fl-wire--ok" />
-      <circle r="4.8" fill="#34d399"><animateMotion dur="2.1s" repeatCount="indefinite" path="M 230 48 L 630 48" /></circle>
-      <circle r="4.8" fill="#38bdf8" opacity="0"><set attributeName="opacity" to="1" begin="1.05s" /><animateMotion dur="2.1s" begin="1.05s" repeatCount="indefinite" path="M 630 66 L 230 66" /></circle>
+      ${glowDef(fId)}
+      <path d="M 129 48 H 731" class="fl-wire fl-wire--ok" />
+      <path d="M 731 66 H 129" class="fl-wire fl-wire--ok" />
+      <g filter="url(#${fId})">
+        ${streamDots('M 129 48 H 731', 2.0, ['#34d399', '#38bdf8'], 4.2)}
+        ${streamDots('M 731 66 H 129', 2.0, ['#38bdf8', '#34d399'], 4.2, 0.5)}
+      </g>
       <rect x="28" y="24" width="202" height="64" rx="12" class="fl-box" />
       <text x="129" y="51" class="fl-title" text-anchor="middle">Django API View</text>
       <text x="129" y="69" class="fl-sub" text-anchor="middle">annotate() + values()</text>
@@ -358,13 +487,13 @@ const buildFlowSvg = (scenario, mode) => {
   if (scenario === 'locking') {
     if (!isAfter) {
       return `<svg viewBox="0 0 860 112" class="flow-lane__svg" role="img" aria-label="Unsafe concurrent updates causing double allocation">
-        <path d="M 206 34 L 400 52" class="fl-wire fl-wire--warn" />
-        <path d="M 206 80 L 400 62" class="fl-wire fl-wire--warn" />
-        <path d="M 596 56 L 672 56" class="fl-wire fl-wire--warn" />
-        ${wireHop('M 206 34 L 400 52', '#f87171', 4.5, 0, 2, 1.5)}
-        ${wireHop('M 206 80 L 400 62', '#fbbf24', 4.5, 0, 2, 1.5, 0.16)}
-        ${wireHop('M 596 56 L 672 56', '#f87171', 4.5, 1, 2, 1.5)}
-        ${wireHop('M 596 56 L 672 56', '#fbbf24', 4.5, 1, 2, 1.5, 0.16)}
+        ${glowDef(fId)}
+        <path d="M 115 33 H 206 L 498 56 H 754" class="fl-wire fl-wire--warn" />
+        <path d="M 115 79 H 206 L 498 56 H 754" class="fl-wire fl-wire--warn" />
+        <g filter="url(#${fId})">
+          ${streamDots('M 115 33 H 206 L 498 56 H 754', 2.0, ['#f87171', '#fbbf24'], 4.0)}
+          ${streamDots('M 115 79 H 206 L 498 56 H 754', 2.0, ['#fbbf24', '#f87171'], 4.0, 0.08)}
+        </g>
         <rect x="24" y="16" width="182" height="34" rx="8" class="fl-box" />
         <text x="115" y="37" class="fl-title" text-anchor="middle">Request A (reads 1)</text>
         <rect x="24" y="62" width="182" height="34" rx="8" class="fl-box" />
@@ -378,13 +507,13 @@ const buildFlowSvg = (scenario, mode) => {
       </svg>`;
     }
     return `<svg viewBox="0 0 860 112" class="flow-lane__svg" role="img" aria-label="Atomic transaction with SELECT FOR UPDATE serializing concurrent requests">
-      <path d="M 206 34 L 388 52" class="fl-wire fl-wire--ok" />
-      <path d="M 206 80 L 388 62" class="fl-wire" />
-      <path d="M 608 56 L 672 56" class="fl-wire fl-wire--ok" />
-      ${wireHop('M 206 34 L 388 52', '#34d399', 4.5, 0, 2, 1.8)}
-      ${wireHop('M 608 56 L 672 56', '#34d399', 4.5, 1, 2, 1.8)}
-      ${wireHop('M 206 80 L 388 62', '#38bdf8', 4.2, 0, 2, 1.8, 0.9)}
-      ${wireHop('M 608 56 L 672 56', '#38bdf8', 4.2, 1, 2, 1.8, 0.9)}
+      ${glowDef(fId)}
+      <path d="M 115 33 H 206 L 498 56 H 754" class="fl-wire fl-wire--ok" />
+      <path d="M 115 79 H 206 L 498 56 H 754" class="fl-wire" />
+      <g filter="url(#${fId})">
+        ${streamDots('M 115 33 H 206 L 498 56 H 754', 2.2, ['#34d399', '#fbbf24'], 4.0)}
+        ${streamDots('M 115 79 H 206 L 498 56 H 754', 2.2, ['#38bdf8'], 3.8, 0.5)}
+      </g>
       <rect x="24" y="16" width="182" height="34" rx="8" class="fl-box" />
       <text x="115" y="37" class="fl-title" text-anchor="middle">Request A (1st lock)</text>
       <rect x="24" y="62" width="182" height="34" rx="8" class="fl-box" />
@@ -401,10 +530,9 @@ const buildFlowSvg = (scenario, mode) => {
   // async scenario
   if (!isAfter) {
     return `<svg viewBox="0 0 860 112" class="flow-lane__svg" role="img" aria-label="Synchronous blocking email loop causing timeout">
-      <path d="M 196 56 L 348 56" class="fl-wire fl-wire--warn" />
-      <path d="M 548 56 L 672 56" class="fl-wire fl-wire--warn" />
-      ${wireHop('M 196 56 L 348 56', '#f87171', 4.5, 0, 2, 1.8)}
-      ${wireHop('M 548 56 L 672 56', '#f87171', 4.5, 1, 2, 1.8)}
+      ${glowDef(fId)}
+      <path d="M 110 56 H 754" class="fl-wire fl-wire--warn" />
+      <g filter="url(#${fId})">${streamDots('M 110 56 H 754', 2.4, STREAM_WARN, 4.0)}</g>
       <rect x="24" y="24" width="172" height="64" rx="12" class="fl-box" />
       <text x="110" y="51" class="fl-title" text-anchor="middle">HTTP Request</text>
       <text x="110" y="69" class="fl-sub" text-anchor="middle">Client waiting...</text>
@@ -417,14 +545,13 @@ const buildFlowSvg = (scenario, mode) => {
     </svg>`;
   }
   return `<svg viewBox="0 0 860 112" class="flow-lane__svg" role="img" aria-label="Non-blocking async Celery queue with Redis/SQS and retries">
-    <path d="M 186 56 L 266 56" class="fl-wire fl-wire--ok" />
-    <path d="M 436 56 L 516 56" class="fl-wire fl-wire--ok" />
-    <path d="M 672 44 L 716 32" class="fl-wire fl-wire--ok" />
-    <path d="M 672 68 L 716 80" class="fl-wire fl-wire--ok" />
-    ${wireHop('M 186 56 L 266 56', '#34d399', 4.2, 0, 3, 1.5)}
-    ${wireHop('M 436 56 L 516 56', '#38bdf8', 4.0, 1, 3, 1.5)}
-    ${wireHop('M 672 44 L 716 32', '#34d399', 3.6, 2, 3, 1.5)}
-    ${wireHop('M 672 68 L 716 80', '#fbbf24', 3.6, 2, 3, 1.5)}
+    ${glowDef(fId)}
+    <path d="M 105 56 H 672 L 777 31" class="fl-wire fl-wire--ok" />
+    <path d="M 105 56 H 672 L 777 81" class="fl-wire fl-wire--ok" />
+    <g filter="url(#${fId})">
+      ${streamDots('M 105 56 H 672 L 777 31', 2.4, STREAM_OK, 3.8)}
+      ${streamDots('M 105 56 H 672 L 777 81', 2.4, ['#fbbf24', '#34d399', '#38bdf8'], 3.8, 0.16)}
+    </g>
     <rect x="24" y="24" width="162" height="64" rx="12" class="fl-box fl-box--accent" />
     <text x="105" y="51" class="fl-title" text-anchor="middle">Instant 202 OK</text>
     <text x="105" y="69" class="fl-sub" text-anchor="middle">API stays responsive</text>
@@ -652,7 +779,7 @@ const renderLab = (animate = true) => {
     setTimeout(() => {
       applyContent();
       requestAnimationFrame(() => labBody.classList.remove('is-swapping'));
-    }, 170);
+    }, 160);
   } else {
     applyContent();
   }
@@ -660,11 +787,13 @@ const renderLab = (animate = true) => {
 
 renderLab(false);
 document.querySelectorAll('.scenario-tab').forEach((t) => t.addEventListener('click', () => {
+  markExplored(`lab:${t.dataset.scenario}`);
   if (t.dataset.scenario === currentScenario) return;
   currentScenario = t.dataset.scenario;
   renderLab(true);
 }));
 document.querySelectorAll('.mode-btn').forEach((b) => b.addEventListener('click', () => {
+  markExplored(`lab:${currentScenario}`);
   if (b.dataset.mode === currentMode) return;
   currentMode = b.dataset.mode;
   renderLab(true);
@@ -699,65 +828,61 @@ filterChips.forEach((chip) => {
 });
 
 /* ==========================================================================
-   Tabbed Blueprint Drawer with Animated SVG Flow Diagrams
+   Tabbed Blueprint Drawer (Same Unified Solid-Rail Multi-Color Flow)
    ========================================================================== */
 const makeSvgFlow = (idKey, steps) => {
+  const fId = `bp-glow-${idKey}`;
   const w = 520;
   const h = steps.length > 4 ? 190 : 120;
+
   if (steps.length <= 4) {
     const bw = 112;
     const gap = (w - steps.length * bw) / (steps.length - 1 || 1);
-    const segPaths = [];
-    const connectors = steps.map((_, i) => {
-      if (i === 0) return '';
-      const x = i * (bw + gap);
-      const isLast = i === steps.length - 1;
-      const d = `M ${x - gap} 60 H ${x}`;
-      segPaths.push(d);
-      return `<path d="${d}" class="md-line md-line--flow ${isLast ? 'md-line--accent' : ''}" />`;
-    }).join('');
-    const hops = segPaths.map((d, i) => wireHop(d, '#34d399', 3.6, i, segPaths.length, segPaths.length * 0.5)).join('');
-    const nodes = steps.map((s, i) => {
-      const x = i * (bw + gap);
-      const isLast = i === steps.length - 1;
-      return `
-        <rect x="${x}" y="30" width="${bw}" height="60" rx="10" class="md-box ${isLast ? 'md-box--accent' : ''}" />
-        <text x="${x + bw / 2}" y="56" class="md-t1 ${isLast ? 'md-t1--accent' : ''}" text-anchor="middle">${s[0]}</text>
-        <text x="${x + bw / 2}" y="72" class="md-t2" text-anchor="middle">${s[1]}</text>`;
-    }).join('');
+    const connectors = steps
+      .map((_, i) => i === 0 ? '' : `<path d="M ${i * (bw + gap) - gap} 60 H ${i * (bw + gap)}" class="md-line ${i === steps.length - 1 ? 'md-line--accent' : ''}" />`)
+      .join('');
+    const nodes = steps
+      .map((s, i) => {
+        const x = i * (bw + gap);
+        const last = i === steps.length - 1;
+        return `<rect x="${x}" y="30" width="${bw}" height="60" rx="10" class="md-box ${last ? 'md-box--accent' : ''}" />
+          <text x="${x + bw / 2}" y="56" class="md-t1 ${last ? 'md-t1--accent' : ''}" text-anchor="middle">${s[0]}</text>
+          <text x="${x + bw / 2}" y="72" class="md-t2" text-anchor="middle">${s[1]}</text>`;
+      })
+      .join('');
+    const route = `M ${bw / 2} 60 H ${w - bw / 2}`;
     return `<svg viewBox="0 0 ${w} ${h}" class="mini-svg">
+      ${glowDef(fId)}
       ${connectors}
-      ${hops}
+      <g filter="url(#${fId})">${streamDots(route, 2.2, STREAM_OK, 3.6)}</g>
       ${nodes}
     </svg>`;
   }
+
   const top = steps.slice(0, 3);
   const bot = steps.slice(3);
   const bw = 152;
   const gap = 32;
-  const snakePaths = [
-    `M ${bw} 44 H ${bw + gap}`,
-    `M ${2 * bw + gap} 44 H ${2 * bw + 2 * gap}`,
-    `M 444 74 V 112`,
-    `M ${2 * bw + 2 * gap} 142 H ${2 * bw + gap}`,
-    `M ${bw + gap} 142 H ${bw}`,
-  ];
-  const drawNodes = (arr, y, reverse) => arr.map((s, idx) => {
-    const col = reverse ? (2 - idx) : idx;
-    const x = col * (bw + gap);
-    const isLast = reverse && idx === arr.length - 1;
-    return `
-      <rect x="${x}" y="${y}" width="${bw}" height="60" rx="10" class="md-box ${isLast ? 'md-box--accent' : ''}" />
-      <text x="${x + bw / 2}" y="${y + 26}" class="md-t1 ${isLast ? 'md-t1--accent' : ''}" text-anchor="middle">${s[0]}</text>
-      <text x="${x + bw / 2}" y="${y + 42}" class="md-t2" text-anchor="middle">${s[1]}</text>`;
-  }).join('');
+  const route = `M 76 44 H 444 V 142 H 76`;
+  const drawNodes = (arr, y, reverse) => arr
+    .map((s, idx) => {
+      const col = reverse ? (2 - idx) : idx;
+      const x = col * (bw + gap);
+      const last = reverse && idx === arr.length - 1;
+      return `<rect x="${x}" y="${y}" width="${bw}" height="60" rx="10" class="md-box ${last ? 'md-box--accent' : ''}" />
+        <text x="${x + bw / 2}" y="${y + 26}" class="md-t1 ${last ? 'md-t1--accent' : ''}" text-anchor="middle">${s[0]}</text>
+        <text x="${x + bw / 2}" y="${y + 42}" class="md-t2" text-anchor="middle">${s[1]}</text>`;
+    })
+    .join('');
+
   return `<svg viewBox="0 0 ${w} ${h}" class="mini-svg">
-    <path d="${snakePaths[0]}" class="md-line md-line--flow" />
-    <path d="${snakePaths[1]}" class="md-line md-line--flow" />
-    <path d="${snakePaths[2]}" class="md-line md-line--accent md-line--flow" />
-    <path d="${snakePaths[3]}" class="md-line md-line--accent md-line--flow" />
-    <path d="${snakePaths[4]}" class="md-line md-line--accent md-line--flow" />
-    ${snakePaths.map((d, i) => wireHop(d, '#34d399', 3.6, i, snakePaths.length, snakePaths.length * 0.45)).join('')}
+    ${glowDef(fId)}
+    <path d="M 152 44 H 184" class="md-line" />
+    <path d="M 336 44 H 368" class="md-line" />
+    <path d="M 444 74 V 112" class="md-line md-line--accent" />
+    <path d="M 368 142 H 336" class="md-line md-line--accent" />
+    <path d="M 184 142 H 152" class="md-line md-line--accent" />
+    <g filter="url(#${fId})">${streamDots(route, 2.8, STREAM_OK, 3.6)}</g>
     ${drawNodes(top, 14, false)}
     ${drawNodes(bot, 112, true)}
   </svg>`;
@@ -919,6 +1044,7 @@ drawerTabs.forEach((t) => t.addEventListener('click', () => switchDrawerTab(t.da
 const openBlueprint = (key) => {
   const bp = BLUEPRINTS[key];
   if (!bp || !drawer) return;
+  markExplored(`bp:${key}`);
   lastFocus = document.activeElement;
   document.getElementById('drawer-company').textContent = bp.company;
   document.getElementById('drawer-title').textContent = bp.title;
@@ -944,6 +1070,33 @@ const closeBlueprint = () => {
 
 document.querySelectorAll('[data-system]').forEach((c) => c.addEventListener('click', () => openBlueprint(c.dataset.system)));
 document.querySelectorAll('[data-close-drawer]').forEach((el) => el.addEventListener('click', closeBlueprint));
+
+/* ==========================================================================
+   Clickable KPI Cards & Skill Tags Router
+   ========================================================================== */
+const jumpTo = (sel) => document.querySelector(sel)?.scrollIntoView({ behavior: 'smooth' });
+const openLabScenario = (sc) => {
+  currentScenario = sc;
+  currentMode = 'after';
+  markExplored(`lab:${sc}`);
+  renderLab(true);
+  jumpTo('#lab');
+};
+
+const runKpiAction = (spec) => {
+  if (!spec) return;
+  const [kind, target] = spec.split(':');
+  if (kind === 'lab') openLabScenario(target);
+  else if (kind === 'bp') openBlueprint(target);
+  else if (kind === 'trace') {
+    jumpTo('#top');
+    setTimeout(() => runTrace(target), 350);
+  }
+};
+
+document.querySelectorAll('[data-kpi-action]').forEach((el) => {
+  el.addEventListener('click', () => runKpiAction(el.dataset.kpiAction));
+});
 
 /* ==========================================================================
    Interactive CLI Shell (With Smooth Typing Animation)
@@ -991,9 +1144,9 @@ Databases   : PostgreSQL, Redis, Django ORM, SQL Optimization
 Security    : SSO (Okta/Azure AD/Google), WebAuthn/Passkey, JWT, SAML2, OAuth 2.0
 Integrations: Paddle, Pipedrive, HubSpot, ChartMogul
 Infra/Tools : Docker, Nginx, Gunicorn, AWS (S3, SQS, Fargate, EC2), Pytest, Silk, Grafana`,
-  cp: `Competitive Programming (800+ problems solved):
-  • LeetCode   : Rating 1600+ | 200+ solved — leetcode.com/u/shubham_409
-  • Codeforces : Rating 1160  | 600+ solved — codeforces.com/profile/shubham_409`,
+  cp: `Competitive Programming (920+ problems solved):
+  • LeetCode   : Rating 1600+ | 270+ solved — leetcode.com/u/shubham_409
+  • Codeforces : Rating 1160  | 650+ solved — codeforces.com/profile/shubham_409`,
   education: `• B.Tech — Computer Science | CGPA: 9.1
   Dr. Akhilesh Das Gupta Institute of Technology and Management (2018–2022)
 • 12th Standard — Govt. Sarvodaya Boys Sr. Sec. School (2016)`,
@@ -1005,6 +1158,7 @@ LinkedIn : linkedin.com/in/shubham409`,
   'sudo hire shubham': `[sudo] verified: ************
 ✔ Production track record : 1M+ users, 500+ B2B orgs [OK]
 ✔ Query optimization      : 4–10× fewer DB queries [OK]
+✔ Competitive programming : 920+ solved (LC 270+ / CF 650+) [OK]
 ✔ Ownership mentality     : end-to-end shipper [OK]
 → Reach out: shubhamkmishra409@gmail.com`,
 };
@@ -1034,17 +1188,12 @@ const runCli = (raw) => {
   out.className = 'cli-line';
   cliOutput.appendChild(out);
 
-  if (prefersReduced) {
-    out.textContent = response;
-    cliOutput.scrollTop = cliOutput.scrollHeight;
-    return;
-  }
-  const lines = response.split('\n');
-  lines.forEach((line, i) => {
+  if (prefersReduced) { out.textContent = response; cliOutput.scrollTop = cliOutput.scrollHeight; return; }
+  response.split('\n').forEach((line, i) => {
     setTimeout(() => {
       out.textContent += (i === 0 ? '' : '\n') + line;
       cliOutput.scrollTop = cliOutput.scrollHeight;
-    }, i * 55);
+    }, i * 50);
   });
 };
 
@@ -1057,13 +1206,9 @@ const typeAndRunCli = (cmd) => {
     cliInput.value += cmd[idx++];
     if (idx >= cmd.length) {
       clearInterval(iv);
-      setTimeout(() => {
-        runCli(cmd);
-        cliInput.value = '';
-        isTyping = false;
-      }, 90);
+      setTimeout(() => { runCli(cmd); cliInput.value = ''; isTyping = false; }, 90);
     }
-  }, 28);
+  }, 26);
 };
 
 cliForm?.addEventListener('submit', (e) => { e.preventDefault(); runCli(cliInput.value); cliInput.value = ''; });
@@ -1088,13 +1233,11 @@ const copyText = async (val, label) => {
   try { await navigator.clipboard.writeText(val); showToast(`Copied ${label}`); }
   catch { showToast(val); }
 };
-const jumpTo = (sel) => document.querySelector(sel)?.scrollIntoView({ behavior: 'smooth' });
-const openLabScenario = (sc) => { currentScenario = sc; currentMode = 'after'; renderLab(true); jumpTo('#lab'); };
 
 const ACTIONS = [
-  { label: 'Simulate: SSO Login Request Trace', cat: 'Trace', run: () => { jumpTo('#top'); setTimeout(() => runTrace('sso'), 350); } },
-  { label: 'Simulate: DSPM Database Posture Scan', cat: 'Trace', run: () => { jumpTo('#top'); setTimeout(() => runTrace('dspm'), 350); } },
-  { label: 'Simulate: Paddle → CRM Billing Sync', cat: 'Trace', run: () => { jumpTo('#top'); setTimeout(() => runTrace('billing'), 350); } },
+  { label: 'Simulate: SSO Login Request Trace', cat: 'Trace', run: () => runKpiAction('trace:sso') },
+  { label: 'Simulate: DSPM Database Posture Scan', cat: 'Trace', run: () => runKpiAction('trace:dspm') },
+  { label: 'Simulate: Paddle → CRM Billing Sync', cat: 'Trace', run: () => runKpiAction('trace:billing') },
   { label: 'Case Studies & Architecture', cat: 'Jump', run: () => jumpTo('#architecture') },
   { label: 'Lab: N+1 Query Elimination', cat: 'Lab', run: () => openLabScenario('nplus1') },
   { label: 'Lab: Concurrent License Locking', cat: 'Lab', run: () => openLabScenario('locking') },
@@ -1114,8 +1257,8 @@ const ACTIONS = [
   { label: 'Toggle Light / Dark Theme', cat: 'Theme', run: toggleTheme },
   { label: 'Open GitHub', cat: 'Link', run: () => window.open('https://github.com/shubham409', '_blank', 'noopener') },
   { label: 'Open LinkedIn', cat: 'Link', run: () => window.open('https://linkedin.com/in/shubham409', '_blank', 'noopener') },
-  { label: 'Open LeetCode', cat: 'Link', run: () => window.open('https://leetcode.com/u/shubham_409', '_blank', 'noopener') },
-  { label: 'Open Codeforces', cat: 'Link', run: () => window.open('https://codeforces.com/profile/shubham_409', '_blank', 'noopener') },
+  { label: 'Open LeetCode (270+ solved)', cat: 'Link', run: () => window.open('https://leetcode.com/u/shubham_409', '_blank', 'noopener') },
+  { label: 'Open Codeforces (650+ solved)', cat: 'Link', run: () => window.open('https://codeforces.com/profile/shubham_409', '_blank', 'noopener') },
 ];
 let filtered = [...ACTIONS];
 
