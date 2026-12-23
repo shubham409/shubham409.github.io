@@ -173,9 +173,9 @@ const TRACES = {
   dspm: {
     label: 'DSPM Posture Scan',
     color: '#38bdf8',
-    nodes: ['core', 'pg', 'dspm', 'celery'],
-    edges: ['e-core-pg', 'e-pg-dspm', 'e-celery-pg'],
-    steps: ['Trigger DB Scan', 'Read Grants & Schema', 'Compute Exposure Scores', 'Aggregate Posture', 'Score Updated'],
+    nodes: ['celery', 'pg', 'dspm'],
+    edges: ['e-celery-pg', 'e-pg-dspm'],
+    steps: ['Background Worker Trigger', 'Read Grants & Schema', 'Compute 3-Tier Scores', 'DB Posture Updated'],
   },
   billing: {
     label: 'Paddle → CRM Sync',
@@ -289,6 +289,31 @@ document.querySelectorAll('.trace-btn').forEach((btn) => {
 /* ==========================================================================
    3-Scenario Interactive Performance Lab + Live SVG Data-Flow Lanes
    ========================================================================== */
+const wireHop = (path, color, r, idx, total, cycleDur, beginDelay = 0) => {
+  const t0 = +(idx / total).toFixed(3);
+  const t1 = +((idx + 1) / total).toFixed(3);
+  const bAttr = beginDelay > 0 ? ` begin="${beginDelay}s"` : '';
+  if (total === 1) {
+    return `<circle r="${r}" fill="${color}"${beginDelay > 0 ? ' opacity="0"' : ''}>${beginDelay > 0 ? `<set attributeName="opacity" to="1" begin="${beginDelay}s" />` : ''}<animateMotion dur="${cycleDur}s"${bAttr} repeatCount="indefinite" path="${path}" /></circle>`;
+  }
+  if (idx === 0) {
+    return `<circle r="${r}" fill="${color}"${beginDelay > 0 ? ' opacity="0"' : ''}>
+      <animateMotion dur="${cycleDur}s"${bAttr} repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;${t1};1" path="${path}" />
+      <animate attributeName="opacity" dur="${cycleDur}s"${bAttr} repeatCount="indefinite" calcMode="discrete" values="1;0" keyTimes="0;${t1}" />
+    </circle>`;
+  }
+  if (idx === total - 1) {
+    return `<circle r="${r}" fill="${color}" opacity="0">
+      <animateMotion dur="${cycleDur}s"${bAttr} repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1" keyTimes="0;${t0};1" path="${path}" />
+      <animate attributeName="opacity" dur="${cycleDur}s"${bAttr} repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;${t0}" />
+    </circle>`;
+  }
+  return `<circle r="${r}" fill="${color}" opacity="0">
+    <animateMotion dur="${cycleDur}s"${bAttr} repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;${t0};${t1};1" path="${path}" />
+    <animate attributeName="opacity" dur="${cycleDur}s"${bAttr} repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;${t0};${t1}" />
+  </circle>`;
+};
+
 const buildFlowSvg = (scenario, mode) => {
   const isAfter = mode === 'after';
 
@@ -336,8 +361,10 @@ const buildFlowSvg = (scenario, mode) => {
         <path d="M 206 34 L 400 52" class="fl-wire fl-wire--warn" />
         <path d="M 206 80 L 400 62" class="fl-wire fl-wire--warn" />
         <path d="M 596 56 L 672 56" class="fl-wire fl-wire--warn" />
-        <circle r="4.5" fill="#f87171"><animateMotion dur="1.7s" repeatCount="indefinite" path="M 206 34 L 400 52" /></circle>
-        <circle r="4.5" fill="#fbbf24" opacity="0"><set attributeName="opacity" to="1" begin="0.18s" /><animateMotion dur="1.7s" begin="0.18s" repeatCount="indefinite" path="M 206 80 L 400 62" /></circle>
+        ${wireHop('M 206 34 L 400 52', '#f87171', 4.5, 0, 2, 1.5)}
+        ${wireHop('M 206 80 L 400 62', '#fbbf24', 4.5, 0, 2, 1.5, 0.16)}
+        ${wireHop('M 596 56 L 672 56', '#f87171', 4.5, 1, 2, 1.5)}
+        ${wireHop('M 596 56 L 672 56', '#fbbf24', 4.5, 1, 2, 1.5, 0.16)}
         <rect x="24" y="16" width="182" height="34" rx="8" class="fl-box" />
         <text x="115" y="37" class="fl-title" text-anchor="middle">Request A (reads 1)</text>
         <rect x="24" y="62" width="182" height="34" rx="8" class="fl-box" />
@@ -354,8 +381,10 @@ const buildFlowSvg = (scenario, mode) => {
       <path d="M 206 34 L 388 52" class="fl-wire fl-wire--ok" />
       <path d="M 206 80 L 388 62" class="fl-wire" />
       <path d="M 608 56 L 672 56" class="fl-wire fl-wire--ok" />
-      <circle r="4.5" fill="#34d399"><animateMotion dur="2.1s" repeatCount="indefinite" path="M 206 34 L 388 52" /></circle>
-      <circle r="4" fill="#38bdf8" opacity="0"><set attributeName="opacity" to="1" begin="1.1s" /><animateMotion dur="2.6s" begin="1.1s" repeatCount="indefinite" path="M 206 80 L 388 62" /></circle>
+      ${wireHop('M 206 34 L 388 52', '#34d399', 4.5, 0, 2, 1.8)}
+      ${wireHop('M 608 56 L 672 56', '#34d399', 4.5, 1, 2, 1.8)}
+      ${wireHop('M 206 80 L 388 62', '#38bdf8', 4.2, 0, 2, 1.8, 0.9)}
+      ${wireHop('M 608 56 L 672 56', '#38bdf8', 4.2, 1, 2, 1.8, 0.9)}
       <rect x="24" y="16" width="182" height="34" rx="8" class="fl-box" />
       <text x="115" y="37" class="fl-title" text-anchor="middle">Request A (1st lock)</text>
       <rect x="24" y="62" width="182" height="34" rx="8" class="fl-box" />
@@ -374,7 +403,8 @@ const buildFlowSvg = (scenario, mode) => {
     return `<svg viewBox="0 0 860 112" class="flow-lane__svg" role="img" aria-label="Synchronous blocking email loop causing timeout">
       <path d="M 196 56 L 348 56" class="fl-wire fl-wire--warn" />
       <path d="M 548 56 L 672 56" class="fl-wire fl-wire--warn" />
-      <circle r="4.5" fill="#f87171"><animateMotion dur="3.4s" repeatCount="indefinite" path="M 196 56 L 672 56" /></circle>
+      ${wireHop('M 196 56 L 348 56', '#f87171', 4.5, 0, 2, 1.8)}
+      ${wireHop('M 548 56 L 672 56', '#f87171', 4.5, 1, 2, 1.8)}
       <rect x="24" y="24" width="172" height="64" rx="12" class="fl-box" />
       <text x="110" y="51" class="fl-title" text-anchor="middle">HTTP Request</text>
       <text x="110" y="69" class="fl-sub" text-anchor="middle">Client waiting...</text>
@@ -391,10 +421,10 @@ const buildFlowSvg = (scenario, mode) => {
     <path d="M 436 56 L 516 56" class="fl-wire fl-wire--ok" />
     <path d="M 672 44 L 716 32" class="fl-wire fl-wire--ok" />
     <path d="M 672 68 L 716 80" class="fl-wire fl-wire--ok" />
-    <circle r="4" fill="#34d399"><animateMotion dur="1.4s" repeatCount="indefinite" path="M 186 56 L 266 56" /></circle>
-    <circle r="3.6" fill="#38bdf8" opacity="0"><set attributeName="opacity" to="1" begin="0.4s" /><animateMotion dur="1.6s" begin="0.4s" repeatCount="indefinite" path="M 436 56 L 516 56" /></circle>
-    <circle r="3.4" fill="#34d399" opacity="0"><set attributeName="opacity" to="1" begin="0.8s" /><animateMotion dur="1.2s" begin="0.8s" repeatCount="indefinite" path="M 672 44 L 716 32" /></circle>
-    <circle r="3.4" fill="#fbbf24" opacity="0"><set attributeName="opacity" to="1" begin="0.9s" /><animateMotion dur="1.3s" begin="0.9s" repeatCount="indefinite" path="M 672 68 L 716 80" /></circle>
+    ${wireHop('M 186 56 L 266 56', '#34d399', 4.2, 0, 3, 1.5)}
+    ${wireHop('M 436 56 L 516 56', '#38bdf8', 4.0, 1, 3, 1.5)}
+    ${wireHop('M 672 44 L 716 32', '#34d399', 3.6, 2, 3, 1.5)}
+    ${wireHop('M 672 68 L 716 80', '#fbbf24', 3.6, 2, 3, 1.5)}
     <rect x="24" y="24" width="162" height="64" rx="12" class="fl-box fl-box--accent" />
     <text x="105" y="51" class="fl-title" text-anchor="middle">Instant 202 OK</text>
     <text x="105" y="69" class="fl-sub" text-anchor="middle">API stays responsive</text>
@@ -677,12 +707,16 @@ const makeSvgFlow = (idKey, steps) => {
   if (steps.length <= 4) {
     const bw = 112;
     const gap = (w - steps.length * bw) / (steps.length - 1 || 1);
+    const segPaths = [];
     const connectors = steps.map((_, i) => {
       if (i === 0) return '';
       const x = i * (bw + gap);
       const isLast = i === steps.length - 1;
-      return `<path d="M ${x - gap} 60 H ${x}" class="md-line md-line--flow ${isLast ? 'md-line--accent' : ''}" />`;
+      const d = `M ${x - gap} 60 H ${x}`;
+      segPaths.push(d);
+      return `<path d="${d}" class="md-line md-line--flow ${isLast ? 'md-line--accent' : ''}" />`;
     }).join('');
+    const hops = segPaths.map((d, i) => wireHop(d, '#34d399', 3.6, i, segPaths.length, segPaths.length * 0.5)).join('');
     const nodes = steps.map((s, i) => {
       const x = i * (bw + gap);
       const isLast = i === steps.length - 1;
@@ -692,27 +726,23 @@ const makeSvgFlow = (idKey, steps) => {
         <text x="${x + bw / 2}" y="72" class="md-t2" text-anchor="middle">${s[1]}</text>`;
     }).join('');
     return `<svg viewBox="0 0 ${w} ${h}" class="mini-svg">
-      <path id="bp-${idKey}" d="M ${bw} 60 H ${w - bw}" fill="none" stroke="none" />
       ${connectors}
-      <circle r="3.6" fill="#34d399"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#bp-${idKey}" /></animateMotion></circle>
+      ${hops}
       ${nodes}
     </svg>`;
   }
   const top = steps.slice(0, 3);
   const bot = steps.slice(3);
-  const drawConnectors = (arr, y, reverse) => arr.map((_, idx) => {
-    if (idx === 0) return '';
-    const bw = 152;
-    const gap = 32;
-    const col = reverse ? (2 - idx) : idx;
-    const x = col * (bw + gap);
-    return reverse
-      ? `<path d="M ${x + bw} ${y + 30} H ${x + bw + gap}" class="md-line md-line--accent md-line--flow" />`
-      : `<path d="M ${x - gap} ${y + 30} H ${x}" class="md-line md-line--flow" />`;
-  }).join('');
+  const bw = 152;
+  const gap = 32;
+  const snakePaths = [
+    `M ${bw} 44 H ${bw + gap}`,
+    `M ${2 * bw + gap} 44 H ${2 * bw + 2 * gap}`,
+    `M 444 74 V 112`,
+    `M ${2 * bw + 2 * gap} 142 H ${2 * bw + gap}`,
+    `M ${bw + gap} 142 H ${bw}`,
+  ];
   const drawNodes = (arr, y, reverse) => arr.map((s, idx) => {
-    const bw = 152;
-    const gap = 32;
     const col = reverse ? (2 - idx) : idx;
     const x = col * (bw + gap);
     const isLast = reverse && idx === arr.length - 1;
@@ -722,11 +752,12 @@ const makeSvgFlow = (idKey, steps) => {
       <text x="${x + bw / 2}" y="${y + 42}" class="md-t2" text-anchor="middle">${s[1]}</text>`;
   }).join('');
   return `<svg viewBox="0 0 ${w} ${h}" class="mini-svg">
-    <path id="bp-${idKey}" d="M 152 44 H 444 V 142 H 152" fill="none" stroke="none" />
-    ${drawConnectors(top, 14, false)}
-    <path d="M 444 74 V 112" class="md-line md-line--accent md-line--flow" />
-    ${drawConnectors(bot, 112, true)}
-    <circle r="3.8" fill="#34d399"><animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#bp-${idKey}" /></animateMotion></circle>
+    <path d="${snakePaths[0]}" class="md-line md-line--flow" />
+    <path d="${snakePaths[1]}" class="md-line md-line--flow" />
+    <path d="${snakePaths[2]}" class="md-line md-line--accent md-line--flow" />
+    <path d="${snakePaths[3]}" class="md-line md-line--accent md-line--flow" />
+    <path d="${snakePaths[4]}" class="md-line md-line--accent md-line--flow" />
+    ${snakePaths.map((d, i) => wireHop(d, '#34d399', 3.6, i, snakePaths.length, snakePaths.length * 0.45)).join('')}
     ${drawNodes(top, 14, false)}
     ${drawNodes(bot, 112, true)}
   </svg>`;
