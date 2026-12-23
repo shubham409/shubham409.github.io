@@ -23,7 +23,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=4.0" />
+  <link rel="stylesheet" href="styles.css?v=4.1" />
 </head>
 <body>
   <!-- Scroll progress indicator -->
@@ -412,24 +412,24 @@
             </p>
             <div class="mini-diagram" aria-hidden="true">
               <svg viewBox="0 0 540 108" class="mini-svg">
-                <path id="md-dspm-flow" d="M 59 54 L 479 54" fill="none" stroke="none" />
+                <path id="md-dspm-flow" d="M 112 54 H 424" fill="none" stroke="none" />
+                <path d="M112 54 H146" class="md-line md-line--flow" />
+                <path d="M252 54 H286" class="md-line md-line--flow" />
+                <path d="M392 54 H424" class="md-line md-line--accent md-line--flow" />
+                <circle r="3.2" fill="#34d399"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#md-dspm-flow" /></animateMotion></circle>
                 <rect x="6" y="28" width="106" height="52" rx="9" class="md-box" />
                 <text x="59" y="51" class="md-t1" text-anchor="middle">Column</text>
                 <text x="59" y="66" class="md-t2" text-anchor="middle">Grants &amp; PII</text>
-                <path d="M112 54 H146" class="md-line md-line--flow" />
                 <rect x="146" y="28" width="106" height="52" rx="9" class="md-box" />
                 <text x="199" y="51" class="md-t1" text-anchor="middle">Table</text>
                 <text x="199" y="66" class="md-t2" text-anchor="middle">Encryption gap</text>
-                <path d="M252 54 H286" class="md-line md-line--flow" />
                 <rect x="286" y="28" width="106" height="52" rx="9" class="md-box" />
                 <text x="339" y="51" class="md-t1" text-anchor="middle">Schema</text>
                 <text x="339" y="66" class="md-t2" text-anchor="middle">Role roll-up</text>
-                <path d="M392 54 H424" class="md-line md-line--accent md-line--flow" />
                 <rect x="424" y="18" width="110" height="72" rx="10" class="md-box md-box--accent" />
                 <text x="479" y="45" class="md-t1 md-t1--accent" text-anchor="middle">Posture</text>
                 <text x="479" y="63" class="md-score" text-anchor="middle">SCORE</text>
                 <text x="479" y="78" class="md-t2" text-anchor="middle">Per database</text>
-                <circle r="3" fill="#34d399"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#md-dspm-flow" /></animateMotion></circle>
               </svg>
             </div>
             <div class="bento-card__foot">
@@ -450,9 +450,12 @@
             </p>
             <div class="mini-diagram" aria-hidden="true">
               <svg viewBox="0 0 540 108" class="mini-svg">
-                <path id="md-auth-1" d="M132 21 C172 21, 172 54, 206 54 H460" class="md-line md-line--flow" />
-                <path id="md-auth-2" d="M132 54 H460" class="md-line md-line--flow" />
+                <path id="md-auth-1" d="M132 21 C172 21, 172 54, 206 54 H392" class="md-line md-line--flow" />
+                <path id="md-auth-2" d="M132 54 H392" class="md-line md-line--flow" />
                 <path id="md-auth-3" d="M132 87 C172 87, 172 54, 206 54" class="md-line md-line--flow" />
+                <path d="M350 54 H392" class="md-line md-line--accent md-line--flow" />
+                <circle r="3.0" fill="#34d399"><animateMotion dur="2.5s" repeatCount="indefinite"><mpath href="#md-auth-1" /></animateMotion></circle>
+                <circle r="3.0" fill="#38bdf8" opacity="0"><set attributeName="opacity" to="1" begin="0.8s" /><animateMotion dur="2.3s" begin="0.8s" repeatCount="indefinite"><mpath href="#md-auth-2" /></animateMotion></circle>
                 <rect x="6" y="8" width="126" height="26" rx="6" class="md-box" />
                 <text x="69" y="25" class="md-t2" text-anchor="middle">Okta (SAML2)</text>
                 <rect x="6" y="41" width="126" height="26" rx="6" class="md-box" />
@@ -462,12 +465,9 @@
                 <rect x="206" y="24" width="144" height="60" rx="10" class="md-box md-box--accent" />
                 <text x="278" y="49" class="md-t1 md-t1--accent" text-anchor="middle">Auth Gateway</text>
                 <text x="278" y="66" class="md-t2" text-anchor="middle">WebAuthn / Passkey</text>
-                <path d="M350 54 H392" class="md-line md-line--accent md-line--flow" />
                 <rect x="392" y="24" width="142" height="60" rx="10" class="md-box" />
                 <text x="463" y="49" class="md-t1" text-anchor="middle">JWT Sessions</text>
                 <text x="463" y="66" class="md-t2" text-anchor="middle">5,000+ admins</text>
-                <circle r="2.8" fill="#34d399"><animateMotion dur="2.5s" repeatCount="indefinite"><mpath href="#md-auth-1" /></animateMotion></circle>
-                <circle r="2.8" fill="#38bdf8" opacity="0"><set attributeName="opacity" to="1" begin="0.8s" /><animateMotion dur="2.3s" begin="0.8s" repeatCount="indefinite"><mpath href="#md-auth-2" /></animateMotion></circle>
               </svg>
             </div>
             <div class="bento-card__foot">
@@ -982,6 +982,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js?v=4.0"></script>
+  <script src="script.js?v=4.1"></script>
 </body>
 </html>

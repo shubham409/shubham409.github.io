@@ -677,46 +677,58 @@ const makeSvgFlow = (idKey, steps) => {
   if (steps.length <= 4) {
     const bw = 112;
     const gap = (w - steps.length * bw) / (steps.length - 1 || 1);
-    const items = steps.map((s, i) => {
+    const connectors = steps.map((_, i) => {
+      if (i === 0) return '';
+      const x = i * (bw + gap);
+      const isLast = i === steps.length - 1;
+      return `<path d="M ${x - gap} 60 H ${x}" class="md-line md-line--flow ${isLast ? 'md-line--accent' : ''}" />`;
+    }).join('');
+    const nodes = steps.map((s, i) => {
       const x = i * (bw + gap);
       const isLast = i === steps.length - 1;
       return `
-        ${i > 0 ? `<path d="M ${x - gap} 60 H ${x}" class="md-line md-line--flow ${isLast ? 'md-line--accent' : ''}" />` : ''}
         <rect x="${x}" y="30" width="${bw}" height="60" rx="10" class="md-box ${isLast ? 'md-box--accent' : ''}" />
         <text x="${x + bw / 2}" y="56" class="md-t1 ${isLast ? 'md-t1--accent' : ''}" text-anchor="middle">${s[0]}</text>
         <text x="${x + bw / 2}" y="72" class="md-t2" text-anchor="middle">${s[1]}</text>`;
     }).join('');
     return `<svg viewBox="0 0 ${w} ${h}" class="mini-svg">
-      <path id="bp-${idKey}" d="M 56 60 H ${w - 56}" fill="none" stroke="none" />
-      ${items}
+      <path id="bp-${idKey}" d="M ${bw} 60 H ${w - bw}" fill="none" stroke="none" />
+      ${connectors}
       <circle r="3.6" fill="#34d399"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#bp-${idKey}" /></animateMotion></circle>
+      ${nodes}
     </svg>`;
   }
   const top = steps.slice(0, 3);
   const bot = steps.slice(3);
-  const drawRow = (arr, y, reverse) => arr.map((s, idx) => {
+  const drawConnectors = (arr, y, reverse) => arr.map((_, idx) => {
+    if (idx === 0) return '';
+    const bw = 152;
+    const gap = 32;
+    const col = reverse ? (2 - idx) : idx;
+    const x = col * (bw + gap);
+    return reverse
+      ? `<path d="M ${x + bw} ${y + 30} H ${x + bw + gap}" class="md-line md-line--accent md-line--flow" />`
+      : `<path d="M ${x - gap} ${y + 30} H ${x}" class="md-line md-line--flow" />`;
+  }).join('');
+  const drawNodes = (arr, y, reverse) => arr.map((s, idx) => {
     const bw = 152;
     const gap = 32;
     const col = reverse ? (2 - idx) : idx;
     const x = col * (bw + gap);
     const isLast = reverse && idx === arr.length - 1;
-    const connector = idx > 0
-      ? (reverse
-        ? `<path d="M ${x + bw} ${y + 30} H ${x + bw + gap}" class="md-line md-line--accent md-line--flow" />`
-        : `<path d="M ${x - gap} ${y + 30} H ${x}" class="md-line md-line--flow" />`)
-      : '';
     return `
-      ${connector}
       <rect x="${x}" y="${y}" width="${bw}" height="60" rx="10" class="md-box ${isLast ? 'md-box--accent' : ''}" />
       <text x="${x + bw / 2}" y="${y + 26}" class="md-t1 ${isLast ? 'md-t1--accent' : ''}" text-anchor="middle">${s[0]}</text>
       <text x="${x + bw / 2}" y="${y + 42}" class="md-t2" text-anchor="middle">${s[1]}</text>`;
   }).join('');
   return `<svg viewBox="0 0 ${w} ${h}" class="mini-svg">
-    <path id="bp-${idKey}" d="M 76 44 H 444 V 142 H 76" fill="none" stroke="none" />
-    ${drawRow(top, 14, false)}
+    <path id="bp-${idKey}" d="M 152 44 H 444 V 142 H 152" fill="none" stroke="none" />
+    ${drawConnectors(top, 14, false)}
     <path d="M 444 74 V 112" class="md-line md-line--accent md-line--flow" />
-    ${drawRow(bot, 112, true)}
+    ${drawConnectors(bot, 112, true)}
     <circle r="3.8" fill="#34d399"><animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#bp-${idKey}" /></animateMotion></circle>
+    ${drawNodes(top, 14, false)}
+    ${drawNodes(bot, 112, true)}
   </svg>`;
 };
 
