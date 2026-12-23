@@ -42,18 +42,17 @@ const showToast = (msg) => {
    - Negative begin offsets => evenly spaced dots ALREADY flowing at frame 0
    - Always painted BEFORE 100% opaque node boxes => never visible over text
    ========================================================================== */
-const STREAM_OK = ['#34d399', '#38bdf8', '#fbbf24'];
-const STREAM_WARN = ['#f87171', '#fbbf24', '#f87171'];
+const STREAM_OK = ['#10b981', '#60a5fa'];
+const STREAM_WARN = ['#f87171', '#fbbf24'];
 
-const glowDef = (id) =>
-  `<defs><filter id="${id}" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+const glowDef = () => '';
 
-const streamDots = (pathD, dur, colors = STREAM_OK, r = 3.5, offsetPhase = 0) => {
+const streamDots = (pathD, dur, colors = STREAM_OK, r = 2.9, offsetPhase = 0) => {
   const n = colors.length;
   return colors
     .map((c, i) => {
       const negBegin = -(((i / n) + offsetPhase) * dur).toFixed(2);
-      return `<circle r="${r}" fill="${c}"><animateMotion dur="${dur}s" begin="${negBegin}s" repeatCount="indefinite" path="${pathD}" /></circle>`;
+      return `<circle r="${r}" fill="${c}" opacity="0.88"><animateMotion dur="${dur}s" begin="${negBegin}s" repeatCount="indefinite" path="${pathD}" /></circle>`;
     })
     .join('');
 };
@@ -160,7 +159,7 @@ navLinks.forEach((a) => a.addEventListener('mouseenter', () => {
 primaryNav?.addEventListener('mouseleave', syncNavGlider);
 
 /* ==========================================================================
-   Spotlight Hover Tracking & Telemetry Heartbeat Sparkline
+   Spotlight Hover Tracking
    ========================================================================== */
 document.querySelectorAll('.spotlight-card').forEach((card) => {
   card.addEventListener('pointermove', (e) => {
@@ -169,14 +168,6 @@ document.querySelectorAll('.spotlight-card').forEach((card) => {
     card.style.setProperty('--my', `${e.clientY - r.top}px`);
   });
 });
-
-const hbContainer = document.getElementById('heartbeat-bars');
-if (hbContainer) {
-  const heights = [45, 72, 58, 88, 64, 92, 54, 78, 96, 62, 70, 84, 52, 76, 90, 68, 80, 60, 86, 74];
-  hbContainer.innerHTML = heights
-    .map((h, i) => `<span class="hb-bar" style="height:${h}%;animation-delay:${(i * 0.09).toFixed(2)}s;animation-duration:${(1.4 + (i % 4) * 0.28).toFixed(2)}s"></span>`)
-    .join('');
-}
 
 /* ==========================================================================
    Interactive System Topology + End-to-End Request Tracer
@@ -301,7 +292,7 @@ const runTrace = (key) => {
     .join('');
 
   const stepEls = traceStepsEl.querySelectorAll('.trace-step');
-  const stepDelay = prefersReduced ? 0 : 540;
+  const stepDelay = prefersReduced ? 0 : 720;
 
   tr.nodes.forEach((nodeId, idx) => {
     traceTimers.push(setTimeout(() => {
@@ -316,7 +307,7 @@ const runTrace = (key) => {
           c.setAttribute('r', '5.5');
           c.setAttribute('fill', tr.color);
           const am = document.createElementNS(ns, 'animateMotion');
-          am.setAttribute('dur', '0.54s');
+          am.setAttribute('dur', '0.72s');
           am.setAttribute('fill', 'freeze');
           const mp = document.createElementNS(ns, 'mpath');
           mp.setAttributeNS('http://www.w3.org/1999/xlink', 'href', `#${tr.edges[idx]}`);
@@ -386,15 +377,14 @@ const buildMiniFlowSvg = (key, spec) => {
     const p2 = 'M 69 54 H 463';
     const p3 = 'M 69 87 H 132 C 172 87, 172 54, 206 54 H 463';
     return `<svg viewBox="0 0 540 108" class="mini-svg">
-      ${glowDef(fId)}
       <path d="M132 21 C172 21, 172 54, 206 54 H392" class="md-line" />
       <path d="M132 54 H392" class="md-line" />
       <path d="M132 87 C172 87, 172 54, 206 54" class="md-line" />
       <path d="M350 54 H392" class="md-line md-line--accent" />
-      <g filter="url(#${fId})">
-        ${streamDots(p1, 2.2, ['#34d399', '#38bdf8'], 3.2, 0)}
-        ${streamDots(p2, 2.0, ['#38bdf8', '#fbbf24'], 3.2, 0.25)}
-        ${streamDots(p3, 2.3, ['#fbbf24', '#34d399'], 3.2, 0.5)}
+      <g>
+        ${streamDots(p1, 6.2, ['#10b981'], 2.8, 0)}
+        ${streamDots(p2, 5.8, ['#60a5fa'], 2.8, 0.35)}
+        ${streamDots(p3, 6.4, ['#10b981'], 2.8, 0.68)}
       </g>
       <rect x="6" y="8" width="126" height="26" rx="6" class="md-box" />
       <text x="69" y="25" class="md-t2" text-anchor="middle">${spec.sources[0]}</text>
@@ -428,9 +418,8 @@ const buildMiniFlowSvg = (key, spec) => {
     .join('');
 
   return `<svg viewBox="0 0 540 108" class="mini-svg">
-    ${glowDef(fId)}
     ${rails}
-    <g filter="url(#${fId})">${streamDots(route, 2.3, STREAM_OK, 3.4)}</g>
+    <g>${streamDots(route, 6.0, STREAM_OK, 2.9)}</g>
     ${nodes}
   </svg>`;
 };
@@ -453,9 +442,9 @@ const buildFlowSvg = (scenario, mode) => {
         ${glowDef(fId)}
         <path d="M 129 48 H 731" class="fl-wire fl-wire--warn" />
         <path d="M 731 66 H 129" class="fl-wire fl-wire--warn" />
-        <g filter="url(#${fId})">
-          ${streamDots('M 129 48 H 731', 1.65, STREAM_WARN, 3.8)}
-          ${streamDots('M 731 66 H 129', 1.65, ['#fbbf24', '#f87171', '#fbbf24'], 3.8, 0.18)}
+        <g>
+          ${streamDots('M 129 48 H 731', 4.6, ['#f87171', '#fbbf24', '#f87171'], 3.2)}
+          ${streamDots('M 731 66 H 129', 4.6, ['#fbbf24', '#f87171', '#fbbf24'], 3.2, 0.2)}
         </g>
         <rect x="28" y="24" width="202" height="64" rx="12" class="fl-box" />
         <text x="129" y="51" class="fl-title" text-anchor="middle">Django API View</text>
@@ -470,9 +459,9 @@ const buildFlowSvg = (scenario, mode) => {
       ${glowDef(fId)}
       <path d="M 129 48 H 731" class="fl-wire fl-wire--ok" />
       <path d="M 731 66 H 129" class="fl-wire fl-wire--ok" />
-      <g filter="url(#${fId})">
-        ${streamDots('M 129 48 H 731', 2.0, ['#34d399', '#38bdf8'], 4.2)}
-        ${streamDots('M 731 66 H 129', 2.0, ['#38bdf8', '#34d399'], 4.2, 0.5)}
+      <g>
+        ${streamDots('M 129 48 H 731', 5.6, ['#10b981'], 3.5)}
+        ${streamDots('M 731 66 H 129', 5.6, ['#60a5fa'], 3.5, 0.5)}
       </g>
       <rect x="28" y="24" width="202" height="64" rx="12" class="fl-box" />
       <text x="129" y="51" class="fl-title" text-anchor="middle">Django API View</text>
@@ -490,9 +479,9 @@ const buildFlowSvg = (scenario, mode) => {
         ${glowDef(fId)}
         <path d="M 115 33 H 206 L 498 56 H 754" class="fl-wire fl-wire--warn" />
         <path d="M 115 79 H 206 L 498 56 H 754" class="fl-wire fl-wire--warn" />
-        <g filter="url(#${fId})">
-          ${streamDots('M 115 33 H 206 L 498 56 H 754', 2.0, ['#f87171', '#fbbf24'], 4.0)}
-          ${streamDots('M 115 79 H 206 L 498 56 H 754', 2.0, ['#fbbf24', '#f87171'], 4.0, 0.08)}
+        <g>
+          ${streamDots('M 115 33 H 206 L 498 56 H 754', 5.0, ['#f87171'], 3.4)}
+          ${streamDots('M 115 79 H 206 L 498 56 H 754', 5.0, ['#fbbf24'], 3.4, 0.08)}
         </g>
         <rect x="24" y="16" width="182" height="34" rx="8" class="fl-box" />
         <text x="115" y="37" class="fl-title" text-anchor="middle">Request A (reads 1)</text>
@@ -510,9 +499,9 @@ const buildFlowSvg = (scenario, mode) => {
       ${glowDef(fId)}
       <path d="M 115 33 H 206 L 498 56 H 754" class="fl-wire fl-wire--ok" />
       <path d="M 115 79 H 206 L 498 56 H 754" class="fl-wire" />
-      <g filter="url(#${fId})">
-        ${streamDots('M 115 33 H 206 L 498 56 H 754', 2.2, ['#34d399', '#fbbf24'], 4.0)}
-        ${streamDots('M 115 79 H 206 L 498 56 H 754', 2.2, ['#38bdf8'], 3.8, 0.5)}
+      <g>
+        ${streamDots('M 115 33 H 206 L 498 56 H 754', 5.8, ['#10b981'], 3.4)}
+        ${streamDots('M 115 79 H 206 L 498 56 H 754', 5.8, ['#60a5fa'], 3.2, 0.5)}
       </g>
       <rect x="24" y="16" width="182" height="34" rx="8" class="fl-box" />
       <text x="115" y="37" class="fl-title" text-anchor="middle">Request A (1st lock)</text>
@@ -532,7 +521,7 @@ const buildFlowSvg = (scenario, mode) => {
     return `<svg viewBox="0 0 860 112" class="flow-lane__svg" role="img" aria-label="Synchronous blocking email loop causing timeout">
       ${glowDef(fId)}
       <path d="M 110 56 H 754" class="fl-wire fl-wire--warn" />
-      <g filter="url(#${fId})">${streamDots('M 110 56 H 754', 2.4, STREAM_WARN, 4.0)}</g>
+      <g>${streamDots('M 110 56 H 754', 6.2, STREAM_WARN, 3.4)}</g>
       <rect x="24" y="24" width="172" height="64" rx="12" class="fl-box" />
       <text x="110" y="51" class="fl-title" text-anchor="middle">HTTP Request</text>
       <text x="110" y="69" class="fl-sub" text-anchor="middle">Client waiting...</text>
@@ -548,9 +537,9 @@ const buildFlowSvg = (scenario, mode) => {
     ${glowDef(fId)}
     <path d="M 105 56 H 672 L 777 31" class="fl-wire fl-wire--ok" />
     <path d="M 105 56 H 672 L 777 81" class="fl-wire fl-wire--ok" />
-    <g filter="url(#${fId})">
-      ${streamDots('M 105 56 H 672 L 777 31', 2.4, STREAM_OK, 3.8)}
-      ${streamDots('M 105 56 H 672 L 777 81', 2.4, ['#fbbf24', '#34d399', '#38bdf8'], 3.8, 0.16)}
+    <g>
+      ${streamDots('M 105 56 H 672 L 777 31', 5.8, STREAM_OK, 3.2)}
+      ${streamDots('M 105 56 H 672 L 777 81', 5.8, ['#60a5fa'], 3.2, 0.25)}
     </g>
     <rect x="24" y="24" width="162" height="64" rx="12" class="fl-box fl-box--accent" />
     <text x="105" y="51" class="fl-title" text-anchor="middle">Instant 202 OK</text>
@@ -852,9 +841,8 @@ const makeSvgFlow = (idKey, steps) => {
       .join('');
     const route = `M ${bw / 2} 60 H ${w - bw / 2}`;
     return `<svg viewBox="0 0 ${w} ${h}" class="mini-svg">
-      ${glowDef(fId)}
       ${connectors}
-      <g filter="url(#${fId})">${streamDots(route, 2.2, STREAM_OK, 3.6)}</g>
+      <g>${streamDots(route, 5.8, STREAM_OK, 3.0)}</g>
       ${nodes}
     </svg>`;
   }
@@ -876,13 +864,12 @@ const makeSvgFlow = (idKey, steps) => {
     .join('');
 
   return `<svg viewBox="0 0 ${w} ${h}" class="mini-svg">
-    ${glowDef(fId)}
     <path d="M 152 44 H 184" class="md-line" />
     <path d="M 336 44 H 368" class="md-line" />
     <path d="M 444 74 V 112" class="md-line md-line--accent" />
     <path d="M 368 142 H 336" class="md-line md-line--accent" />
     <path d="M 184 142 H 152" class="md-line md-line--accent" />
-    <g filter="url(#${fId})">${streamDots(route, 2.8, STREAM_OK, 3.6)}</g>
+    <g>${streamDots(route, 7.2, STREAM_OK, 3.1)}</g>
     ${drawNodes(top, 14, false)}
     ${drawNodes(bot, 112, true)}
   </svg>`;

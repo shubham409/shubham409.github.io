@@ -23,7 +23,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=5.0" />
+  <link rel="stylesheet" href="styles.css?v=5.1" />
 </head>
 <body>
   <!-- Scroll progress indicator -->
@@ -219,15 +219,6 @@
               </div>
               <span class="telemetry-card__cgpa">CGPA 9.1 · 920+ DSA</span>
             </div>
-
-            <!-- Live Grafana-style Throughput Sparkline -->
-            <div class="heartbeat-strip" aria-hidden="true">
-              <div class="heartbeat-strip__label">
-                <span class="status-dot"></span>
-                <span>All systems nominal</span>
-              </div>
-              <div class="heartbeat-bars" id="heartbeat-bars"></div>
-            </div>
           </div>
         </div>
 
@@ -256,15 +247,6 @@
 
           <div class="topology-wrap">
             <svg class="topology-svg" id="topology-svg" viewBox="0 0 1000 300" role="img" aria-label="Architecture diagram showing how users, auth, Django core, PostgreSQL, Celery workers, DSPM scorer, and billing pipelines connect">
-              <defs>
-                <filter id="pulseGlow" x="-80%" y="-80%" width="260%" height="260%">
-                  <feGaussianBlur stdDeviation="4" result="blur" />
-                  <feMerge>
-                    <feMergeNode in="blur" />
-                    <feMergeNode in="SourceGraphic" />
-                  </feMerge>
-                </filter>
-              </defs>
               <g class="topo-edges">
                 <path id="e-clients-auth" class="topo-edge" data-from="clients" data-to="auth" d="M 164 150 C 210 150, 210 88, 248 88" />
                 <path id="e-clients-core" class="topo-edge" data-from="clients" data-to="core" d="M 164 150 L 452 150" />
@@ -280,22 +262,19 @@
                 <path id="rt-worker-dspm" fill="none" stroke="none" d="M 748 228 L 748 72 L 916 72" />
               </g>
 
-              <g class="topo-packets" id="topo-ambient-packets" filter="url(#pulseGlow)" aria-hidden="true">
-                <!-- Route 1: Clients -> Auth -> Core -> PostgreSQL -> DSPM (multi-color continuous stream) -->
-                <circle r="3.4" fill="#34d399"><animateMotion dur="3.4s" begin="0s" repeatCount="indefinite"><mpath href="#rt-sso-dspm" /></animateMotion></circle>
-                <circle r="3.4" fill="#38bdf8"><animateMotion dur="3.4s" begin="-1.13s" repeatCount="indefinite"><mpath href="#rt-sso-dspm" /></animateMotion></circle>
-                <circle r="3.4" fill="#fbbf24"><animateMotion dur="3.4s" begin="-2.26s" repeatCount="indefinite"><mpath href="#rt-sso-dspm" /></animateMotion></circle>
+              <g class="topo-packets" id="topo-ambient-packets" aria-hidden="true">
+                <!-- Route 1: Clients -> Auth -> Core -> PostgreSQL -> DSPM (calm, readable speed) -->
+                <circle r="3" fill="#10b981"><animateMotion dur="9s" begin="0s" repeatCount="indefinite"><mpath href="#rt-sso-dspm" /></animateMotion></circle>
+                <circle r="3" fill="#60a5fa"><animateMotion dur="9s" begin="-4.5s" repeatCount="indefinite"><mpath href="#rt-sso-dspm" /></animateMotion></circle>
                 <!-- Route 2: Clients -> Core -> Celery -> Billing & CRM -->
-                <circle r="3.4" fill="#fbbf24"><animateMotion dur="3.0s" begin="-0.3s" repeatCount="indefinite"><mpath href="#rt-api-crm" /></animateMotion></circle>
-                <circle r="3.4" fill="#34d399"><animateMotion dur="3.0s" begin="-1.3s" repeatCount="indefinite"><mpath href="#rt-api-crm" /></animateMotion></circle>
-                <circle r="3.4" fill="#38bdf8"><animateMotion dur="3.0s" begin="-2.3s" repeatCount="indefinite"><mpath href="#rt-api-crm" /></animateMotion></circle>
+                <circle r="3" fill="#60a5fa"><animateMotion dur="8.5s" begin="-1.5s" repeatCount="indefinite"><mpath href="#rt-api-crm" /></animateMotion></circle>
+                <circle r="3" fill="#10b981"><animateMotion dur="8.5s" begin="-5.75s" repeatCount="indefinite"><mpath href="#rt-api-crm" /></animateMotion></circle>
                 <!-- Route 3: Celery -> PostgreSQL -> DSPM -->
-                <circle r="3.1" fill="#38bdf8"><animateMotion dur="2.1s" begin="-0.4s" repeatCount="indefinite"><mpath href="#rt-worker-dspm" /></animateMotion></circle>
-                <circle r="3.1" fill="#34d399"><animateMotion dur="2.1s" begin="-1.45s" repeatCount="indefinite"><mpath href="#rt-worker-dspm" /></animateMotion></circle>
+                <circle r="2.8" fill="#10b981"><animateMotion dur="6.5s" begin="-1.2s" repeatCount="indefinite"><mpath href="#rt-worker-dspm" /></animateMotion></circle>
               </g>
 
               <!-- Dynamic trace runner packet layer -->
-              <g id="topo-trace-layer" filter="url(#pulseGlow)" aria-hidden="true"></g>
+              <g id="topo-trace-layer" aria-hidden="true"></g>
 
               <g class="topo-node" data-node="clients" tabindex="0" role="button" aria-label="Inspect Enterprise Clients node">
                 <rect x="24" y="118" width="140" height="64" rx="12" />
@@ -374,11 +353,6 @@
     <section class="section section--tight" aria-label="Engineering principles">
       <div class="container">
         <div class="principles-grid reveal">
-          <div class="principles-rail" aria-hidden="true">
-            <span class="principles-rail__pulse"></span>
-            <span class="principles-rail__pulse principles-rail__pulse--2"></span>
-            <span class="principles-rail__pulse principles-rail__pulse--3"></span>
-          </div>
           <article class="principle">
             <span class="principle__num">01</span>
             <h3>Measure before optimizing</h3>
@@ -978,6 +952,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js?v=5.0"></script>
+  <script src="script.js?v=5.1"></script>
 </body>
 </html>

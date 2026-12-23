@@ -1279,9 +1279,8 @@ a.contact-item__val:hover { color: var(--accent-hi); }
 
 .topo-node.is-traced rect {
   stroke: var(--accent-hi);
-  stroke-width: 2.3;
+  stroke-width: 2;
   fill: color-mix(in srgb, var(--accent) 14%, var(--surface));
-  filter: drop-shadow(0 0 12px rgba(16, 185, 129, 0.42));
 }
 .topo-edge.is-traced {
   stroke: var(--accent-hi);
@@ -1495,40 +1494,8 @@ a.contact-item__val:hover { color: var(--accent-hi); }
    VERSION 5 — Unified Flow Rail, Clickable Stack, CP Bars & Explore Tracker
    ========================================================================== */
 
-/* Animated Horizontal Flow Rail across Principles */
-.principles-grid { position: relative; padding-top: 2.35rem; }
-.principles-rail {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--border);
-  overflow: hidden;
-  border-radius: 99px;
-}
-.principles-rail__pulse {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 72px;
-  height: 100%;
-  border-radius: 99px;
-  background: linear-gradient(90deg, transparent, #34d399, transparent);
-  animation: railSweep 2.8s linear infinite;
-}
-.principles-rail__pulse--2 {
-  background: linear-gradient(90deg, transparent, #38bdf8, transparent);
-  animation-delay: -0.95s;
-}
-.principles-rail__pulse--3 {
-  background: linear-gradient(90deg, transparent, #fbbf24, transparent);
-  animation-delay: -1.9s;
-}
-@keyframes railSweep {
-  from { transform: translateX(-80px); }
-  to { transform: translateX(1220px); }
-}
+/* Clean quiet border rule above principles (no sweeping color bar) */
+.principles-grid { position: relative; padding-top: 1.8rem; }
 
 /* Clickable Skill Tags */
 .tag--link {
