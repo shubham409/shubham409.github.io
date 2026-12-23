@@ -23,7 +23,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=3.0" />
+  <link rel="stylesheet" href="styles.css?v=4.0" />
 </head>
 <body>
   <!-- Scroll progress indicator -->
@@ -47,6 +47,7 @@
       </a>
 
       <nav class="nav-pill" id="primary-nav" aria-label="Primary navigation">
+        <span class="nav-glider" id="nav-glider" aria-hidden="true"></span>
         <a href="#architecture" class="nav__link">Architecture</a>
         <a href="#lab" class="nav__link">Lab</a>
         <a href="#experience" class="nav__link">Experience</a>
@@ -218,21 +219,52 @@
               </div>
               <span class="telemetry-card__cgpa">CGPA 9.1 · 800+ DSA</span>
             </div>
+
+            <!-- Live Grafana-style Throughput Sparkline -->
+            <div class="heartbeat-strip" aria-hidden="true">
+              <div class="heartbeat-strip__label">
+                <span class="status-dot"></span>
+                <span>All systems nominal</span>
+              </div>
+              <div class="heartbeat-bars" id="heartbeat-bars"></div>
+            </div>
           </div>
         </div>
 
-        <!-- Live Interactive System Topology -->
+        <!-- Live Interactive System Topology + End-to-End Request Tracer -->
         <div class="topology-card spotlight-card reveal" aria-label="Interactive production system topology">
           <div class="topology-card__bar">
             <div class="topology-card__title">
               <span class="status-dot" aria-hidden="true"></span>
-              <span>Production System Topology</span>
+              <span>Live System Topology &amp; Request Tracer</span>
             </div>
-            <span class="topology-card__hint">Click any node to inspect architecture details</span>
+            <div class="trace-controls" role="group" aria-label="Simulate end-to-end backend request flow">
+              <button type="button" class="trace-btn" data-trace="sso">
+                <span class="trace-btn__dot trace-btn__dot--em"></span>
+                Trace SSO Login
+              </button>
+              <button type="button" class="trace-btn" data-trace="dspm">
+                <span class="trace-btn__dot trace-btn__dot--sky"></span>
+                Trace DSPM Scan
+              </button>
+              <button type="button" class="trace-btn" data-trace="billing">
+                <span class="trace-btn__dot trace-btn__dot--amb"></span>
+                Trace Billing Sync
+              </button>
+            </div>
           </div>
 
           <div class="topology-wrap">
-            <svg class="topology-svg" viewBox="0 0 1000 300" role="img" aria-label="Architecture diagram showing how users, auth, Django core, PostgreSQL, Celery workers, DSPM scorer, and billing pipelines connect">
+            <svg class="topology-svg" id="topology-svg" viewBox="0 0 1000 300" role="img" aria-label="Architecture diagram showing how users, auth, Django core, PostgreSQL, Celery workers, DSPM scorer, and billing pipelines connect">
+              <defs>
+                <filter id="pulseGlow" x="-80%" y="-80%" width="260%" height="260%">
+                  <feGaussianBlur stdDeviation="4" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
               <g class="topo-edges">
                 <path id="e-clients-auth" class="topo-edge" data-from="clients" data-to="auth" d="M 164 150 C 210 150, 210 88, 248 88" />
                 <path id="e-clients-core" class="topo-edge" data-from="clients" data-to="core" d="M 164 150 L 452 150" />
@@ -244,14 +276,17 @@
                 <path id="e-celery-pg" class="topo-edge topo-edge--dashed" data-from="celery" data-to="pg" d="M 748 196 L 748 106" />
               </g>
 
-              <g class="topo-packets" aria-hidden="true">
+              <g class="topo-packets" id="topo-ambient-packets" filter="url(#pulseGlow)" aria-hidden="true">
                 <circle r="3.2" fill="#34d399"><animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#e-clients-auth" /></animateMotion></circle>
-                <circle r="3.2" fill="#38bdf8"><animateMotion dur="2.5s" begin="0.6s" repeatCount="indefinite"><mpath href="#e-auth-core" /></animateMotion></circle>
-                <circle r="3.2" fill="#34d399"><animateMotion dur="2.4s" begin="0.2s" repeatCount="indefinite"><mpath href="#e-core-pg" /></animateMotion></circle>
-                <circle r="3.2" fill="#fbbf24"><animateMotion dur="2.9s" begin="1.0s" repeatCount="indefinite"><mpath href="#e-core-celery" /></animateMotion></circle>
-                <circle r="3.0" fill="#34d399"><animateMotion dur="2.1s" begin="1.3s" repeatCount="indefinite"><mpath href="#e-pg-dspm" /></animateMotion></circle>
-                <circle r="3.0" fill="#38bdf8"><animateMotion dur="2.2s" begin="0.4s" repeatCount="indefinite"><mpath href="#e-celery-crm" /></animateMotion></circle>
+                <circle r="3.2" fill="#38bdf8" opacity="0"><set attributeName="opacity" to="1" begin="0.6s" /><animateMotion dur="2.5s" begin="0.6s" repeatCount="indefinite"><mpath href="#e-auth-core" /></animateMotion></circle>
+                <circle r="3.2" fill="#34d399" opacity="0"><set attributeName="opacity" to="1" begin="0.2s" /><animateMotion dur="2.4s" begin="0.2s" repeatCount="indefinite"><mpath href="#e-core-pg" /></animateMotion></circle>
+                <circle r="3.2" fill="#fbbf24" opacity="0"><set attributeName="opacity" to="1" begin="1.0s" /><animateMotion dur="2.9s" begin="1.0s" repeatCount="indefinite"><mpath href="#e-core-celery" /></animateMotion></circle>
+                <circle r="3.0" fill="#34d399" opacity="0"><set attributeName="opacity" to="1" begin="1.3s" /><animateMotion dur="2.1s" begin="1.3s" repeatCount="indefinite"><mpath href="#e-pg-dspm" /></animateMotion></circle>
+                <circle r="3.0" fill="#38bdf8" opacity="0"><set attributeName="opacity" to="1" begin="0.4s" /><animateMotion dur="2.2s" begin="0.4s" repeatCount="indefinite"><mpath href="#e-celery-crm" /></animateMotion></circle>
               </g>
+
+              <!-- Dynamic trace runner packet layer -->
+              <g id="topo-trace-layer" filter="url(#pulseGlow)" aria-hidden="true"></g>
 
               <g class="topo-node" data-node="clients" tabindex="0" role="button" aria-label="Inspect Enterprise Clients node">
                 <rect x="24" y="118" width="140" height="64" rx="12" />
@@ -304,7 +339,7 @@
             </svg>
           </div>
 
-          <div class="topo-inspector">
+          <div class="topo-inspector" id="topo-inspector">
             <div class="topo-inspector__id">
               <span class="topo-inspector__tag" id="topo-badge">Core API</span>
               <strong id="topo-title">Django + DRF Platform (20+ Apps)</strong>
@@ -313,6 +348,12 @@
               Migrated 20+ Django apps from 2.2 to 4.2 with zero downtime. Built API contracts, the $50K+ Reseller Console, custom Admin tooling, and atomic transaction guards.
             </p>
             <span class="topo-inspector__metric" id="topo-metric">0 downtime</span>
+          </div>
+
+          <!-- Live Step-by-Step Request Trace Strip -->
+          <div class="trace-strip" id="trace-strip" hidden>
+            <span class="trace-strip__label" id="trace-label">Request Trace</span>
+            <div class="trace-steps" id="trace-steps"></div>
           </div>
         </div>
       </div>
@@ -371,22 +412,24 @@
             </p>
             <div class="mini-diagram" aria-hidden="true">
               <svg viewBox="0 0 540 108" class="mini-svg">
+                <path id="md-dspm-flow" d="M 59 54 L 479 54" fill="none" stroke="none" />
                 <rect x="6" y="28" width="106" height="52" rx="9" class="md-box" />
                 <text x="59" y="51" class="md-t1" text-anchor="middle">Column</text>
                 <text x="59" y="66" class="md-t2" text-anchor="middle">Grants &amp; PII</text>
-                <path d="M112 54 H146" class="md-line" />
+                <path d="M112 54 H146" class="md-line md-line--flow" />
                 <rect x="146" y="28" width="106" height="52" rx="9" class="md-box" />
                 <text x="199" y="51" class="md-t1" text-anchor="middle">Table</text>
                 <text x="199" y="66" class="md-t2" text-anchor="middle">Encryption gap</text>
-                <path d="M252 54 H286" class="md-line" />
+                <path d="M252 54 H286" class="md-line md-line--flow" />
                 <rect x="286" y="28" width="106" height="52" rx="9" class="md-box" />
                 <text x="339" y="51" class="md-t1" text-anchor="middle">Schema</text>
                 <text x="339" y="66" class="md-t2" text-anchor="middle">Role roll-up</text>
-                <path d="M392 54 H424" class="md-line md-line--accent" />
+                <path d="M392 54 H424" class="md-line md-line--accent md-line--flow" />
                 <rect x="424" y="18" width="110" height="72" rx="10" class="md-box md-box--accent" />
                 <text x="479" y="45" class="md-t1 md-t1--accent" text-anchor="middle">Posture</text>
                 <text x="479" y="63" class="md-score" text-anchor="middle">SCORE</text>
                 <text x="479" y="78" class="md-t2" text-anchor="middle">Per database</text>
+                <circle r="3" fill="#34d399"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#md-dspm-flow" /></animateMotion></circle>
               </svg>
             </div>
             <div class="bento-card__foot">
@@ -407,22 +450,24 @@
             </p>
             <div class="mini-diagram" aria-hidden="true">
               <svg viewBox="0 0 540 108" class="mini-svg">
+                <path id="md-auth-1" d="M132 21 C172 21, 172 54, 206 54 H460" class="md-line md-line--flow" />
+                <path id="md-auth-2" d="M132 54 H460" class="md-line md-line--flow" />
+                <path id="md-auth-3" d="M132 87 C172 87, 172 54, 206 54" class="md-line md-line--flow" />
                 <rect x="6" y="8" width="126" height="26" rx="6" class="md-box" />
                 <text x="69" y="25" class="md-t2" text-anchor="middle">Okta (SAML2)</text>
                 <rect x="6" y="41" width="126" height="26" rx="6" class="md-box" />
                 <text x="69" y="58" class="md-t2" text-anchor="middle">Azure AD</text>
                 <rect x="6" y="74" width="126" height="26" rx="6" class="md-box" />
                 <text x="69" y="91" class="md-t2" text-anchor="middle">Google Workspace</text>
-                <path d="M132 21 C172 21, 172 54, 206 54" class="md-line" />
-                <path d="M132 54 H206" class="md-line" />
-                <path d="M132 87 C172 87, 172 54, 206 54" class="md-line" />
                 <rect x="206" y="24" width="144" height="60" rx="10" class="md-box md-box--accent" />
                 <text x="278" y="49" class="md-t1 md-t1--accent" text-anchor="middle">Auth Gateway</text>
                 <text x="278" y="66" class="md-t2" text-anchor="middle">WebAuthn / Passkey</text>
-                <path d="M350 54 H392" class="md-line md-line--accent" />
+                <path d="M350 54 H392" class="md-line md-line--accent md-line--flow" />
                 <rect x="392" y="24" width="142" height="60" rx="10" class="md-box" />
                 <text x="463" y="49" class="md-t1" text-anchor="middle">JWT Sessions</text>
                 <text x="463" y="66" class="md-t2" text-anchor="middle">5,000+ admins</text>
+                <circle r="2.8" fill="#34d399"><animateMotion dur="2.5s" repeatCount="indefinite"><mpath href="#md-auth-1" /></animateMotion></circle>
+                <circle r="2.8" fill="#38bdf8" opacity="0"><set attributeName="opacity" to="1" begin="0.8s" /><animateMotion dur="2.3s" begin="0.8s" repeatCount="indefinite"><mpath href="#md-auth-2" /></animateMotion></circle>
               </svg>
             </div>
             <div class="bento-card__foot">
@@ -507,8 +552,9 @@
         </div>
 
         <div class="lab-shell spotlight-card reveal">
-          <!-- Scenario Picker -->
-          <div class="lab-scenarios" role="tablist" aria-label="Backend scenarios">
+          <!-- Scenario Picker with Sliding Underline Indicator -->
+          <div class="lab-scenarios" id="lab-scenarios" role="tablist" aria-label="Backend scenarios">
+            <span class="scenario-indicator" id="scenario-indicator" aria-hidden="true"></span>
             <button type="button" class="scenario-tab is-active" role="tab" aria-selected="true" data-scenario="nplus1">
               <span class="scenario-tab__num">01</span>
               <span>N+1 Query Elimination</span>
@@ -523,22 +569,35 @@
             </button>
           </div>
 
-          <!-- Before / After Switch -->
+          <!-- Before / After Switch with Sliding Pill + Replay -->
           <div class="lab-toolbar">
-            <div class="mode-switch" role="group" aria-label="Toggle unoptimized or optimized pattern">
-              <button type="button" class="mode-btn is-active" data-mode="before">
-                <span class="dot-warn"></span>
-                Before (Bottleneck)
-              </button>
-              <button type="button" class="mode-btn" data-mode="after">
-                <span class="dot-ok"></span>
-                After (Production Fix)
+            <div class="lab-toolbar__left">
+              <div class="mode-switch" id="mode-switch" role="group" aria-label="Toggle unoptimized or optimized pattern">
+                <span class="mode-indicator" id="mode-indicator" aria-hidden="true"></span>
+                <button type="button" class="mode-btn is-active" data-mode="before">
+                  <span class="dot-warn"></span>
+                  Before (Bottleneck)
+                </button>
+                <button type="button" class="mode-btn" data-mode="after">
+                  <span class="dot-ok"></span>
+                  After (Production Fix)
+                </button>
+              </div>
+              <button type="button" class="replay-btn" id="lab-replay" title="Replay data flow animation">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                  <path d="M3 3v5h5"></path>
+                </svg>
+                <span>Replay flow</span>
               </button>
             </div>
             <span class="lab-note" id="lab-note">Verified in production: 4–10× reduction in query count</span>
           </div>
 
-          <div class="lab-body">
+          <!-- LIVE ANIMATED DATA-FLOW LANE (See packets flow between components!) -->
+          <div class="flow-lane" id="lab-flow-lane" aria-label="Live data flow simulation"></div>
+
+          <div class="lab-body" id="lab-body">
             <div class="lab-code">
               <div class="lab-code__caption" id="lab-caption">views.py — unoptimized loop</div>
               <pre id="lab-code-pre"><code></code></pre>
@@ -606,12 +665,15 @@
               <h3 class="ledger__role">Backend Developer</h3>
               <p class="ledger__company">Enpass Technologies</p>
 
-              <div class="filter-bar" role="group" aria-label="Filter Enpass achievements">
-                <button type="button" class="filter-chip is-active" data-filter="all">All (12)</button>
-                <button type="button" class="filter-chip" data-filter="architecture">Architecture</button>
-                <button type="button" class="filter-chip" data-filter="auth">Auth &amp; Security</button>
-                <button type="button" class="filter-chip" data-filter="integrations">Billing &amp; CRM</button>
-                <button type="button" class="filter-chip" data-filter="performance">Performance &amp; Async</button>
+              <div class="filter-head">
+                <div class="filter-bar" role="group" aria-label="Filter Enpass achievements">
+                  <button type="button" class="filter-chip is-active" data-filter="all">All (12)</button>
+                  <button type="button" class="filter-chip" data-filter="architecture">Architecture</button>
+                  <button type="button" class="filter-chip" data-filter="auth">Auth &amp; Security</button>
+                  <button type="button" class="filter-chip" data-filter="integrations">Billing &amp; CRM</button>
+                  <button type="button" class="filter-chip" data-filter="performance">Performance &amp; Async</button>
+                </div>
+                <span class="filter-count" id="filter-count">Showing 12 of 12</span>
               </div>
 
               <ul class="bullet-list" id="enpass-list">
@@ -872,7 +934,8 @@
         </button>
       </div>
 
-      <div class="drawer__tabs" role="tablist" aria-label="Blueprint sections">
+      <div class="drawer__tabs" id="drawer-tabs" role="tablist" aria-label="Blueprint sections">
+        <span class="drawer-tab-indicator" id="drawer-tab-indicator" aria-hidden="true"></span>
         <button type="button" class="drawer-tab is-active" role="tab" aria-selected="true" data-dtab="overview">Architecture</button>
         <button type="button" class="drawer-tab" role="tab" aria-selected="false" data-dtab="decisions">Key Decisions</button>
         <button type="button" class="drawer-tab" role="tab" aria-selected="false" data-dtab="impact">Impact &amp; Stack</button>
@@ -919,6 +982,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js?v=3.0"></script>
+  <script src="script.js?v=4.0"></script>
 </body>
 </html>

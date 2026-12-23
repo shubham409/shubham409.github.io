@@ -3,6 +3,7 @@
    ========================================================================== */
 const root = document.documentElement;
 const THEME_KEY = 'skm-portfolio-theme';
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const savedTheme = localStorage.getItem(THEME_KEY);
 if (savedTheme === 'light' || savedTheme === 'dark') {
@@ -35,7 +36,20 @@ const showToast = (msg) => {
 };
 
 /* ==========================================================================
-   Scroll Progress, Mobile Nav & Scroll Spy
+   Reusable Sliding Indicator Helper
+   ========================================================================== */
+const moveIndicator = (container, activeEl, indicatorEl) => {
+  if (!container || !activeEl || !indicatorEl) return;
+  const cRect = container.getBoundingClientRect();
+  const aRect = activeEl.getBoundingClientRect();
+  if (!aRect.width) return;
+  indicatorEl.style.width = `${aRect.width}px`;
+  indicatorEl.style.transform = `translateX(${aRect.left - cRect.left}px)`;
+  indicatorEl.style.opacity = '1';
+};
+
+/* ==========================================================================
+   Scroll Progress, Mobile Nav, Scroll Spy & Sliding Nav Glider
    ========================================================================== */
 const progressBar = document.getElementById('scroll-progress');
 window.addEventListener('scroll', () => {
@@ -46,6 +60,7 @@ window.addEventListener('scroll', () => {
 
 const menuToggle = document.getElementById('menu-toggle');
 const primaryNav = document.getElementById('primary-nav');
+const navGlider = document.getElementById('nav-glider');
 const closeMenu = () => {
   primaryNav?.classList.remove('is-open');
   menuToggle?.setAttribute('aria-expanded', 'false');
@@ -57,6 +72,12 @@ menuToggle?.addEventListener('click', () => {
 primaryNav?.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeMenu));
 
 const navLinks = Array.from(document.querySelectorAll('.nav__link'));
+const syncNavGlider = () => {
+  const active = primaryNav?.querySelector('.nav__link.is-active');
+  if (active && window.innerWidth > 760) moveIndicator(primaryNav, active, navGlider);
+  else if (navGlider) navGlider.style.opacity = '0';
+};
+
 const spyTargets = navLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
 if ('IntersectionObserver' in window && spyTargets.length) {
   const spy = new IntersectionObserver((entries) => {
@@ -64,13 +85,18 @@ if ('IntersectionObserver' in window && spyTargets.length) {
       if (!entry.isIntersecting) return;
       const id = entry.target.getAttribute('id');
       navLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === `#${id}`));
+      syncNavGlider();
     });
   }, { rootMargin: '-32% 0px -56% 0px', threshold: 0 });
   spyTargets.forEach((el) => spy.observe(el));
 }
+navLinks.forEach((a) => a.addEventListener('mouseenter', () => {
+  if (window.innerWidth > 760) moveIndicator(primaryNav, a, navGlider);
+}));
+primaryNav?.addEventListener('mouseleave', syncNavGlider);
 
 /* ==========================================================================
-   Spotlight Hover Tracking
+   Spotlight Hover Tracking & Telemetry Heartbeat Sparkline
    ========================================================================== */
 document.querySelectorAll('.spotlight-card').forEach((card) => {
   card.addEventListener('pointermove', (e) => {
@@ -80,8 +106,16 @@ document.querySelectorAll('.spotlight-card').forEach((card) => {
   });
 });
 
+const hbContainer = document.getElementById('heartbeat-bars');
+if (hbContainer) {
+  const heights = [45, 72, 58, 88, 64, 92, 54, 78, 96, 62, 70, 84, 52, 76, 90, 68, 80, 60, 86, 74];
+  hbContainer.innerHTML = heights
+    .map((h, i) => `<span class="hb-bar" style="height:${h}%;animation-delay:${(i * 0.09).toFixed(2)}s;animation-duration:${(1.4 + (i % 4) * 0.28).toFixed(2)}s"></span>`)
+    .join('');
+}
+
 /* ==========================================================================
-   Interactive System Topology Map
+   Interactive System Topology + End-to-End Request Tracer
    ========================================================================== */
 const TOPO_DATA = {
   clients: {
@@ -128,8 +162,47 @@ const TOPO_DATA = {
   },
 };
 
+const TRACES = {
+  sso: {
+    label: 'SSO + Passkey Login',
+    color: '#34d399',
+    nodes: ['clients', 'auth', 'core', 'pg'],
+    edges: ['e-clients-auth', 'e-auth-core', 'e-core-pg'],
+    steps: ['Client Request', 'Okta SAML2 / WebAuthn', 'Django Auth Verify', 'PostgreSQL Session', 'JWT Issued · 200 OK'],
+  },
+  dspm: {
+    label: 'DSPM Posture Scan',
+    color: '#38bdf8',
+    nodes: ['core', 'pg', 'dspm', 'celery'],
+    edges: ['e-core-pg', 'e-pg-dspm', 'e-celery-pg'],
+    steps: ['Trigger DB Scan', 'Read Grants & Schema', 'Compute Exposure Scores', 'Aggregate Posture', 'Score Updated'],
+  },
+  billing: {
+    label: 'Paddle → CRM Sync',
+    color: '#fbbf24',
+    nodes: ['clients', 'core', 'celery', 'crm'],
+    edges: ['e-clients-core', 'e-core-celery', 'e-celery-crm'],
+    steps: ['Paddle Webhook', 'Django Validate', 'Queue to Redis/SQS', 'Celery Worker Retry', 'HubSpot / ChartMogul Synced'],
+  },
+};
+
 const topoNodes = document.querySelectorAll('.topo-node');
 const topoEdges = document.querySelectorAll('.topo-edge');
+const traceLayer = document.getElementById('topo-trace-layer');
+const traceStrip = document.getElementById('trace-strip');
+const traceLabel = document.getElementById('trace-label');
+const traceStepsEl = document.getElementById('trace-steps');
+let traceTimers = [];
+
+const clearTrace = () => {
+  traceTimers.forEach(clearTimeout);
+  traceTimers = [];
+  topoNodes.forEach((n) => n.classList.remove('is-traced'));
+  topoEdges.forEach((e) => e.classList.remove('is-traced'));
+  if (traceLayer) traceLayer.innerHTML = '';
+  document.querySelectorAll('.trace-btn').forEach((b) => b.classList.remove('is-running'));
+};
+
 const selectTopoNode = (id) => {
   const info = TOPO_DATA[id];
   if (!info) return;
@@ -141,17 +214,203 @@ const selectTopoNode = (id) => {
   document.getElementById('topo-metric').textContent = info.metric;
 };
 selectTopoNode('core');
+
 topoNodes.forEach((n) => {
-  const go = () => selectTopoNode(n.dataset.node);
+  const go = () => { clearTrace(); selectTopoNode(n.dataset.node); };
   n.addEventListener('click', go);
   n.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
   });
 });
 
+const runTrace = (key) => {
+  const tr = TRACES[key];
+  if (!tr || !traceStrip || !traceStepsEl) return;
+  clearTrace();
+
+  document.querySelector(`.trace-btn[data-trace="${key}"]`)?.classList.add('is-running');
+  traceStrip.hidden = false;
+  traceLabel.textContent = tr.label;
+  traceStepsEl.innerHTML = tr.steps
+    .map((s, i) => `<span class="trace-step" data-step="${i}">${i + 1}. ${s}</span>${i < tr.steps.length - 1 ? '<span class="trace-arrow" aria-hidden="true">→</span>' : ''}`)
+    .join('');
+
+  const stepEls = traceStepsEl.querySelectorAll('.trace-step');
+  const stepDelay = prefersReduced ? 0 : 620;
+
+  tr.nodes.forEach((nodeId, idx) => {
+    const t = setTimeout(() => {
+      const nodeEl = document.querySelector(`.topo-node[data-node="${nodeId}"]`);
+      nodeEl?.classList.add('is-traced');
+      selectTopoNode(nodeId);
+
+      if (tr.edges[idx]) {
+        const edgeEl = document.getElementById(tr.edges[idx]);
+        edgeEl?.classList.add('is-traced');
+        if (traceLayer && !prefersReduced) {
+          const ns = 'http://www.w3.org/2000/svg';
+          const c = document.createElementNS(ns, 'circle');
+          c.setAttribute('r', '5.5');
+          c.setAttribute('fill', tr.color);
+          const am = document.createElementNS(ns, 'animateMotion');
+          am.setAttribute('dur', '0.62s');
+          am.setAttribute('fill', 'freeze');
+          const mp = document.createElementNS(ns, 'mpath');
+          mp.setAttributeNS('http://www.w3.org/1999/xlink', 'href', `#${tr.edges[idx]}`);
+          mp.setAttribute('href', `#${tr.edges[idx]}`);
+          am.appendChild(mp);
+          c.appendChild(am);
+          traceLayer.appendChild(c);
+        }
+      }
+
+      stepEls.forEach((el, si) => {
+        el.classList.toggle('is-done', si < idx);
+        el.classList.toggle('is-current', si === idx);
+      });
+    }, idx * stepDelay);
+    traceTimers.push(t);
+  });
+
+  // Final completion state
+  traceTimers.push(setTimeout(() => {
+    stepEls.forEach((el, si) => {
+      el.classList.add('is-done');
+      el.classList.toggle('is-current', si === stepEls.length - 1);
+    });
+    document.querySelector(`.trace-btn[data-trace="${key}"]`)?.classList.remove('is-running');
+  }, tr.nodes.length * stepDelay + 120));
+};
+
+document.querySelectorAll('.trace-btn').forEach((btn) => {
+  btn.addEventListener('click', () => runTrace(btn.dataset.trace));
+});
+
 /* ==========================================================================
-   3-Scenario Backend Performance Lab
+   3-Scenario Interactive Performance Lab + Live SVG Data-Flow Lanes
    ========================================================================== */
+const buildFlowSvg = (scenario, mode) => {
+  const isAfter = mode === 'after';
+
+  if (scenario === 'nplus1') {
+    if (!isAfter) {
+      const dots = [0, 0.35, 0.7, 1.05, 1.4, 1.75]
+        .map((d, i) => {
+          const fill = i % 2 ? '#fbbf24' : '#f87171';
+          const path = i % 2 ? 'M 630 66 L 230 66' : 'M 230 48 L 630 48';
+          const vis = d > 0 ? ` opacity="0"><set attributeName="opacity" to="1" begin="${d}s" /` : '';
+          return `<circle r="3.6" fill="${fill}"${vis}><animateMotion dur="1.3s" begin="${d}s" repeatCount="indefinite" path="${path}" /></circle>`;
+        })
+        .join('');
+      return `<svg viewBox="0 0 860 112" class="flow-lane__svg" role="img" aria-label="N+1 unoptimized chattiness between Django API and PostgreSQL">
+        <path d="M 230 48 L 630 48" class="fl-wire fl-wire--warn" />
+        <path d="M 630 66 L 230 66" class="fl-wire fl-wire--warn" />
+        ${dots}
+        <rect x="28" y="24" width="202" height="64" rx="12" class="fl-box" />
+        <text x="129" y="51" class="fl-title" text-anchor="middle">Django API View</text>
+        <text x="129" y="69" class="fl-sub" text-anchor="middle">for org in orgs: (loop)</text>
+        <rect x="630" y="24" width="202" height="64" rx="12" class="fl-box fl-box--warn" />
+        <text x="731" y="51" class="fl-title" text-anchor="middle">PostgreSQL</text>
+        <text x="731" y="69" class="fl-sub" text-anchor="middle">1 + 2N repeated round-trips</text>
+        <text x="430" y="34" class="fl-badge-txt" fill="#f87171" text-anchor="middle">Multiple sequential queries per row → high latency</text>
+      </svg>`;
+    }
+    return `<svg viewBox="0 0 860 112" class="flow-lane__svg" role="img" aria-label="Single aggregated query between Django API and PostgreSQL">
+      <path d="M 230 48 L 630 48" class="fl-wire fl-wire--ok" />
+      <path d="M 630 66 L 230 66" class="fl-wire fl-wire--ok" />
+      <circle r="4.8" fill="#34d399"><animateMotion dur="2.1s" repeatCount="indefinite" path="M 230 48 L 630 48" /></circle>
+      <circle r="4.8" fill="#38bdf8" opacity="0"><set attributeName="opacity" to="1" begin="1.05s" /><animateMotion dur="2.1s" begin="1.05s" repeatCount="indefinite" path="M 630 66 L 230 66" /></circle>
+      <rect x="28" y="24" width="202" height="64" rx="12" class="fl-box" />
+      <text x="129" y="51" class="fl-title" text-anchor="middle">Django API View</text>
+      <text x="129" y="69" class="fl-sub" text-anchor="middle">annotate() + values()</text>
+      <rect x="630" y="24" width="202" height="64" rx="12" class="fl-box fl-box--accent" />
+      <text x="731" y="51" class="fl-title" text-anchor="middle">PostgreSQL (Indexed)</text>
+      <text x="731" y="69" class="fl-sub" text-anchor="middle">1 pass · HashAggregate</text>
+      <text x="430" y="34" class="fl-badge-txt" fill="#34d399" text-anchor="middle">Single aggregated round-trip · 4–10× fewer queries</text>
+    </svg>`;
+  }
+
+  if (scenario === 'locking') {
+    if (!isAfter) {
+      return `<svg viewBox="0 0 860 112" class="flow-lane__svg" role="img" aria-label="Unsafe concurrent updates causing double allocation">
+        <path d="M 206 34 L 400 52" class="fl-wire fl-wire--warn" />
+        <path d="M 206 80 L 400 62" class="fl-wire fl-wire--warn" />
+        <path d="M 596 56 L 672 56" class="fl-wire fl-wire--warn" />
+        <circle r="4.5" fill="#f87171"><animateMotion dur="1.7s" repeatCount="indefinite" path="M 206 34 L 400 52" /></circle>
+        <circle r="4.5" fill="#fbbf24" opacity="0"><set attributeName="opacity" to="1" begin="0.18s" /><animateMotion dur="1.7s" begin="0.18s" repeatCount="indefinite" path="M 206 80 L 400 62" /></circle>
+        <rect x="24" y="16" width="182" height="34" rx="8" class="fl-box" />
+        <text x="115" y="37" class="fl-title" text-anchor="middle">Request A (reads 1)</text>
+        <rect x="24" y="62" width="182" height="34" rx="8" class="fl-box" />
+        <text x="115" y="83" class="fl-title" text-anchor="middle">Request B (reads 1)</text>
+        <rect x="400" y="24" width="196" height="64" rx="12" class="fl-box fl-box--warn" />
+        <text x="498" y="51" class="fl-title" text-anchor="middle">License Pool Row</text>
+        <text x="498" y="69" class="fl-sub" text-anchor="middle">No row lock · collision!</text>
+        <rect x="672" y="24" width="164" height="64" rx="12" class="fl-box fl-box--warn" />
+        <text x="754" y="51" class="fl-title" text-anchor="middle">Oversold!</text>
+        <text x="754" y="69" class="fl-sub" text-anchor="middle">2 users on 1 seat</text>
+      </svg>`;
+    }
+    return `<svg viewBox="0 0 860 112" class="flow-lane__svg" role="img" aria-label="Atomic transaction with SELECT FOR UPDATE serializing concurrent requests">
+      <path d="M 206 34 L 388 52" class="fl-wire fl-wire--ok" />
+      <path d="M 206 80 L 388 62" class="fl-wire" />
+      <path d="M 608 56 L 672 56" class="fl-wire fl-wire--ok" />
+      <circle r="4.5" fill="#34d399"><animateMotion dur="2.1s" repeatCount="indefinite" path="M 206 34 L 388 52" /></circle>
+      <circle r="4" fill="#38bdf8" opacity="0"><set attributeName="opacity" to="1" begin="1.1s" /><animateMotion dur="2.6s" begin="1.1s" repeatCount="indefinite" path="M 206 80 L 388 62" /></circle>
+      <rect x="24" y="16" width="182" height="34" rx="8" class="fl-box" />
+      <text x="115" y="37" class="fl-title" text-anchor="middle">Request A (1st lock)</text>
+      <rect x="24" y="62" width="182" height="34" rx="8" class="fl-box" />
+      <text x="115" y="83" class="fl-title" text-anchor="middle">Request B (waits)</text>
+      <rect x="388" y="24" width="220" height="64" rx="12" class="fl-box fl-box--accent" />
+      <text x="498" y="51" class="fl-title" text-anchor="middle">atomic() + FOR UPDATE</text>
+      <text x="498" y="69" class="fl-sub" text-anchor="middle">Serialized row lock (1 → 0)</text>
+      <rect x="672" y="24" width="164" height="64" rx="12" class="fl-box fl-box--accent" />
+      <text x="754" y="51" class="fl-title" text-anchor="middle">Exact Integrity</text>
+      <text x="754" y="69" class="fl-sub" text-anchor="middle">B cleanly gets 409</text>
+    </svg>`;
+  }
+
+  // async scenario
+  if (!isAfter) {
+    return `<svg viewBox="0 0 860 112" class="flow-lane__svg" role="img" aria-label="Synchronous blocking email loop causing timeout">
+      <path d="M 196 56 L 348 56" class="fl-wire fl-wire--warn" />
+      <path d="M 548 56 L 672 56" class="fl-wire fl-wire--warn" />
+      <circle r="4.5" fill="#f87171"><animateMotion dur="3.4s" repeatCount="indefinite" path="M 196 56 L 672 56" /></circle>
+      <rect x="24" y="24" width="172" height="64" rx="12" class="fl-box" />
+      <text x="110" y="51" class="fl-title" text-anchor="middle">HTTP Request</text>
+      <text x="110" y="69" class="fl-sub" text-anchor="middle">Client waiting...</text>
+      <rect x="348" y="24" width="200" height="64" rx="12" class="fl-box fl-box--warn" />
+      <text x="448" y="51" class="fl-title" text-anchor="middle">Blocked Worker</text>
+      <text x="448" y="69" class="fl-sub" text-anchor="middle">Sending 1M emails inline</text>
+      <rect x="672" y="24" width="164" height="64" rx="12" class="fl-box fl-box--warn" />
+      <text x="754" y="51" class="fl-title" text-anchor="middle">504 Timeout</text>
+      <text x="754" y="69" class="fl-sub" text-anchor="middle">Partial drop, no retry</text>
+    </svg>`;
+  }
+  return `<svg viewBox="0 0 860 112" class="flow-lane__svg" role="img" aria-label="Non-blocking async Celery queue with Redis/SQS and retries">
+    <path d="M 186 56 L 266 56" class="fl-wire fl-wire--ok" />
+    <path d="M 436 56 L 516 56" class="fl-wire fl-wire--ok" />
+    <path d="M 672 44 L 716 32" class="fl-wire fl-wire--ok" />
+    <path d="M 672 68 L 716 80" class="fl-wire fl-wire--ok" />
+    <circle r="4" fill="#34d399"><animateMotion dur="1.4s" repeatCount="indefinite" path="M 186 56 L 266 56" /></circle>
+    <circle r="3.6" fill="#38bdf8" opacity="0"><set attributeName="opacity" to="1" begin="0.4s" /><animateMotion dur="1.6s" begin="0.4s" repeatCount="indefinite" path="M 436 56 L 516 56" /></circle>
+    <circle r="3.4" fill="#34d399" opacity="0"><set attributeName="opacity" to="1" begin="0.8s" /><animateMotion dur="1.2s" begin="0.8s" repeatCount="indefinite" path="M 672 44 L 716 32" /></circle>
+    <circle r="3.4" fill="#fbbf24" opacity="0"><set attributeName="opacity" to="1" begin="0.9s" /><animateMotion dur="1.3s" begin="0.9s" repeatCount="indefinite" path="M 672 68 L 716 80" /></circle>
+    <rect x="24" y="24" width="162" height="64" rx="12" class="fl-box fl-box--accent" />
+    <text x="105" y="51" class="fl-title" text-anchor="middle">Instant 202 OK</text>
+    <text x="105" y="69" class="fl-sub" text-anchor="middle">API stays responsive</text>
+    <rect x="266" y="24" width="170" height="64" rx="12" class="fl-box" />
+    <text x="351" y="51" class="fl-title" text-anchor="middle">Enqueue Chunk</text>
+    <text x="351" y="69" class="fl-sub" text-anchor="middle">Mgmt command</text>
+    <rect x="516" y="24" width="156" height="64" rx="12" class="fl-box fl-box--accent" />
+    <text x="594" y="51" class="fl-title" text-anchor="middle">Redis / SQS</text>
+    <text x="594" y="69" class="fl-sub" text-anchor="middle">Message broker</text>
+    <rect x="716" y="14" width="122" height="34" rx="8" class="fl-box" />
+    <text x="777" y="35" class="fl-title" text-anchor="middle">Worker #1</text>
+    <rect x="716" y="64" width="122" height="34" rx="8" class="fl-box" />
+    <text x="777" y="85" class="fl-title" text-anchor="middle">Worker + Retry</text>
+  </svg>`;
+};
+
 const LAB_SCENARIOS = {
   nplus1: {
     note: 'Verified in production: 4–10× reduction in query count',
@@ -315,8 +574,21 @@ dispatch_campaign_chunk.<span class="tok-fn">delay</span>(chunk)`,
 
 let currentScenario = 'nplus1';
 let currentMode = 'before';
+const labScenariosEl = document.getElementById('lab-scenarios');
+const scenarioIndicator = document.getElementById('scenario-indicator');
+const modeSwitchEl = document.getElementById('mode-switch');
+const modeIndicator = document.getElementById('mode-indicator');
+const labBody = document.getElementById('lab-body');
+const labFlowLane = document.getElementById('lab-flow-lane');
 
-const renderLab = () => {
+const syncLabIndicators = () => {
+  const activeSc = labScenariosEl?.querySelector('.scenario-tab.is-active');
+  if (activeSc && window.innerWidth > 760) moveIndicator(labScenariosEl, activeSc, scenarioIndicator);
+  const activeMd = modeSwitchEl?.querySelector('.mode-btn.is-active');
+  if (activeMd) moveIndicator(modeSwitchEl, activeMd, modeIndicator);
+};
+
+const renderLab = (animate = true) => {
   const sc = LAB_SCENARIOS[currentScenario];
   const d = sc?.[currentMode];
   if (!sc || !d) return;
@@ -329,40 +601,77 @@ const renderLab = () => {
   document.querySelectorAll('.mode-btn').forEach((b) => {
     b.classList.toggle('is-active', b.dataset.mode === currentMode);
   });
+  syncLabIndicators();
 
-  document.getElementById('lab-note').textContent = sc.note;
-  document.getElementById('lab-caption').textContent = d.caption;
-  document.querySelector('#lab-code-pre code').innerHTML = d.code;
-  document.getElementById('lab-stats').innerHTML = d.stats
-    .map((s) => `<div class="viz-stat"><span class="viz-stat__label">${s.label}</span><span class="viz-stat__val">${s.val}</span></div>`)
-    .join('');
-  document.getElementById('lab-waterfall').innerHTML = d.bars
-    .map((b) => `<div class="wf-row"><span>${b.label}</span><div class="wf-track"><div class="wf-bar wf-bar--${b.cls}" style="left:${b.left}%;width:${b.width}%"></div></div></div>`)
-    .join('');
-  document.getElementById('lab-takeaway').textContent = d.takeaway;
+  const applyContent = () => {
+    document.getElementById('lab-note').textContent = sc.note;
+    if (labFlowLane) labFlowLane.innerHTML = buildFlowSvg(currentScenario, currentMode);
+    document.getElementById('lab-caption').textContent = d.caption;
+    document.querySelector('#lab-code-pre code').innerHTML = d.code;
+    document.getElementById('lab-stats').innerHTML = d.stats
+      .map((s) => `<div class="viz-stat"><span class="viz-stat__label">${s.label}</span><span class="viz-stat__val">${s.val}</span></div>`)
+      .join('');
+    document.getElementById('lab-waterfall').innerHTML = d.bars
+      .map((b, i) => `<div class="wf-row"><span>${b.label}</span><div class="wf-track"><div class="wf-bar wf-bar--${b.cls}" style="left:${b.left}%;width:${b.width}%;animation-delay:${i * 0.08}s"></div></div></div>`)
+      .join('');
+    document.getElementById('lab-takeaway').textContent = d.takeaway;
+  };
+
+  if (animate && !prefersReduced && labBody) {
+    labBody.classList.add('is-swapping');
+    setTimeout(() => {
+      applyContent();
+      requestAnimationFrame(() => labBody.classList.remove('is-swapping'));
+    }, 170);
+  } else {
+    applyContent();
+  }
 };
 
-renderLab();
-document.querySelectorAll('.scenario-tab').forEach((t) => t.addEventListener('click', () => { currentScenario = t.dataset.scenario; renderLab(); }));
-document.querySelectorAll('.mode-btn').forEach((b) => b.addEventListener('click', () => { currentMode = b.dataset.mode; renderLab(); }));
+renderLab(false);
+document.querySelectorAll('.scenario-tab').forEach((t) => t.addEventListener('click', () => {
+  if (t.dataset.scenario === currentScenario) return;
+  currentScenario = t.dataset.scenario;
+  renderLab(true);
+}));
+document.querySelectorAll('.mode-btn').forEach((b) => b.addEventListener('click', () => {
+  if (b.dataset.mode === currentMode) return;
+  currentMode = b.dataset.mode;
+  renderLab(true);
+}));
+document.getElementById('lab-replay')?.addEventListener('click', () => renderLab(true));
 
 /* ==========================================================================
-   Enpass Experience Filter
+   Enpass Experience Filter (Animated Reveal + Live Count)
    ========================================================================== */
 const filterChips = document.querySelectorAll('.filter-chip');
 const enpassItems = document.querySelectorAll('#enpass-list li');
+const filterCountEl = document.getElementById('filter-count');
+
 filterChips.forEach((chip) => {
   chip.addEventListener('click', () => {
     const f = chip.dataset.filter;
     filterChips.forEach((c) => c.classList.toggle('is-active', c === chip));
-    enpassItems.forEach((li) => li.classList.toggle('is-hidden', f !== 'all' && li.dataset.category !== f));
+    let shown = 0;
+    enpassItems.forEach((li) => {
+      const match = f === 'all' || li.dataset.category === f;
+      li.classList.toggle('is-hidden', !match);
+      li.classList.remove('is-entering');
+      if (match) {
+        void li.offsetWidth;
+        li.style.animationDelay = `${shown * 0.04}s`;
+        li.classList.add('is-entering');
+        shown++;
+      }
+    });
+    if (filterCountEl) filterCountEl.textContent = `Showing ${shown} of ${enpassItems.length}`;
   });
 });
 
 /* ==========================================================================
-   Tabbed Blueprint Drawer with Bespoke SVG Diagrams for ALL 6 Systems
+   Tabbed Blueprint Drawer with Animated SVG Flow Diagrams
    ========================================================================== */
-const makeSvgFlow = (steps) => {
+const makeSvgFlow = (idKey, steps) => {
   const w = 520;
   const h = steps.length > 4 ? 190 : 120;
   if (steps.length <= 4) {
@@ -372,12 +681,16 @@ const makeSvgFlow = (steps) => {
       const x = i * (bw + gap);
       const isLast = i === steps.length - 1;
       return `
-        ${i > 0 ? `<path d="M ${x - gap} 60 H ${x}" class="md-line ${isLast ? 'md-line--accent' : ''}" />` : ''}
+        ${i > 0 ? `<path d="M ${x - gap} 60 H ${x}" class="md-line md-line--flow ${isLast ? 'md-line--accent' : ''}" />` : ''}
         <rect x="${x}" y="30" width="${bw}" height="60" rx="10" class="md-box ${isLast ? 'md-box--accent' : ''}" />
         <text x="${x + bw / 2}" y="56" class="md-t1 ${isLast ? 'md-t1--accent' : ''}" text-anchor="middle">${s[0]}</text>
         <text x="${x + bw / 2}" y="72" class="md-t2" text-anchor="middle">${s[1]}</text>`;
     }).join('');
-    return `<svg viewBox="0 0 ${w} ${h}" class="mini-svg">${items}</svg>`;
+    return `<svg viewBox="0 0 ${w} ${h}" class="mini-svg">
+      <path id="bp-${idKey}" d="M 56 60 H ${w - 56}" fill="none" stroke="none" />
+      ${items}
+      <circle r="3.6" fill="#34d399"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#bp-${idKey}" /></animateMotion></circle>
+    </svg>`;
   }
   const top = steps.slice(0, 3);
   const bot = steps.slice(3);
@@ -389,8 +702,8 @@ const makeSvgFlow = (steps) => {
     const isLast = reverse && idx === arr.length - 1;
     const connector = idx > 0
       ? (reverse
-        ? `<path d="M ${x + bw} ${y + 30} H ${x + bw + gap}" class="md-line md-line--accent" />`
-        : `<path d="M ${x - gap} ${y + 30} H ${x}" class="md-line" />`)
+        ? `<path d="M ${x + bw} ${y + 30} H ${x + bw + gap}" class="md-line md-line--accent md-line--flow" />`
+        : `<path d="M ${x - gap} ${y + 30} H ${x}" class="md-line md-line--flow" />`)
       : '';
     return `
       ${connector}
@@ -399,9 +712,11 @@ const makeSvgFlow = (steps) => {
       <text x="${x + bw / 2}" y="${y + 42}" class="md-t2" text-anchor="middle">${s[1]}</text>`;
   }).join('');
   return `<svg viewBox="0 0 ${w} ${h}" class="mini-svg">
+    <path id="bp-${idKey}" d="M 76 44 H 444 V 142 H 76" fill="none" stroke="none" />
     ${drawRow(top, 14, false)}
-    <path d="M 444 74 V 112" class="md-line md-line--accent" />
+    <path d="M 444 74 V 112" class="md-line md-line--accent md-line--flow" />
     ${drawRow(bot, 112, true)}
+    <circle r="3.8" fill="#34d399"><animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#bp-${idKey}" /></animateMotion></circle>
   </svg>`;
 };
 
@@ -410,7 +725,7 @@ const BLUEPRINTS = {
     company: 'Leegality · SDE II · Security',
     title: 'DSPM Access Exposure Engine',
     problem: 'Fintech clients needed clear visibility into over-permissioned database roles, users, and encryption gaps spanning nested schemas, tables, and columns.',
-    svg: makeSvgFlow([
+    svg: makeSvgFlow('dspm', [
       ['DB Metadata', 'Roles & grants'],
       ['Analyzer', 'Over-privileged'],
       ['Column Score', 'Granular risk'],
@@ -433,7 +748,7 @@ const BLUEPRINTS = {
     company: 'Enpass · Identity & Access',
     title: 'Enterprise SSO & Passkey Auth',
     problem: 'Enterprise B2B customers required standards-compliant identity federation and passwordless access controls capable of scaling cleanly across thousands of admin accounts.',
-    svg: makeSvgFlow([
+    svg: makeSvgFlow('auth', [
       ['IdP Providers', 'Okta · Azure · Google'],
       ['Protocol Verify', 'SAML2 / OAuth 2.0'],
       ['Passkey Check', 'WebAuthn'],
@@ -454,7 +769,7 @@ const BLUEPRINTS = {
     company: 'Enpass · 0→1 Product',
     title: 'B2B Reseller Console',
     problem: 'Enpass needed a self-serve channel platform enabling regional resellers to onboard corporate clients and allocate enterprise licenses without manual engineering work.',
-    svg: makeSvgFlow([
+    svg: makeSvgFlow('reseller', [
       ['Reseller API', '10–20 resellers'],
       ['RBAC Guard', 'Scoped org access'],
       ['Seat Allocator', 'Atomic locking'],
@@ -475,7 +790,7 @@ const BLUEPRINTS = {
     company: 'Enpass · Infrastructure',
     title: 'Django 2.2 → 4.2 Migration',
     problem: 'A growing 20+ app Django 2.2 codebase accumulated deprecated APIs, aging third-party libraries, and N+1 bottlenecks straining PostgreSQL under enterprise load.',
-    svg: makeSvgFlow([
+    svg: makeSvgFlow('migration', [
       ['Audit', 'Silk & Toolbar'],
       ['EXPLAIN ANALYZE', 'Find N+1 hotspots'],
       ['DB Tuning', 'Composite indexes'],
@@ -498,7 +813,7 @@ const BLUEPRINTS = {
     company: 'Enpass · Integrations',
     title: 'Billing & CRM Sync Pipeline',
     problem: 'Sales, marketing, and finance teams lacked unified, automated visibility across B2B subscription events, customer lifecycle state, and revenue metrics.',
-    svg: makeSvgFlow([
+    svg: makeSvgFlow('billing', [
       ['Paddle Billing', 'B2B subscriptions'],
       ['Webhook Sync', 'Data pipelines'],
       ['Core DB', 'Source of truth'],
@@ -521,7 +836,7 @@ const BLUEPRINTS = {
     company: 'Enpass · Concurrency',
     title: 'Async Workflows & Campaigns',
     problem: 'High-volume targeted email campaigns, periodic jobs, and concurrent state mutations required fault-tolerant background processing and strict data integrity.',
-    svg: makeSvgFlow([
+    svg: makeSvgFlow('async', [
       ['Mgmt Commands', 'Campaign trigger'],
       ['Redis / SQS', 'Broker queue'],
       ['Celery Workers', 'Retry logic'],
@@ -541,6 +856,8 @@ const BLUEPRINTS = {
 };
 
 const drawer = document.getElementById('system-drawer');
+const drawerTabsWrap = document.getElementById('drawer-tabs');
+const drawerTabIndicator = document.getElementById('drawer-tab-indicator');
 const drawerTabs = document.querySelectorAll('.drawer-tab');
 const drawerPanes = document.querySelectorAll('.drawer-pane');
 let lastFocus = null;
@@ -550,6 +867,7 @@ const switchDrawerTab = (tab) => {
     const a = t.dataset.dtab === tab;
     t.classList.toggle('is-active', a);
     t.setAttribute('aria-selected', String(a));
+    if (a) requestAnimationFrame(() => moveIndicator(drawerTabsWrap, t, drawerTabIndicator));
   });
   drawerPanes.forEach((p) => { p.hidden = p.dataset.dpane !== tab; });
 };
@@ -568,9 +886,9 @@ const openBlueprint = (key) => {
     .join('');
   document.getElementById('drawer-highlights').innerHTML = bp.highlights.map((h) => `<li>${h}</li>`).join('');
   document.getElementById('drawer-tech').innerHTML = bp.tech.map((t) => `<span class="tag">${t}</span>`).join('');
-  switchDrawerTab('overview');
   drawer.hidden = false;
   document.body.style.overflow = 'hidden';
+  switchDrawerTab('overview');
   document.getElementById('drawer-close')?.focus();
 };
 
@@ -585,13 +903,14 @@ document.querySelectorAll('[data-system]').forEach((c) => c.addEventListener('cl
 document.querySelectorAll('[data-close-drawer]').forEach((el) => el.addEventListener('click', closeBlueprint));
 
 /* ==========================================================================
-   Interactive CLI Shell
+   Interactive CLI Shell (With Smooth Typing Animation)
    ========================================================================== */
 const cliOutput = document.getElementById('cli-output');
 const cliForm = document.getElementById('cli-form');
 const cliInput = document.getElementById('cli-input');
 const cmdHistory = [];
 let historyIdx = -1;
+let isTyping = false;
 
 const CLI_RESPONSES = {
   help: `Available commands:
@@ -657,18 +976,62 @@ const runCli = (raw) => {
   echo.className = 'cli-line cli-line--cmd';
   echo.textContent = `visitor@shubham.dev:~$ ${raw.trim()}`;
   cliOutput.appendChild(echo);
+
+  const response = CLI_RESPONSES[cmd];
+  if (!response) {
+    const err = document.createElement('div');
+    err.className = 'cli-line cli-line--err';
+    err.textContent = `Command not found: "${raw.trim()}". Type "help" to list commands.`;
+    cliOutput.appendChild(err);
+    cliOutput.scrollTop = cliOutput.scrollHeight;
+    return;
+  }
+
   const out = document.createElement('div');
-  out.className = CLI_RESPONSES[cmd] ? 'cli-line' : 'cli-line cli-line--err';
-  out.textContent = CLI_RESPONSES[cmd] || `Command not found: "${raw.trim()}". Type "help" to list commands.`;
+  out.className = 'cli-line';
   cliOutput.appendChild(out);
-  cliOutput.scrollTop = cliOutput.scrollHeight;
+
+  if (prefersReduced) {
+    out.textContent = response;
+    cliOutput.scrollTop = cliOutput.scrollHeight;
+    return;
+  }
+  const lines = response.split('\n');
+  lines.forEach((line, i) => {
+    setTimeout(() => {
+      out.textContent += (i === 0 ? '' : '\n') + line;
+      cliOutput.scrollTop = cliOutput.scrollHeight;
+    }, i * 55);
+  });
 };
+
+const typeAndRunCli = (cmd) => {
+  if (isTyping || !cliInput || prefersReduced) { runCli(cmd); return; }
+  isTyping = true;
+  cliInput.value = '';
+  let idx = 0;
+  const iv = setInterval(() => {
+    cliInput.value += cmd[idx++];
+    if (idx >= cmd.length) {
+      clearInterval(iv);
+      setTimeout(() => {
+        runCli(cmd);
+        cliInput.value = '';
+        isTyping = false;
+      }, 90);
+    }
+  }, 28);
+};
+
 cliForm?.addEventListener('submit', (e) => { e.preventDefault(); runCli(cliInput.value); cliInput.value = ''; });
 cliInput?.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowUp' && cmdHistory.length) { e.preventDefault(); historyIdx = Math.min(historyIdx + 1, cmdHistory.length - 1); cliInput.value = cmdHistory[historyIdx]; }
   else if (e.key === 'ArrowDown') { e.preventDefault(); historyIdx = Math.max(historyIdx - 1, -1); cliInput.value = historyIdx === -1 ? '' : cmdHistory[historyIdx]; }
 });
-document.querySelectorAll('.cli-chip').forEach((c) => c.addEventListener('click', () => { runCli(c.dataset.cmd); cliInput?.focus(); }));
+document.querySelectorAll('.cli-chip').forEach((c) => c.addEventListener('click', () => {
+  if (c.dataset.cmd === 'clear') runCli('clear');
+  else typeAndRunCli(c.dataset.cmd);
+}));
 
 /* ==========================================================================
    Ctrl+K Command Palette
@@ -683,9 +1046,12 @@ const copyText = async (val, label) => {
   catch { showToast(val); }
 };
 const jumpTo = (sel) => document.querySelector(sel)?.scrollIntoView({ behavior: 'smooth' });
-const openLabScenario = (sc) => { currentScenario = sc; currentMode = 'after'; renderLab(); jumpTo('#lab'); };
+const openLabScenario = (sc) => { currentScenario = sc; currentMode = 'after'; renderLab(true); jumpTo('#lab'); };
 
 const ACTIONS = [
+  { label: 'Simulate: SSO Login Request Trace', cat: 'Trace', run: () => { jumpTo('#top'); setTimeout(() => runTrace('sso'), 350); } },
+  { label: 'Simulate: DSPM Database Posture Scan', cat: 'Trace', run: () => { jumpTo('#top'); setTimeout(() => runTrace('dspm'), 350); } },
+  { label: 'Simulate: Paddle → CRM Billing Sync', cat: 'Trace', run: () => { jumpTo('#top'); setTimeout(() => runTrace('billing'), 350); } },
   { label: 'Case Studies & Architecture', cat: 'Jump', run: () => jumpTo('#architecture') },
   { label: 'Lab: N+1 Query Elimination', cat: 'Lab', run: () => openLabScenario('nplus1') },
   { label: 'Lab: Concurrent License Locking', cat: 'Lab', run: () => openLabScenario('locking') },
@@ -768,14 +1134,12 @@ const getDraftMessage = () => {
   const message = document.getElementById('sender-message').value.trim();
   return { name, email, subject, message, body: `Hi Shubham,\n\n${message}\n\nBest,\n${name}${email ? ` (${email})` : ''}` };
 };
-
 document.getElementById('contact-form')?.addEventListener('submit', (e) => {
   e.preventDefault();
   const d = getDraftMessage();
   showToast('Opening email client...');
   window.location.href = `mailto:shubhamkmishra409@gmail.com?subject=${encodeURIComponent(d.subject)}&body=${encodeURIComponent(d.body)}`;
 });
-
 document.getElementById('copy-draft-btn')?.addEventListener('click', () => {
   const d = getDraftMessage();
   if (!d.message) { showToast('Write a message first'); return; }
@@ -793,9 +1157,8 @@ if ('IntersectionObserver' in window) {
   revealEls.forEach((el) => rev.observe(el));
 } else { revealEls.forEach((el) => el.classList.add('is-visible')); }
 
-const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const counters = document.querySelectorAll('.kpi__value[data-count]');
-if (!reduced && 'IntersectionObserver' in window && counters.length) {
+if (!prefersReduced && 'IntersectionObserver' in window && counters.length) {
   const cObs = new IntersectionObserver((entries, obs) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
@@ -814,6 +1177,9 @@ if (!reduced && 'IntersectionObserver' in window && counters.length) {
   }, { threshold: 0.35 });
   counters.forEach((el) => cObs.observe(el));
 }
+
+window.addEventListener('resize', () => { syncNavGlider(); syncLabIndicators(); });
+requestAnimationFrame(() => { syncNavGlider(); syncLabIndicators(); });
 
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = String(new Date().getFullYear());
