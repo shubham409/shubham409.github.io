@@ -1127,7 +1127,7 @@ const CLI_RESPONSES = {
   whoami               — concise summary
   projects             — CodeLens AST & Multi-Source Corrective RAG Studio
   experience           — full timeline (flags: --leegality | --enpass)
-  skills               — all 7 resume skill categories
+  skills               — all 7 technical skill categories
   leetcode             — competitive programming stats
   education            — degree & CGPA
   contact              — email, phone, links & availability
@@ -1198,7 +1198,7 @@ const runCli = (raw) => {
   if (cmd === 'clear') { cliOutput.innerHTML = ''; return; }
   const echo = document.createElement('div');
   echo.className = 'cli-line cli-line--cmd';
-  echo.textContent = `visitor@shubham.dev:~$ ${raw.trim()}`;
+  echo.textContent = `visitor@shubham409:~$ ${raw.trim()}`;
   cliOutput.appendChild(echo);
 
   const response = CLI_RESPONSES[cmd];
@@ -1284,6 +1284,8 @@ const ACTIONS = [
   { label: 'Copy Email (shubhamkmishra409@gmail.com)', cat: 'Action', run: () => copyText('shubhamkmishra409@gmail.com', 'email') },
   { label: 'Copy Phone (+91 8810215362)', cat: 'Action', run: () => copyText('+918810215362', 'phone') },
   { label: 'Toggle Light / Dark Theme', cat: 'Theme', run: toggleTheme },
+  { label: 'Project: CodeLens AST (GitHub Repo)', cat: 'Link', run: () => window.open('https://github.com/shubham409/codelens-ast', '_blank', 'noopener') },
+  { label: 'Project: Multi-Source Corrective RAG (GitHub Repo)', cat: 'Link', run: () => window.open('https://github.com/shubham409/multisource-corrective-rag', '_blank', 'noopener') },
   { label: 'Open GitHub (shubham409)', cat: 'Link', run: () => window.open('https://github.com/shubham409', '_blank', 'noopener') },
   { label: 'Open LinkedIn (shubham409)', cat: 'Link', run: () => window.open('https://linkedin.com/in/shubham409', '_blank', 'noopener') },
   { label: 'Open LeetCode (1600+ · 280+ solved)', cat: 'Link', run: () => window.open('https://leetcode.com/u/shubham_409', '_blank', 'noopener') },
