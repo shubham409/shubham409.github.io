@@ -36,16 +36,10 @@ const showToast = (msg) => {
 };
 
 /* ==========================================================================
-   Unified Continuous Multi-Color Dot Stream Engine (Version 5)
-   - Solid 2px rails everywhere (zero dashed/dotted mismatch)
-   - Soft glow filter on every dot (consistent brightness)
-   - Negative begin offsets => evenly spaced dots ALREADY flowing at frame 0
-   - Always painted BEFORE 100% opaque node boxes => never visible over text
+   Calm Unified Continuous Dot Stream Engine (Solid 2px Rails, Opaque Boxes)
    ========================================================================== */
 const STREAM_OK = ['#10b981', '#60a5fa'];
 const STREAM_WARN = ['#f87171', '#fbbf24'];
-
-const glowDef = () => '';
 
 const streamDots = (pathD, dur, colors = STREAM_OK, r = 2.9, offsetPhase = 0) => {
   const n = colors.length;
@@ -58,10 +52,10 @@ const streamDots = (pathD, dur, colors = STREAM_OK, r = 2.9, offsetPhase = 0) =>
 };
 
 /* ==========================================================================
-   Subtle Exploration Progress Tracker (12 total: 6 systems + 3 labs + 3 traces)
+   Exploration Progress Tracker (14: 2 projects + 6 systems + 3 labs + 3 traces)
    ========================================================================== */
 const explored = new Set();
-const TOTAL_EXPLORE = 12;
+const TOTAL_EXPLORE = 14;
 const explorePill = document.getElementById('explore-pill');
 const exploreBar = document.getElementById('explore-pill-bar');
 const exploreText = document.getElementById('explore-pill-text');
@@ -71,13 +65,14 @@ const markExplored = (key) => {
   if (!key || explored.has(key)) return;
   explored.add(key);
   const count = explored.size;
+  explorePill?.classList.add('is-visible');
   if (exploreBar) exploreBar.style.width = `${Math.min((count / TOTAL_EXPLORE) * 100, 100)}%`;
   if (count >= TOTAL_EXPLORE) {
-    if (exploreText) exploreText.textContent = 'Explored 12 / 12 — Say hi!';
+    if (exploreText) exploreText.textContent = 'Explored 14 / 14 — Say hi!';
     explorePill?.classList.add('is-complete');
     if (!celebratedAll) {
       celebratedAll = true;
-      showToast('You explored every system, lab & trace — let’s connect!');
+      showToast('Explored everything — let’s connect!');
     }
   } else if (exploreText) {
     exploreText.textContent = `Explored ${count} / ${TOTAL_EXPLORE} interactions`;
@@ -85,11 +80,9 @@ const markExplored = (key) => {
 };
 
 explorePill?.addEventListener('click', () => {
-  if (explored.size >= TOTAL_EXPLORE) {
-    jumpTo('#contact');
-    return;
-  }
+  if (explored.size >= TOTAL_EXPLORE) { jumpTo('#contact'); return; }
   const allKeys = [
+    'bp:codelens', 'bp:ragstudio',
     'trace:sso', 'trace:dspm', 'trace:billing',
     'bp:dspm', 'bp:auth', 'bp:reseller', 'bp:migration', 'bp:billing', 'bp:async',
     'lab:nplus1', 'lab:locking', 'lab:async',
@@ -175,69 +168,69 @@ document.querySelectorAll('.spotlight-card').forEach((card) => {
 const TOPO_DATA = {
   clients: {
     badge: 'Edge Traffic',
-    title: '1M+ Users · 500+ Enterprise Clients',
-    desc: 'B2B SaaS consumers, enterprise admins, and 10–20 channel resellers interacting with Enpass licensing, campaigns, and APIs.',
+    title: '1M+ Users · 500+ Clients',
+    desc: 'Enpass users (1M+), 5,000+ enterprise admins, 500+ B2B clients, and 10–20 corporate resellers.',
     metric: '1M+ users',
   },
   auth: {
     badge: 'Identity Layer',
-    title: 'Enterprise SSO, Passkey & JWT',
-    desc: 'Okta, Azure AD, and Google Workspace SSO (SAML2 / OAuth 2.0), WebAuthn Passkeys, and JWT sessions built for B2B orgs.',
+    title: 'SSO, JWT & Passkey (WebAuthn)',
+    desc: 'Implemented SSO (Okta, Azure AD, Google Workspace) & JWT for 5,000+ enterprise admins; Passkey (WebAuthn) login in Enpass Console.',
     metric: '5,000+ admins',
   },
   core: {
     badge: 'Core API',
     title: 'Django + DRF Platform (20+ Apps)',
-    desc: 'Migrated 20+ Django apps from 2.2 to 4.2 with zero downtime. Built API contracts, the $50K+ Reseller Console, custom Admin tooling, and atomic transaction guards.',
+    desc: 'Led zero-downtime Django 2.2 → 4.2 migration across 20+ apps and third-party libraries. Owned the $50K+ Reseller Console, auth, billing, and integrations.',
     metric: '0 downtime',
   },
   pg: {
     badge: 'Storage & Tuning',
     title: 'PostgreSQL Query Optimization',
-    desc: 'Eliminated N+1 queries with bulk ops, PostgreSQL aggregations, and composite indexes — verified via EXPLAIN ANALYZE plus row-level locking under load.',
+    desc: 'Fixed N+1 queries and tuned APIs via bulk ops, PostgreSQL aggregations & composite indexes (EXPLAIN ANALYZE) — 4–10× fewer queries.',
     metric: '4–10× fewer queries',
   },
   celery: {
     badge: 'Async Queue',
     title: 'Celery, Redis & AWS SQS Workers',
-    desc: 'Periodic tasks, runtime async jobs, retry logic, and automated campaign email workflows keeping heavy workloads resilient and off the request path.',
-    metric: '1M+ reached',
+    desc: 'Built Celery async workflows (periodic, retries), campaign commands, DB locking & atomic transactions for 1M+ users under concurrent load.',
+    metric: '1M+ users',
   },
   dspm: {
     badge: 'Security Engine',
     title: 'Leegality DSPM Exposure Scorer',
-    desc: 'Analyzes fintech database permissions from column → table → schema and runs background workers aggregating exposure & encryption gap posture scores.',
-    metric: '3-tier scoring',
+    desc: 'Analyzes role and user permissions at schema, table, and column levels with async workers computing exposure and encryption gap scores in parallel.',
+    metric: 'Parallel 3-tier',
   },
   crm: {
-    badge: 'Revenue Ops',
-    title: 'Paddle Billing & CRM Pipelines',
-    desc: 'Onboarded Paddle for automated B2B billing and synchronized enterprise customer data across Pipedrive, HubSpot, and ChartMogul.',
+    badge: 'Billing & CRM',
+    title: 'Paddle & CRM Syncs',
+    desc: 'Integrated Paddle B2B billing and CRM syncs (Pipedrive, HubSpot, ChartMogul) across 500+ clients & 10,000+ financial records.',
     metric: '10,000+ records',
   },
 };
 
 const TRACES = {
   sso: {
-    label: 'SSO + Passkey Login',
-    color: '#34d399',
+    label: 'SSO & Passkey Flow',
+    color: '#10b981',
     nodes: ['clients', 'auth', 'core', 'pg'],
     edges: ['e-clients-auth', 'e-auth-core', 'e-core-pg'],
-    steps: ['Client Request', 'Okta SAML2 / WebAuthn', 'Django Auth Verify', 'PostgreSQL Session', 'JWT Issued · 200 OK'],
+    steps: ['Enterprise Admin', 'Okta / Azure / Google SSO', 'Passkey / JWT Verify', 'PostgreSQL Session', 'Authenticated'],
   },
   dspm: {
     label: 'DSPM Posture Scan',
-    color: '#38bdf8',
+    color: '#60a5fa',
     nodes: ['celery', 'pg', 'dspm'],
     edges: ['e-celery-pg', 'e-pg-dspm'],
-    steps: ['Background Worker Trigger', 'Read Grants & Schema', 'Compute 3-Tier Scores', 'DB Posture Updated'],
+    steps: ['Async Worker Trigger', 'Schema / Table / Column Grants', 'Parallel Exposure Scoring', 'Unified Posture Score'],
   },
   billing: {
     label: 'Paddle → CRM Sync',
     color: '#fbbf24',
     nodes: ['clients', 'core', 'celery', 'crm'],
     edges: ['e-clients-core', 'e-core-celery', 'e-celery-crm'],
-    steps: ['Paddle Webhook', 'Django Validate', 'Queue to Redis/SQS', 'Celery Worker Retry', 'HubSpot / ChartMogul Synced'],
+    steps: ['Paddle Billing Event', 'Django API', 'Celery Async Queue', 'Pipedrive / HubSpot / ChartMogul'],
   },
 };
 
@@ -304,7 +297,7 @@ const runTrace = (key) => {
         if (traceLayer && !prefersReduced) {
           const ns = 'http://www.w3.org/2000/svg';
           const c = document.createElementNS(ns, 'circle');
-          c.setAttribute('r', '5.5');
+          c.setAttribute('r', '5');
           c.setAttribute('fill', tr.color);
           const am = document.createElementNS(ns, 'animateMotion');
           am.setAttribute('dur', '0.72s');
@@ -339,39 +332,48 @@ document.querySelectorAll('.trace-btn').forEach((btn) => {
 });
 
 /* ==========================================================================
-   Unified Mini-Flow SVG Generator (ALL 6 Bento Cards — Same Style!)
+   Unified Calm Mini-Flow Diagrams (Projects + 6 Production Systems)
    ========================================================================== */
 const MINI_FLOWS = {
+  codelens: {
+    type: 'linear4',
+    steps: [['tree-sitter', 'AST + graph'], ['BM25 + Vec', 'Hybrid RRF'], ['Q&A / Diff', '1–2 hop PR'], ['~83% Cut', '725 vs 4,334']],
+  },
+  ragstudio: {
+    type: 'converge',
+    sources: ['Docs (BM25+RRF)', 'SQLite SELECT', 'Web Fallback'],
+    mid: ['8-Node LangGraph', '2-Tier Flash'],
+    end: ['SSE Stream', '20.6s → 1.4s'],
+  },
   dspm: {
     type: 'linear4',
-    steps: [['Column', 'Grants & PII'], ['Table', 'Encryption gap'], ['Schema', 'Role roll-up'], ['Posture', 'Per DB score']],
+    steps: [['Column', 'Permissions'], ['Table', 'Encryption gap'], ['Schema', 'Parallel jobs'], ['Posture', 'Per DB score']],
   },
   auth: {
     type: 'converge',
-    sources: ['Okta (SAML2)', 'Azure AD', 'Google SSO'],
-    mid: ['Auth Gateway', 'WebAuthn / Passkey'],
+    sources: ['Okta', 'Azure AD', 'Google Workspace'],
+    mid: ['SSO & Passkey', 'WebAuthn'],
     end: ['JWT Sessions', '5,000+ admins'],
   },
   reseller: {
     type: 'linear4',
-    steps: [['Reseller', '10–20 partners'], ['RBAC', 'Scoped orgs'], ['Seat Lock', 'Atomic tx'], ['$50K+', 'Revenue']],
+    steps: [['Resellers', '10–20 partners'], ['Console', 'End-to-end'], ['Licenses', 'Corporate'], ['$50K+', 'Sub revenue']],
   },
   migration: {
     type: 'linear4',
-    steps: [['Django 2.2', 'Legacy base'], ['Audit', 'Silk & SQL'], ['20+ Apps', 'Refactored'], ['Django 4.2', '0 downtime']],
+    steps: [['Django 2.2', '20+ apps'], ['EXPLAIN', 'Bulk & indexes'], ['Refactor', '3rd-party libs'], ['Django 4.2', '0 downtime']],
   },
   billing: {
     type: 'linear4',
-    steps: [['Paddle', 'B2B billing'], ['Pipeline', 'Validated'], ['Core DB', '500+ orgs'], ['CRM Sync', '10K+ records']],
+    steps: [['Paddle', 'B2B billing'], ['Sync Engine', '500+ clients'], ['CRM', 'Pipedrive/HubSpot'], ['ChartMogul', '10K+ records']],
   },
   async: {
     type: 'linear4',
-    steps: [['Command', 'Campaign'], ['Redis / SQS', 'Broker queue'], ['Celery', 'Retry workers'], ['1M+ Users', 'Delivered']],
+    steps: [['Commands', 'Campaigns'], ['Celery', 'Periodic/retry'], ['DB Locking', 'Atomic tx'], ['1M+ Users', 'Concurrent']],
   },
 };
 
-const buildMiniFlowSvg = (key, spec) => {
-  const fId = `mf-glow-${key}`;
+const buildMiniFlowSvg = (spec) => {
   if (spec.type === 'converge') {
     const p1 = 'M 69 21 H 132 C 172 21, 172 54, 206 54 H 463';
     const p2 = 'M 69 54 H 463';
@@ -401,7 +403,6 @@ const buildMiniFlowSvg = (key, spec) => {
     </svg>`;
   }
 
-  // Unified 4-node horizontal solid-rail flow
   const xs = [6, 146, 286, 424];
   const ws = [108, 108, 108, 110];
   const route = 'M 60 54 H 479';
@@ -426,20 +427,18 @@ const buildMiniFlowSvg = (key, spec) => {
 
 document.querySelectorAll('[data-mini-flow]').forEach((el) => {
   const key = el.dataset.miniFlow;
-  if (MINI_FLOWS[key]) el.innerHTML = buildMiniFlowSvg(key, MINI_FLOWS[key]);
+  if (MINI_FLOWS[key]) el.innerHTML = buildMiniFlowSvg(MINI_FLOWS[key]);
 });
 
 /* ==========================================================================
-   3-Scenario Interactive Performance Lab (Unified Solid Rails + Multi-Dot Flow)
+   3-Scenario Interactive Performance Lab (Calm Solid-Rail Diagrams)
    ========================================================================== */
 const buildFlowSvg = (scenario, mode) => {
   const isAfter = mode === 'after';
-  const fId = `fl-glow-${scenario}-${mode}`;
 
   if (scenario === 'nplus1') {
     if (!isAfter) {
-      return `<svg viewBox="0 0 860 112" class="flow-lane__svg" role="img" aria-label="N+1 unoptimized chattiness between Django API and PostgreSQL">
-        ${glowDef(fId)}
+      return `<svg viewBox="0 0 860 112" class="flow-lane__svg" role="img" aria-label="Illustrative N+1 query loop">
         <path d="M 129 48 H 731" class="fl-wire fl-wire--warn" />
         <path d="M 731 66 H 129" class="fl-wire fl-wire--warn" />
         <g>
@@ -455,52 +454,49 @@ const buildFlowSvg = (scenario, mode) => {
         <text x="430" y="34" class="fl-badge-txt" fill="#f87171" text-anchor="middle">Repeated sequential queries per row → high latency</text>
       </svg>`;
     }
-    return `<svg viewBox="0 0 860 112" class="flow-lane__svg" role="img" aria-label="Single aggregated query between Django API and PostgreSQL">
-      ${glowDef(fId)}
+    return `<svg viewBox="0 0 860 112" class="flow-lane__svg" role="img" aria-label="Single aggregated query using composite indexes">
       <path d="M 129 48 H 731" class="fl-wire fl-wire--ok" />
       <path d="M 731 66 H 129" class="fl-wire fl-wire--ok" />
       <g>
-        ${streamDots('M 129 48 H 731', 5.6, ['#10b981'], 3.5)}
-        ${streamDots('M 731 66 H 129', 5.6, ['#60a5fa'], 3.5, 0.5)}
+        ${streamDots('M 129 48 H 731', 5.6, ['#10b981'], 3.4)}
+        ${streamDots('M 731 66 H 129', 5.6, ['#60a5fa'], 3.4, 0.5)}
       </g>
       <rect x="28" y="24" width="202" height="64" rx="12" class="fl-box" />
       <text x="129" y="51" class="fl-title" text-anchor="middle">Django API View</text>
-      <text x="129" y="69" class="fl-sub" text-anchor="middle">annotate() + values()</text>
+      <text x="129" y="69" class="fl-sub" text-anchor="middle">annotate() + bulk ops</text>
       <rect x="630" y="24" width="202" height="64" rx="12" class="fl-box fl-box--accent" />
       <text x="731" y="51" class="fl-title" text-anchor="middle">PostgreSQL (Indexed)</text>
-      <text x="731" y="69" class="fl-sub" text-anchor="middle">1 pass · HashAggregate</text>
-      <text x="430" y="34" class="fl-badge-txt" fill="#34d399" text-anchor="middle">Single aggregated round-trip · 4–10× fewer queries</text>
+      <text x="731" y="69" class="fl-sub" text-anchor="middle">Composite index · Aggregation</text>
+      <text x="430" y="34" class="fl-badge-txt" fill="#10b981" text-anchor="middle">EXPLAIN ANALYZE verified · 4–10× fewer queries</text>
     </svg>`;
   }
 
   if (scenario === 'locking') {
     if (!isAfter) {
-      return `<svg viewBox="0 0 860 112" class="flow-lane__svg" role="img" aria-label="Unsafe concurrent updates causing double allocation">
-        ${glowDef(fId)}
+      return `<svg viewBox="0 0 860 112" class="flow-lane__svg" role="img" aria-label="Illustrative concurrent read-modify-write race condition">
         <path d="M 115 33 H 206 L 498 56 H 754" class="fl-wire fl-wire--warn" />
         <path d="M 115 79 H 206 L 498 56 H 754" class="fl-wire fl-wire--warn" />
         <g>
-          ${streamDots('M 115 33 H 206 L 498 56 H 754', 5.0, ['#f87171'], 3.4)}
-          ${streamDots('M 115 79 H 206 L 498 56 H 754', 5.0, ['#fbbf24'], 3.4, 0.08)}
+          ${streamDots('M 115 33 H 206 L 498 56 H 754', 5.0, ['#f87171'], 3.3)}
+          ${streamDots('M 115 79 H 206 L 498 56 H 754', 5.0, ['#fbbf24'], 3.3, 0.08)}
         </g>
         <rect x="24" y="16" width="182" height="34" rx="8" class="fl-box" />
         <text x="115" y="37" class="fl-title" text-anchor="middle">Request A (reads 1)</text>
         <rect x="24" y="62" width="182" height="34" rx="8" class="fl-box" />
         <text x="115" y="83" class="fl-title" text-anchor="middle">Request B (reads 1)</text>
         <rect x="400" y="24" width="196" height="64" rx="12" class="fl-box fl-box--warn" />
-        <text x="498" y="51" class="fl-title" text-anchor="middle">License Pool Row</text>
-        <text x="498" y="69" class="fl-sub" text-anchor="middle">No row lock · collision!</text>
+        <text x="498" y="51" class="fl-title" text-anchor="middle">Shared DB Row</text>
+        <text x="498" y="69" class="fl-sub" text-anchor="middle">No DB lock · race condition</text>
         <rect x="672" y="24" width="164" height="64" rx="12" class="fl-box fl-box--warn" />
-        <text x="754" y="51" class="fl-title" text-anchor="middle">Oversold!</text>
-        <text x="754" y="69" class="fl-sub" text-anchor="middle">2 users on 1 seat</text>
+        <text x="754" y="51" class="fl-title" text-anchor="middle">Overwritten State</text>
+        <text x="754" y="69" class="fl-sub" text-anchor="middle">Inconsistent under load</text>
       </svg>`;
     }
-    return `<svg viewBox="0 0 860 112" class="flow-lane__svg" role="img" aria-label="Atomic transaction with SELECT FOR UPDATE serializing concurrent requests">
-      ${glowDef(fId)}
+    return `<svg viewBox="0 0 860 112" class="flow-lane__svg" role="img" aria-label="Atomic transaction with DB locking">
       <path d="M 115 33 H 206 L 498 56 H 754" class="fl-wire fl-wire--ok" />
       <path d="M 115 79 H 206 L 498 56 H 754" class="fl-wire" />
       <g>
-        ${streamDots('M 115 33 H 206 L 498 56 H 754', 5.8, ['#10b981'], 3.4)}
+        ${streamDots('M 115 33 H 206 L 498 56 H 754', 5.8, ['#10b981'], 3.3)}
         ${streamDots('M 115 79 H 206 L 498 56 H 754', 5.8, ['#60a5fa'], 3.2, 0.5)}
       </g>
       <rect x="24" y="16" width="182" height="34" rx="8" class="fl-box" />
@@ -508,33 +504,30 @@ const buildFlowSvg = (scenario, mode) => {
       <rect x="24" y="62" width="182" height="34" rx="8" class="fl-box" />
       <text x="115" y="83" class="fl-title" text-anchor="middle">Request B (waits)</text>
       <rect x="388" y="24" width="220" height="64" rx="12" class="fl-box fl-box--accent" />
-      <text x="498" y="51" class="fl-title" text-anchor="middle">atomic() + FOR UPDATE</text>
-      <text x="498" y="69" class="fl-sub" text-anchor="middle">Serialized row lock (1 → 0)</text>
+      <text x="498" y="51" class="fl-title" text-anchor="middle">atomic() + DB Locking</text>
+      <text x="498" y="69" class="fl-sub" text-anchor="middle">select_for_update()</text>
       <rect x="672" y="24" width="164" height="64" rx="12" class="fl-box fl-box--accent" />
-      <text x="754" y="51" class="fl-title" text-anchor="middle">Exact Integrity</text>
-      <text x="754" y="69" class="fl-sub" text-anchor="middle">B cleanly gets 409</text>
+      <text x="754" y="51" class="fl-title" text-anchor="middle">Consistent State</text>
+      <text x="754" y="69" class="fl-sub" text-anchor="middle">Safe under load</text>
     </svg>`;
   }
 
-  // async scenario
   if (!isAfter) {
-    return `<svg viewBox="0 0 860 112" class="flow-lane__svg" role="img" aria-label="Synchronous blocking email loop causing timeout">
-      ${glowDef(fId)}
+    return `<svg viewBox="0 0 860 112" class="flow-lane__svg" role="img" aria-label="Illustrative blocking synchronous fan-out">
       <path d="M 110 56 H 754" class="fl-wire fl-wire--warn" />
-      <g>${streamDots('M 110 56 H 754', 6.2, STREAM_WARN, 3.4)}</g>
+      <g>${streamDots('M 110 56 H 754', 6.2, STREAM_WARN, 3.3)}</g>
       <rect x="24" y="24" width="172" height="64" rx="12" class="fl-box" />
       <text x="110" y="51" class="fl-title" text-anchor="middle">HTTP Request</text>
       <text x="110" y="69" class="fl-sub" text-anchor="middle">Client waiting...</text>
       <rect x="348" y="24" width="200" height="64" rx="12" class="fl-box fl-box--warn" />
       <text x="448" y="51" class="fl-title" text-anchor="middle">Blocked Worker</text>
-      <text x="448" y="69" class="fl-sub" text-anchor="middle">Sending 1M emails inline</text>
+      <text x="448" y="69" class="fl-sub" text-anchor="middle">Sending inline in request</text>
       <rect x="672" y="24" width="164" height="64" rx="12" class="fl-box fl-box--warn" />
-      <text x="754" y="51" class="fl-title" text-anchor="middle">504 Timeout</text>
-      <text x="754" y="69" class="fl-sub" text-anchor="middle">Partial drop, no retry</text>
+      <text x="754" y="51" class="fl-title" text-anchor="middle">Timeout Risk</text>
+      <text x="754" y="69" class="fl-sub" text-anchor="middle">No retries</text>
     </svg>`;
   }
-  return `<svg viewBox="0 0 860 112" class="flow-lane__svg" role="img" aria-label="Non-blocking async Celery queue with Redis/SQS and retries">
-    ${glowDef(fId)}
+  return `<svg viewBox="0 0 860 112" class="flow-lane__svg" role="img" aria-label="Celery async workflows with retries">
     <path d="M 105 56 H 672 L 777 31" class="fl-wire fl-wire--ok" />
     <path d="M 105 56 H 672 L 777 81" class="fl-wire fl-wire--ok" />
     <g>
@@ -542,27 +535,27 @@ const buildFlowSvg = (scenario, mode) => {
       ${streamDots('M 105 56 H 672 L 777 81', 5.8, ['#60a5fa'], 3.2, 0.25)}
     </g>
     <rect x="24" y="24" width="162" height="64" rx="12" class="fl-box fl-box--accent" />
-    <text x="105" y="51" class="fl-title" text-anchor="middle">Instant 202 OK</text>
-    <text x="105" y="69" class="fl-sub" text-anchor="middle">API stays responsive</text>
+    <text x="105" y="51" class="fl-title" text-anchor="middle">Campaign Cmd</text>
+    <text x="105" y="69" class="fl-sub" text-anchor="middle">Non-blocking trigger</text>
     <rect x="266" y="24" width="170" height="64" rx="12" class="fl-box" />
-    <text x="351" y="51" class="fl-title" text-anchor="middle">Enqueue Chunk</text>
-    <text x="351" y="69" class="fl-sub" text-anchor="middle">Mgmt command</text>
+    <text x="351" y="51" class="fl-title" text-anchor="middle">Redis / SQS</text>
+    <text x="351" y="69" class="fl-sub" text-anchor="middle">Task queue</text>
     <rect x="516" y="24" width="156" height="64" rx="12" class="fl-box fl-box--accent" />
-    <text x="594" y="51" class="fl-title" text-anchor="middle">Redis / SQS</text>
-    <text x="594" y="69" class="fl-sub" text-anchor="middle">Message broker</text>
+    <text x="594" y="51" class="fl-title" text-anchor="middle">Celery Workers</text>
+    <text x="594" y="69" class="fl-sub" text-anchor="middle">Periodic + retries</text>
     <rect x="716" y="14" width="122" height="34" rx="8" class="fl-box" />
-    <text x="777" y="35" class="fl-title" text-anchor="middle">Worker #1</text>
+    <text x="777" y="35" class="fl-title" text-anchor="middle">1M+ Users</text>
     <rect x="716" y="64" width="122" height="34" rx="8" class="fl-box" />
-    <text x="777" y="85" class="fl-title" text-anchor="middle">Worker + Retry</text>
+    <text x="777" y="85" class="fl-title" text-anchor="middle">Retry Safe</text>
   </svg>`;
 };
 
 const LAB_SCENARIOS = {
   nplus1: {
-    note: 'Verified in production: 4–10× reduction in query count',
+    note: 'EXPLAIN ANALYZE verified: 4–10× fewer queries (illustrative pattern)',
     before: {
-      caption: 'views.py — illustrative N+1 query loop',
-      code: `<span class="tok-com"># Fires 2 extra queries per organization row</span>
+      caption: 'views.py — illustrative N+1 loop',
+      code: `<span class="tok-com"># Fires extra queries per organization row</span>
 orgs = Organization.objects.<span class="tok-fn">all</span>()
 payload = []
 <span class="tok-kw">for</span> org <span class="tok-kw">in</span> orgs:
@@ -571,7 +564,7 @@ payload = []
     payload.<span class="tok-fn">append</span>({<span class="tok-str">"org"</span>: org.name, <span class="tok-str">"users"</span>: users, <span class="tok-str">"seats"</span>: seats})`,
       stats: [
         { label: 'Query Pattern', val: '1 + 2N queries' },
-        { label: 'Scan Plan', val: 'Seq Scan (repeated)' },
+        { label: 'Scan Plan', val: 'Repeated scans' },
         { label: 'Round-Trips', val: 'Linearly scaling' },
       ],
       bars: [
@@ -583,11 +576,11 @@ payload = []
         { label: 'COUNT members #N', left: 70, width: 15, cls: 'warn' },
         { label: 'COUNT seats #N', left: 85, width: 15, cls: 'warn' },
       ],
-      takeaway: 'Every organization row triggers separate DB round-trips. Under enterprise load, latency climbs linearly and connection pools saturate.',
+      takeaway: 'Each organization row triggers separate DB round-trips, multiplying query count as B2B accounts scale.',
     },
     after: {
-      caption: 'views.py — PostgreSQL aggregation + composite index',
-      code: `<span class="tok-com"># Single pass using composite index & aggregation</span>
+      caption: 'views.py — PostgreSQL aggregations + composite indexes',
+      code: `<span class="tok-com"># Single pass using aggregations & composite indexes</span>
 orgs = (
     Organization.objects
     .<span class="tok-fn">annotate</span>(
@@ -602,47 +595,45 @@ orgs = (
 )`,
       stats: [
         { label: 'Query Pattern', val: '1 aggregated query' },
-        { label: 'Scan Plan', val: 'Index Scan + HashAgg' },
+        { label: 'Approach', val: 'Bulk + Indexes' },
         { label: 'Outcome', val: '4–10× fewer queries' },
       ],
       bars: [
-        { label: 'Index Scan (org)', left: 0, width: 18, cls: 'ok' },
-        { label: 'HashAggregate', left: 10, width: 22, cls: 'ok' },
+        { label: 'Index Scan', left: 0, width: 18, cls: 'ok' },
+        { label: 'Aggregation', left: 10, width: 22, cls: 'ok' },
         { label: 'Serialize JSON', left: 26, width: 10, cls: 'ok' },
-        { label: 'Idle headroom', left: 36, width: 0, cls: 'ok' },
       ],
-      takeaway: 'PostgreSQL resolves all counts in one pass via composite indexes. Verified with EXPLAIN ANALYZE, Silk, and Django Debug Toolbar.',
+      takeaway: 'Fixed N+1 queries and tuned APIs via bulk ops, PostgreSQL aggregations, and composite indexes — verified with EXPLAIN ANALYZE.',
     },
   },
   locking: {
-    note: 'Eliminates race conditions on concurrent license updates',
+    note: 'DB locking & atomic transactions under concurrent load (illustrative)',
     before: {
-      caption: 'services.py — unsafe read-modify-write race condition',
+      caption: 'services.py — illustrative unsafe read-modify-write',
       code: `<span class="tok-com"># Two concurrent requests read seats_left = 1</span>
-<span class="tok-kw">def</span> <span class="tok-fn">assign_license</span>(org_id, user_id):
+<span class="tok-kw">def</span> <span class="tok-fn">assign_seat</span>(org_id, user_id):
     pool = LicensePool.objects.<span class="tok-fn">get</span>(org_id=org_id)
     <span class="tok-kw">if</span> pool.seats_left &lt;= <span class="tok-num">0</span>:
         <span class="tok-kw">raise</span> ValueError(<span class="tok-str">"No seats left"</span>)
     pool.seats_left -= <span class="tok-num">1</span>
-    pool.<span class="tok-fn">save</span>()  <span class="tok-com"># Both overwrite → over-allocated!</span>`,
+    pool.<span class="tok-fn">save</span>()  <span class="tok-com"># Concurrent overwrite risk</span>`,
       stats: [
-        { label: 'Isolation', val: 'Unsafe read' },
-        { label: 'Outcome', val: 'Double allocation' },
-        { label: 'Consistency', val: 'Broken under load' },
+        { label: 'Isolation', val: 'Unlocked read' },
+        { label: 'Failure Mode', val: 'Race condition' },
+        { label: 'Consistency', val: 'At risk' },
       ],
       bars: [
         { label: 'Req A: READ (1)', left: 0, width: 28, cls: 'warn' },
         { label: 'Req B: READ (1)', left: 10, width: 28, cls: 'warn' },
         { label: 'Req A: WRITE (0)', left: 28, width: 32, cls: 'warn' },
         { label: 'Req B: WRITE (0)', left: 38, width: 32, cls: 'warn' },
-        { label: '2 users / 1 seat!', left: 70, width: 30, cls: 'warn' },
       ],
-      takeaway: 'Both workers read stale state before either commits, allowing more corporate seats to be allocated than purchased.',
+      takeaway: 'Without locking inside a transaction, two concurrent requests can read the same stale count and overwrite each other.',
     },
     after: {
-      caption: 'services.py — atomic transaction + row-level lock',
-      code: `<span class="tok-com"># Row-level lock guarantees serialized state change</span>
-<span class="tok-kw">def</span> <span class="tok-fn">assign_license</span>(org_id, user_id):
+      caption: 'services.py — DB locking + atomic transaction',
+      code: `<span class="tok-com"># Lock row inside atomic transaction</span>
+<span class="tok-kw">def</span> <span class="tok-fn">assign_seat</span>(org_id, user_id):
     <span class="tok-kw">with</span> transaction.<span class="tok-fn">atomic</span>():
         pool = (
             LicensePool.objects
@@ -654,45 +645,44 @@ orgs = (
         pool.seats_left -= <span class="tok-num">1</span>
         pool.<span class="tok-fn">save</span>(update_fields=[<span class="tok-str">"seats_left"</span>])`,
       stats: [
-        { label: 'Isolation', val: 'SELECT FOR UPDATE' },
-        { label: 'Outcome', val: 'Exact accounting' },
-        { label: 'Consistency', val: '100% atomic' },
+        { label: 'Isolation', val: 'DB row lock' },
+        { label: 'Wrapper', val: 'atomic()' },
+        { label: 'Consistency', val: 'Serialized' },
       ],
       bars: [
         { label: 'Req A: LOCK + Tx', left: 0, width: 34, cls: 'ok' },
         { label: 'Req B: waits lock', left: 10, width: 24, cls: 'ok' },
         { label: 'Req B: reads 0', left: 34, width: 20, cls: 'ok' },
-        { label: 'Clean 409 reject', left: 54, width: 12, cls: 'ok' },
       ],
-      takeaway: 'PostgreSQL locks only the target pool row inside an atomic block. Concurrent requests serialize cleanly with zero overselling.',
+      takeaway: 'Database-level locking and atomic transactions prevent race conditions for 1M+ users under concurrent load.',
     },
   },
   async: {
-    note: 'Used across periodic jobs & campaigns reaching 1M+ users',
+    note: 'Celery periodic workflows & retries for 1M+ users (illustrative)',
     before: {
-      caption: 'views.py — blocking synchronous fan-out',
-      code: `<span class="tok-com"># Holds HTTP worker open while sending emails</span>
+      caption: 'views.py — illustrative blocking request loop',
+      code: `<span class="tok-com"># Runs heavy batch synchronously in request</span>
 <span class="tok-kw">def</span> <span class="tok-fn">trigger_campaign</span>(request):
     recipients = User.objects.<span class="tok-fn">filter</span>(subscribed=<span class="tok-kw">True</span>)
     <span class="tok-kw">for</span> user <span class="tok-kw">in</span> recipients:
-        <span class="tok-fn">send_email</span>(user.email)  <span class="tok-com"># Timeout risk</span>
+        <span class="tok-fn">send_email</span>(user.email)
     <span class="tok-kw">return</span> <span class="tok-fn">Response</span>({<span class="tok-str">"status"</span>: <span class="tok-str">"sent"</span>})`,
       stats: [
         { label: 'HTTP Behavior', val: 'Blocks worker' },
-        { label: 'Failure Mode', val: '504 Gateway Timeout' },
-        { label: 'Retry Safety', val: 'None' },
+        { label: 'Failure Mode', val: 'Timeout risk' },
+        { label: 'Retries', val: 'None' },
       ],
       bars: [
-        { label: 'HTTP Request open', left: 0, width: 100, cls: 'warn' },
-        { label: 'Batch 1 emails', left: 8, width: 28, cls: 'warn' },
-        { label: 'Batch 2 emails', left: 36, width: 30, cls: 'warn' },
-        { label: 'SMTP timeout drop', left: 66, width: 34, cls: 'warn' },
+        { label: 'HTTP worker busy', left: 0, width: 100, cls: 'warn' },
+        { label: 'Batch 1', left: 8, width: 28, cls: 'warn' },
+        { label: 'Batch 2', left: 36, width: 30, cls: 'warn' },
+        { label: 'Transient error', left: 66, width: 34, cls: 'warn' },
       ],
-      takeaway: 'Synchronous loops tie up Gunicorn workers, drop partial batches on transient errors, and fail silently at 1M+ user scale.',
+      takeaway: 'Long-running synchronous work holds web workers open and fails without retry safety on transient errors.',
     },
     after: {
-      caption: 'tasks.py — Celery + Redis/SQS with retry logic',
-      code: `<span class="tok-com"># Non-blocking dispatch with chunked retries</span>
+      caption: 'tasks.py — Celery async workflow with retries',
+      code: `<span class="tok-com"># Periodic &amp; runtime tasks with retry logic</span>
 @<span class="tok-fn">shared_task</span>(bind=<span class="tok-kw">True</span>, max_retries=<span class="tok-num">3</span>)
 <span class="tok-kw">def</span> <span class="tok-fn">dispatch_campaign_chunk</span>(self, user_ids):
     <span class="tok-kw">try</span>:
@@ -700,20 +690,19 @@ orgs = (
     <span class="tok-kw">except</span> TransientError <span class="tok-kw">as</span> exc:
         <span class="tok-kw">raise</span> self.<span class="tok-fn">retry</span>(exc=exc, countdown=<span class="tok-num">60</span>)
 
-<span class="tok-com"># Endpoint returns 202 Accepted immediately</span>
 dispatch_campaign_chunk.<span class="tok-fn">delay</span>(chunk)`,
       stats: [
-        { label: 'HTTP Behavior', val: '202 Accepted' },
-        { label: 'Broker', val: 'Redis / AWS SQS' },
-        { label: 'Resilience', val: 'Automatic retries' },
+        { label: 'Queue', val: 'Celery + Redis/SQS' },
+        { label: 'Triggers', val: 'Periodic & cmds' },
+        { label: 'Resilience', val: 'Retries' },
       ],
       bars: [
-        { label: 'HTTP 202 return', left: 0, width: 12, cls: 'ok' },
-        { label: 'Worker chunk #1', left: 14, width: 24, cls: 'ok' },
-        { label: 'Worker chunk #2', left: 18, width: 24, cls: 'ok' },
-        { label: 'Retry w/ backoff', left: 42, width: 18, cls: 'ok' },
+        { label: 'Enqueue job', left: 0, width: 14, cls: 'ok' },
+        { label: 'Worker chunk #1', left: 16, width: 24, cls: 'ok' },
+        { label: 'Worker chunk #2', left: 20, width: 24, cls: 'ok' },
+        { label: 'Retry backoff', left: 44, width: 18, cls: 'ok' },
       ],
-      takeaway: 'Management commands enqueue chunked jobs to Redis/SQS-backed Celery workers with automatic retries, keeping APIs snappy and reliable.',
+      takeaway: 'Celery async workflows (periodic, retries) and campaign commands reliably serve 1M+ users without blocking HTTP APIs.',
     },
   },
 };
@@ -790,7 +779,7 @@ document.querySelectorAll('.mode-btn').forEach((b) => b.addEventListener('click'
 document.getElementById('lab-replay')?.addEventListener('click', () => renderLab(true));
 
 /* ==========================================================================
-   Enpass Experience Filter (Animated Reveal + Live Count)
+   Enpass Experience Filter (Exact 6 Resume Bullets)
    ========================================================================== */
 const filterChips = document.querySelectorAll('.filter-chip');
 const enpassItems = document.querySelectorAll('#enpass-list li');
@@ -817,10 +806,9 @@ filterChips.forEach((chip) => {
 });
 
 /* ==========================================================================
-   Tabbed Blueprint Drawer (Same Unified Solid-Rail Multi-Color Flow)
+   Tabbed Blueprint Drawer (2 Projects + 6 Production Systems — Exact Resume)
    ========================================================================== */
-const makeSvgFlow = (idKey, steps) => {
-  const fId = `bp-glow-${idKey}`;
+const makeSvgFlow = (steps) => {
   const w = 520;
   const h = steps.length > 4 ? 190 : 120;
 
@@ -876,137 +864,176 @@ const makeSvgFlow = (idKey, steps) => {
 };
 
 const BLUEPRINTS = {
+  codelens: {
+    company: 'Project · Python · FastAPI · Vue 3',
+    title: 'CodeLens AST — Codebase Q&A & PR Impact Reviewer',
+    problem: 'Codebase Q&A and PR impact review built with AST parsing and cross-file dependency graphs instead of naive text chunking.',
+    svg: makeSvgFlow([
+      ['Ingest Pipeline', 'Py/JS/TS/TSX'],
+      ['tree-sitter AST', 'SHA-256 index'],
+      ['Call Graph', 'SQLite cross-file'],
+      ['Hybrid Search', 'BM25 + Dense RRF'],
+      ['Q&A / PR Diff', '1–2 hop radius'],
+      ['Benchmark Lab', '~83% fewer tokens'],
+    ]),
+    decisions: [
+      { title: 'Ingestion & hybrid retrieval', text: 'tree-sitter AST parsing and a SQLite cross-file call/import graph paired with identifier-split BM25 + dense vector hybrid search (RRF), SHA-256 incremental re-indexing, and regex secret redaction.' },
+      { title: 'Grounded Q&A & sandboxed PR review', text: 'Grounded Q&A agent and sandboxed git diff PR reviewer with 1–2 hop blast radius, file:line citations, and unsafe pattern checks.' },
+    ],
+    highlights: [
+      'Cut prompt context by ~83% (~725 vs. ~4,334 tokens) in the Benchmark Lab comparing naive chunking vs. AST + Graph.',
+      'Combined SHA-256 incremental re-indexing with regex secret redaction across Python/JS/TS/TSX repositories.',
+      'Added grounded file:line citations, 1–2 hop PR blast radius, and unsafe pattern checks.',
+    ],
+    tech: ['Python', 'FastAPI', 'Vue 3', 'tree-sitter', 'SQLite', 'BM25', 'RRF', 'NumPy', 'Git', 'pytest', 'OpenAI/Gemini Embeddings'],
+  },
+  ragstudio: {
+    company: 'Project · Python · FastAPI · Vue 3',
+    title: 'Multi-Source Corrective RAG Studio',
+    problem: 'Multimodal RAG studio combining document retrieval, read-only SQLite Text-to-SQL, web fallback, streaming, and offline evaluation.',
+    svg: makeSvgFlow([
+      ['Multimodal Input', 'Gemini Vision'],
+      ['8-Node Graph', 'LangGraph router'],
+      ['Docs (BM25+RRF)', 'ChromaDB'],
+      ['Text-to-SQL', 'SELECT-only+retry'],
+      ['2-Tier Flash', '503/429 fallback'],
+      ['SSE + Eval UI', '20.6s → 1.4s'],
+    ]),
+    decisions: [
+      { title: '8-node LangGraph routing + safety', text: 'Routes between Docs (BM25 + RRF), read-only SQLite Text-to-SQL (SELECT-only + retry), and web fallback with prompt-injection delimiters.' },
+      { title: 'Two-tier Gemini Flash routing', text: 'Added SSE node-level streaming, HTTP 503/429 fallback, and routed helper nodes to a lighter Flash model with an offline eval dashboard.' },
+    ],
+    highlights: [
+      'Cut reranker latency 20.6s → 1.4s by routing helper nodes to a lighter Gemini Flash model.',
+      'Cut grader latency 4.3s → 0.8s with offline evaluation dashboard tracking.',
+      'Supported multimodal charts/tables via Gemini Vision and node-level SSE streaming.',
+    ],
+    tech: ['Python', 'FastAPI', 'Vue 3', 'LangGraph', 'Gemini API & Vision', 'ChromaDB', 'SQLite', 'BM25', 'RRF', 'SSE'],
+  },
   dspm: {
-    company: 'Leegality · SDE II · Security',
+    company: 'Leegality · SDE II',
     title: 'DSPM Access Exposure Engine',
-    problem: 'Fintech clients needed clear visibility into over-permissioned database roles, users, and encryption gaps spanning nested schemas, tables, and columns.',
-    svg: makeSvgFlow('dspm', [
-      ['DB Metadata', 'Roles & grants'],
-      ['Analyzer', 'Over-privileged'],
-      ['Column Score', 'Granular risk'],
-      ['Table Score', 'Encryption gap'],
-      ['Schema Roll-up', 'Aggregated'],
+    problem: 'Data Security Posture Management (DSPM) access exposure detection across fintech client databases at schema, table, and column levels.',
+    svg: makeSvgFlow([
+      ['Client DBs', 'Fintech metadata'],
+      ['Permission Scan', 'Roles & users'],
+      ['Column Score', 'Exposure + enc'],
+      ['Table Score', 'In parallel'],
+      ['Schema Roll-up', 'In parallel'],
       ['Posture Score', 'Per database'],
     ]),
     decisions: [
-      { title: 'Bottom-up scoring hierarchy', text: 'Computing scores from column → table → schema → database lets security teams pinpoint exact exposed fields instead of seeing a vague global alert.' },
-      { title: 'Background worker aggregation', text: 'Running scoring and encryption gap roll-ups asynchronously isolates heavy metadata traversal from user-facing API latency.' },
+      { title: 'Multi-level permission analysis', text: 'Analyzes role and user permissions at the schema, table, and column levels to surface over-permissioned access.' },
+      { title: 'Parallel async scoring workers', text: 'Computes access exposure and encryption gap scores in parallel across columns, tables, and schemas, aggregating into a unified posture score per database.' },
     ],
     highlights: [
-      'Built access exposure detection analyzing database permissions at schema, table, and column level across fintech clients.',
-      'Surfaced over-permissioned roles and users for faster remediation.',
-      'Engineered background workers aggregating access exposure and encryption gap scores into a unified posture score per database.',
+      'Engineered access exposure detection across schema, table, and column levels for fintech client databases.',
+      'Designed and built async background workers computing exposure and encryption gap scores in parallel.',
+      'Aggregated scores into a unified posture score per database.',
     ],
-    tech: ['Python', 'PostgreSQL', 'Background Workers', 'DSPM', 'Security Analytics'],
+    tech: ['Python', 'PostgreSQL', 'Async Background Workers', 'DSPM'],
   },
   auth: {
-    company: 'Enpass · Identity & Access',
-    title: 'Enterprise SSO & Passkey Auth',
-    problem: 'Enterprise B2B customers required standards-compliant identity federation and passwordless access controls capable of scaling cleanly across thousands of admin accounts.',
-    svg: makeSvgFlow('auth', [
+    company: 'Enpass Technologies · Backend Developer',
+    title: 'SSO, JWT & Passkey (WebAuthn)',
+    problem: 'Enterprise authentication flows and passwordless login for B2B admins in Enpass Console.',
+    svg: makeSvgFlow([
       ['IdP Providers', 'Okta · Azure · Google'],
-      ['Protocol Verify', 'SAML2 / OAuth 2.0'],
-      ['Passkey Check', 'WebAuthn'],
-      ['JWT Sessions', '5,000+ admins'],
+      ['SSO Protocols', 'SAML2 / OAuth 2.0'],
+      ['Passkey Login', 'WebAuthn'],
+      ['JWT Auth', '5,000+ admins'],
     ]),
     decisions: [
-      { title: 'Unified auth contract across IdPs', text: 'Normalizing Okta, Azure AD, and Google Workspace identity payloads behind a consistent verification layer reduced provider-specific edge cases.' },
-      { title: 'Passwordless WebAuthn + JWT sessions', text: 'Pairing Passkey (WebAuthn) support with JWT session management improved security posture while keeping enterprise admin logins fast and scalable.' },
+      { title: 'Enterprise SSO federation', text: 'Implemented SSO integration across Okta, Azure AD, and Google Workspace with JWT session handling.' },
+      { title: 'Passkey (WebAuthn) support', text: 'Delivered Passkey (WebAuthn) login directly inside Enpass Console.' },
     ],
     highlights: [
-      'Implemented SSO for Okta, Azure AD, and Google Workspace.',
-      'Delivered Passkey (WebAuthn) authentication and JWT-based session management.',
-      'Secured access control for 5,000+ enterprise admins across B2B clients.',
+      'Implemented SSO (Okta, Azure AD, Google Workspace) & JWT for 5,000+ enterprise admins.',
+      'Delivered Passkey (WebAuthn) login in Enpass Console.',
     ],
     tech: ['SSO', 'SAML2', 'OAuth 2.0', 'WebAuthn / Passkey', 'JWT', 'Django', 'DRF'],
   },
   reseller: {
-    company: 'Enpass · 0→1 Product',
-    title: 'B2B Reseller Console',
-    problem: 'Enpass needed a self-serve channel platform enabling regional resellers to onboard corporate clients and allocate enterprise licenses without manual engineering work.',
-    svg: makeSvgFlow('reseller', [
-      ['Reseller API', '10–20 resellers'],
-      ['RBAC Guard', 'Scoped org access'],
-      ['Seat Allocator', 'Atomic locking'],
-      ['Revenue Impact', '$50K+ enabled'],
+    company: 'Enpass Technologies · Backend Developer',
+    title: 'Reseller Console',
+    problem: 'End-to-end Reseller Console supporting corporate resellers distributing Enpass enterprise licenses.',
+    svg: makeSvgFlow([
+      ['Corporate Resellers', '10–20 partners'],
+      ['Reseller Console', 'Designed end-to-end'],
+      ['License Delivery', 'Enterprise B2B'],
+      ['$50K+ Revenue', 'Direct impact'],
     ]),
     decisions: [
-      { title: 'API contracts & relational modeling first', text: 'Designed clear data models and API contracts up front so reseller provisioning, corporate client boundaries, and licensing workflows stayed clean as adoption grew.' },
-      { title: 'Transactional seat integrity', text: 'Used atomic transactions and database-level locking so concurrent license assignments could never over-allocate paid seats.' },
+      { title: 'End-to-end ownership', text: 'Designed and led the Reseller Console end-to-end for 10–20 corporate resellers.' },
+      { title: 'Direct business outcome', text: 'Enabled reseller-driven subscription sales directly contributing $50K+ in revenue.' },
     ],
     highlights: [
-      'Designed and led end-to-end backend development of the Reseller Console.',
-      'Enabled 10–20 resellers to distribute enterprise licenses to corporate clients.',
-      'Directly contributed to $50K+ in subscription revenue through the reseller channel.',
+      'Designed and led the Reseller Console end-to-end for 10–20 corporate resellers.',
+      'Directly drove $50K+ in subscription revenue.',
     ],
-    tech: ['Python', 'Django', 'DRF', 'PostgreSQL', 'JWT', 'REST APIs'],
+    tech: ['Python', 'Django', 'DRF', 'PostgreSQL', 'JWT'],
   },
   migration: {
-    company: 'Enpass · Infrastructure',
-    title: 'Django 2.2 → 4.2 Migration',
-    problem: 'A growing 20+ app Django 2.2 codebase accumulated deprecated APIs, aging third-party libraries, and N+1 bottlenecks straining PostgreSQL under enterprise load.',
-    svg: makeSvgFlow('migration', [
-      ['Audit', 'Silk & Toolbar'],
-      ['EXPLAIN ANALYZE', 'Find N+1 hotspots'],
-      ['DB Tuning', 'Composite indexes'],
-      ['App Refactor', '20+ Django apps'],
-      ['Unit Tests', 'Pytest coverage'],
-      ['Django 4.2 Live', 'Zero downtime'],
+    company: 'Enpass Technologies · Backend Developer',
+    title: 'Django 2.2 → 4.2 & SQL Tuning',
+    problem: 'Upgrading 20+ Django apps and third-party libraries safely while fixing N+1 queries and slow APIs.',
+    svg: makeSvgFlow([
+      ['Audit APIs', 'Silk & Toolbar'],
+      ['EXPLAIN ANALYZE', 'Find N+1 queries'],
+      ['Query Tuning', 'Bulk & indexes'],
+      ['Django 2.2 → 4.2', '20+ apps'],
+      ['Refactor APIs', '3rd-party libs'],
+      ['Zero Downtime', '4–10× fewer SQL'],
     ]),
     decisions: [
-      { title: 'Phased, zero-downtime upgrade', text: 'Resolved breaking changes and deprecated third-party dependencies systematically across 20+ apps with full test coverage so production never went down.' },
-      { title: 'Measure before optimizing', text: 'Every slow endpoint was audited with EXPLAIN ANALYZE, Silk, and Django Debug Toolbar before adding composite indexes, bulk ops, and aggregations.' },
+      { title: 'Zero-downtime migration', text: 'Refactored deprecated APIs and breaking changes across 20+ Django apps and third-party libraries with zero downtime.' },
+      { title: 'EXPLAIN ANALYZE-backed tuning', text: 'Fixed N+1 queries and tuned APIs via bulk ops, PostgreSQL aggregations, and composite indexes.' },
     ],
     highlights: [
-      'Led Django 2.2 to 4.2 migration across 20+ Django apps with zero downtime.',
-      'Eliminated N+1 queries achieving a 4–10× reduction in query count.',
-      'Documented changes and ran structured KT sessions to keep the team aligned.',
+      'Led zero-downtime Django 2.2 → 4.2 migration across 20+ apps and third-party libraries.',
+      'Achieved 4–10× fewer queries via bulk ops, PostgreSQL aggregations, and composite indexes (EXPLAIN ANALYZE).',
     ],
-    tech: ['Django 4.2', 'PostgreSQL', 'Django ORM', 'EXPLAIN ANALYZE', 'Silk', 'Grafana', 'Pytest'],
+    tech: ['Django 4.2', 'PostgreSQL', 'Django ORM', 'EXPLAIN ANALYZE', 'Silk', 'Django Debug Toolbar', 'Grafana', 'pytest'],
   },
   billing: {
-    company: 'Enpass · Integrations',
-    title: 'Billing & CRM Sync Pipeline',
-    problem: 'Sales, marketing, and finance teams lacked unified, automated visibility across B2B subscription events, customer lifecycle state, and revenue metrics.',
-    svg: makeSvgFlow('billing', [
-      ['Paddle Billing', 'B2B subscriptions'],
-      ['Webhook Sync', 'Data pipelines'],
-      ['Core DB', 'Source of truth'],
-      ['CRM Fan-Out', '500+ orgs'],
-      ['ChartMogul', 'Revenue analytics'],
-      ['Sales & Finance', '10K+ records'],
+    company: 'Enpass Technologies · Backend Developer',
+    title: 'Paddle Billing & CRM Syncs',
+    problem: 'Integrating automated B2B billing and keeping CRM and revenue systems synchronized across enterprise clients.',
+    svg: makeSvgFlow([
+      ['Paddle Billing', 'B2B gateway'],
+      ['Sync Pipelines', '500+ clients'],
+      ['CRM Platforms', 'Pipedrive · HubSpot'],
+      ['ChartMogul', '10K+ records'],
     ]),
     decisions: [
-      { title: 'Internal DB as source of truth', text: 'Persisting validated billing and customer events internally before fanning out to Pipedrive, HubSpot, and ChartMogul protected data consistency.' },
-      { title: 'Self-serve Admin tooling', text: 'Overhauled Django Admin with custom filters, column views, and CSV exports so sales and marketing teams could run ops without engineering tickets.' },
+      { title: 'Unified billing & CRM syncs', text: 'Integrated Paddle B2B billing alongside Pipedrive, HubSpot, and ChartMogul syncs.' },
+      { title: 'Scale across financial records', text: 'Synchronized data across 500+ clients and 10,000+ financial records.' },
     ],
     highlights: [
-      'Onboarded Paddle as the B2B payment gateway enabling automated billing workflows.',
-      'Integrated Pipedrive, HubSpot, and ChartMogul across 500+ business clients.',
-      'Synchronized 10,000+ financial records for actionable revenue visibility.',
+      'Integrated Paddle B2B billing.',
+      'Built CRM syncs (Pipedrive, HubSpot, ChartMogul) across 500+ clients & 10,000+ financial records.',
     ],
     tech: ['Paddle', 'Pipedrive', 'HubSpot', 'ChartMogul', 'Celery', 'PostgreSQL'],
   },
   async: {
-    company: 'Enpass · Concurrency',
-    title: 'Async Workflows & Campaigns',
-    problem: 'High-volume targeted email campaigns, periodic jobs, and concurrent state mutations required fault-tolerant background processing and strict data integrity.',
-    svg: makeSvgFlow('async', [
-      ['Mgmt Commands', 'Campaign trigger'],
-      ['Redis / SQS', 'Broker queue'],
-      ['Celery Workers', 'Retry logic'],
-      ['1M+ Users', 'Delivered safely'],
+    company: 'Enpass Technologies · Backend Developer',
+    title: 'Celery Async, Campaigns & Locking',
+    problem: 'Background job orchestration, campaign commands, and concurrent data consistency for 1M+ users.',
+    svg: makeSvgFlow([
+      ['Campaign Cmds', 'Periodic tasks'],
+      ['Celery Workers', 'Retries'],
+      ['DB Locking', 'Atomic tx'],
+      ['1M+ Users', 'Concurrent load'],
     ]),
     decisions: [
-      { title: 'Retries & periodic orchestration', text: 'Isolating long-running workflows into Celery periodic tasks and runtime async jobs with retry logic prevented transient failures from impacting users.' },
-      { title: 'Row-level locking for concurrency', text: 'Applied database-level locking and atomic transactions to eliminate race conditions under heavy concurrent traffic.' },
+      { title: 'Periodic workflows & retries', text: 'Built Celery async workflows including periodic tasks and retries alongside campaign commands.' },
+      { title: 'Concurrency protection', text: 'Applied DB locking and atomic transactions for 1M+ users under concurrent load.' },
     ],
     highlights: [
-      'Built Celery periodic tasks, runtime async functions, and retry logic for 1M+ users.',
-      'Implemented database-level locking and atomic transactions for concurrency safety.',
-      'Powered automated campaign email workflows reaching 1M+ users and 500+ business clients.',
+      'Built Celery async workflows (periodic, retries) and campaign commands.',
+      'Implemented DB locking & atomic transactions for 1M+ users under concurrent load.',
     ],
-    tech: ['Celery', 'Redis', 'AWS SQS', 'PostgreSQL', 'Docker', 'AWS Fargate'],
+    tech: ['Celery', 'Redis', 'AWS SQS', 'PostgreSQL', 'Docker', 'AWS (S3, SQS, Fargate, EC2)'],
   },
 };
 
@@ -1086,7 +1113,7 @@ document.querySelectorAll('[data-kpi-action]').forEach((el) => {
 });
 
 /* ==========================================================================
-   Interactive CLI Shell (With Smooth Typing Animation)
+   Interactive CLI Shell (100% Synced to Attached Resume)
    ========================================================================== */
 const cliOutput = document.getElementById('cli-output');
 const cliForm = document.getElementById('cli-form');
@@ -1098,55 +1125,68 @@ let isTyping = false;
 const CLI_RESPONSES = {
   help: `Available commands:
   whoami               — concise summary
+  projects             — CodeLens AST & Multi-Source Corrective RAG Studio
   experience           — full timeline (flags: --leegality | --enpass)
-  skills               — backend stack & tools
-  cp                   — LeetCode & Codeforces stats
+  skills               — all 7 resume skill categories
+  leetcode             — competitive programming stats
   education            — degree & CGPA
-  contact              — email, phone, profiles
+  contact              — email, phone, links & availability
   sudo hire shubham    — run readiness check
   clear                — clear terminal output`,
-  whoami: `Shubham Kumar Mishra — Backend Software Developer (Delhi, India)
-4+ years building scalable B2B SaaS serving 1M+ users & 500+ enterprise clients.
-Focus: Python, Django, DRF, PostgreSQL optimization, SSO/WebAuthn, billing/CRM, DSPM.`,
-  experience: `[Jun 2026 – Aug 2026] SDE II @ Leegality (Remote)
-  • DSPM access exposure detection (schema/table/column) & posture scoring workers.
+  whoami: `Shubham Kumar Mishra — Backend & GenAI Developer | Python, Django & PostgreSQL
+Delhi, India | Open to Delhi NCR & Remote | shubham409.github.io
+4+ years building B2B SaaS (Enpass 1M+ users, Leegality DSPM) + RAG apps with FastAPI & LangGraph.`,
+  projects: `[1] CodeLens AST — Codebase Q&A & PR Impact Reviewer (Python · FastAPI · Vue 3)
+  • tree-sitter AST + SQLite cross-file call/import graph + BM25/vector RRF + SHA-256 + secret redaction
+  • Grounded Q&A, sandboxed git diff PR reviewer (1–2 hop blast radius, file:line citations)
+  • Benchmark Lab: ~83% less prompt context (~725 vs. ~4,334 tokens)
 
-[Feb 2022 – Apr 2026] Backend Developer @ Enpass Technologies (Delhi, India)
-  • Reseller Console ($50K+ revenue), SSO/Passkey/JWT (5,000+ admins)
-  • Paddle + Pipedrive/HubSpot/ChartMogul (500+ clients, 10,000+ records)
-  • Django 2.2 → 4.2 (20+ apps, 0 downtime), EXPLAIN ANALYZE (4–10× fewer queries)
-  • Celery workflows, DB locking, atomic transactions, campaigns (1M+ users)`,
-  'experience --leegality': `[Jun 2026 – Aug 2026] SDE II @ Leegality (Remote)
-  • Schema/table/column permission analysis for fintech DBs.
-  • Background workers computing exposure & encryption gap posture scores.`,
-  'experience --enpass': `[Feb 2022 – Apr 2026] Backend Developer @ Enpass Technologies (Delhi, India)
-  • Reseller Console (10–20 resellers, $50K+ revenue)
-  • SSO (Okta, Azure AD, Google Workspace), WebAuthn Passkey, JWT (5,000+ admins)
-  • Paddle billing & Pipedrive / HubSpot / ChartMogul CRM sync
-  • Django 2.2 → 4.2 (20+ apps, zero downtime) & N+1 optimization (4–10× fewer queries)
-  • Celery async jobs, DB locking, atomic transactions, Django Admin overhaul`,
-  skills: `Languages   : Python, Java, C++, JavaScript
-Frameworks  : Django, Django REST Framework (DRF), Celery
-Databases   : PostgreSQL, Redis, Django ORM, SQL Optimization
-Security    : SSO (Okta/Azure AD/Google), WebAuthn/Passkey, JWT, SAML2, OAuth 2.0
-Integrations: Paddle, Pipedrive, HubSpot, ChartMogul
-Infra/Tools : Docker, Nginx, Gunicorn, AWS (S3, SQS, Fargate, EC2), Pytest, Silk, Grafana`,
-  cp: `Competitive Programming (920+ problems solved):
-  • LeetCode   : Rating 1600+ | 270+ solved — leetcode.com/u/shubham_409
-  • Codeforces : Rating 1160  | 650+ solved — codeforces.com/profile/shubham_409`,
-  education: `• B.Tech — Computer Science | CGPA: 9.1
-  Dr. Akhilesh Das Gupta Institute of Technology and Management (2018–2022)
-• 12th Standard — Govt. Sarvodaya Boys Sr. Sec. School (2016)`,
-  contact: `Email    : shubhamkmishra409@gmail.com
-Phone    : +91 8810215362
-Location : Delhi, India
-GitHub   : github.com/shubham409
-LinkedIn : linkedin.com/in/shubham409`,
+[2] Multi-Source Corrective RAG Studio (Python · FastAPI · Vue 3)
+  • Gemini Vision multimodal RAG + 8-node LangGraph (Docs BM25/RRF, SELECT-only SQLite, web fallback)
+  • SSE streaming, two-tier Gemini Flash routing (HTTP 503/429 fallback), offline eval dashboard
+  • Reranker latency 20.6s → 1.4s | Grader latency 4.3s → 0.8s`,
+  experience: `[Jun 2026 – Aug 2026] SDE II | Leegality (Remote)
+  • DSPM access exposure detection (schema, table, column) across fintech client DBs.
+  • Parallel async background workers computing exposure & encryption gap posture scores.
+
+[Feb 2022 – Apr 2026] Backend Developer | Enpass Technologies (Delhi, India)
+  • Reseller Console end-to-end (10–20 corporate resellers, $50K+ revenue)
+  • SSO (Okta, Azure AD, Google Workspace) & JWT (5,000+ admins); Passkey (WebAuthn) login
+  • N+1 fixes via bulk ops, aggregations & composite indexes (EXPLAIN ANALYZE) — 4–10× fewer queries
+  • Zero-downtime Django 2.2 → 4.2 migration (20+ apps & third-party libraries)
+  • Paddle billing & CRM syncs (Pipedrive, HubSpot, ChartMogul): 500+ clients, 10,000+ records
+  • Celery async workflows, campaign commands, DB locking & atomic transactions (1M+ users)`,
+  'experience --leegality': `[Jun 2026 – Aug 2026] Software Development Engineer II | Leegality • Remote
+  • Access exposure detection at schema, table, and column levels across fintech client databases.
+  • Async background workers computing exposure & encryption gap scores in parallel into a posture score.`,
+  'experience --enpass': `[Feb 2022 – Apr 2026] Backend Developer | Enpass Technologies • Delhi, India
+  • Reseller Console end-to-end for 10–20 corporate resellers ($50K+ subscription revenue)
+  • SSO (Okta, Azure AD, Google Workspace) & JWT for 5,000+ admins; Passkey (WebAuthn) login
+  • Fixed N+1 queries via bulk ops, PostgreSQL aggregations & composite indexes — 4–10× fewer queries
+  • Zero-downtime Django 2.2 → 4.2 migration across 20+ apps & third-party libraries
+  • Paddle B2B billing + Pipedrive, HubSpot & ChartMogul (500+ clients, 10,000+ records)
+  • Celery async workflows (periodic, retries), campaign commands, DB locking & atomic tx (1M+ users)`,
+  skills: `Languages            : Python, SQL, Java, C++, JavaScript
+Backend & Frameworks : Django, DRF, FastAPI, Celery, LangGraph, Vue 3 (Vite), SSE
+GenAI & Retrieval    : RAG, Hybrid Search (BM25/RRF), tree-sitter AST, Code Graphs, Gemini API/Vision, Text-to-SQL, Prompt Hardening, RAG Eval
+Databases & Storage  : PostgreSQL, SQLite, ChromaDB, Redis, Django ORM, Query Optimization (EXPLAIN ANALYZE)
+Auth & Security      : SSO (Okta, Azure AD, Google Workspace), WebAuthn / Passkey, JWT, SAML2, OAuth 2.0
+Cloud, DevOps & QA   : AWS (S3, SQS, Fargate, EC2), Docker, Docker Compose, Nginx, Gunicorn, Git, pytest, Grafana, Silk, Django Debug Toolbar
+Integrations         : Paddle, Pipedrive, HubSpot, ChartMogul`,
+  leetcode: `LeetCode: Rating 1600+ • 280+ problems solved — leetcode.com/u/shubham_409`,
+  education: `B.Tech in Computer Science | CGPA: 9.3 / 10 (2018 – 2022)
+Dr. Akhilesh Das Gupta Institute of Technology and Management, Delhi`,
+  contact: `Email     : shubhamkmishra409@gmail.com
+Phone     : +91 8810215362
+Portfolio : shubham409.github.io
+GitHub    : github.com/shubham409
+LinkedIn  : linkedin.com/in/shubham409
+Location  : Delhi, India | Open to Delhi NCR & Remote`,
   'sudo hire shubham': `[sudo] verified: ************
-✔ Production track record : 1M+ users, 500+ B2B orgs [OK]
-✔ Query optimization      : 4–10× fewer DB queries [OK]
-✔ Competitive programming : 920+ solved (LC 270+ / CF 650+) [OK]
-✔ Ownership mentality     : end-to-end shipper [OK]
+✔ B2B SaaS backend  : 4+ yrs · Enpass (1M+ users) & Leegality DSPM [OK]
+✔ Query tuning      : 4–10× fewer queries (EXPLAIN ANALYZE) [OK]
+✔ GenAI & RAG       : ~83% fewer tokens · reranker 20.6s → 1.4s [OK]
+✔ LeetCode          : Rating 1600+ · 280+ solved [OK]
 → Reach out: shubhamkmishra409@gmail.com`,
 };
 
@@ -1180,7 +1220,7 @@ const runCli = (raw) => {
     setTimeout(() => {
       out.textContent += (i === 0 ? '' : '\n') + line;
       cliOutput.scrollTop = cliOutput.scrollHeight;
-    }, i * 50);
+    }, i * 48);
   });
 };
 
@@ -1193,9 +1233,9 @@ const typeAndRunCli = (cmd) => {
     cliInput.value += cmd[idx++];
     if (idx >= cmd.length) {
       clearInterval(iv);
-      setTimeout(() => { runCli(cmd); cliInput.value = ''; isTyping = false; }, 90);
+      setTimeout(() => { runCli(cmd); cliInput.value = ''; isTyping = false; }, 85);
     }
-  }, 26);
+  }, 24);
 };
 
 cliForm?.addEventListener('submit', (e) => { e.preventDefault(); runCli(cliInput.value); cliInput.value = ''; });
@@ -1209,7 +1249,7 @@ document.querySelectorAll('.cli-chip').forEach((c) => c.addEventListener('click'
 }));
 
 /* ==========================================================================
-   Ctrl+K Command Palette
+   Ctrl+K Command Palette (Synced to Resume Only)
    ========================================================================== */
 const palette = document.getElementById('cmd-palette');
 const paletteInput = document.getElementById('palette-input');
@@ -1222,30 +1262,31 @@ const copyText = async (val, label) => {
 };
 
 const ACTIONS = [
-  { label: 'Simulate: SSO Login Request Trace', cat: 'Trace', run: () => runKpiAction('trace:sso') },
-  { label: 'Simulate: DSPM Database Posture Scan', cat: 'Trace', run: () => runKpiAction('trace:dspm') },
-  { label: 'Simulate: Paddle → CRM Billing Sync', cat: 'Trace', run: () => runKpiAction('trace:billing') },
-  { label: 'Case Studies & Architecture', cat: 'Jump', run: () => jumpTo('#architecture') },
+  { label: 'Project: CodeLens AST (~83% less context)', cat: 'Project', run: () => openBlueprint('codelens') },
+  { label: 'Project: Multi-Source Corrective RAG Studio', cat: 'Project', run: () => openBlueprint('ragstudio') },
+  { label: 'Jump to Featured Projects', cat: 'Jump', run: () => jumpTo('#projects') },
+  { label: 'Simulate: SSO & Passkey Flow', cat: 'Trace', run: () => runKpiAction('trace:sso') },
+  { label: 'Simulate: DSPM Posture Scan', cat: 'Trace', run: () => runKpiAction('trace:dspm') },
+  { label: 'Simulate: Paddle → CRM Sync', cat: 'Trace', run: () => runKpiAction('trace:billing') },
   { label: 'Lab: N+1 Query Elimination', cat: 'Lab', run: () => openLabScenario('nplus1') },
-  { label: 'Lab: Concurrent License Locking', cat: 'Lab', run: () => openLabScenario('locking') },
-  { label: 'Lab: Async Campaign Queue', cat: 'Lab', run: () => openLabScenario('async') },
-  { label: 'Career Ledger (Experience)', cat: 'Jump', run: () => jumpTo('#experience') },
-  { label: 'Interactive Terminal (CLI)', cat: 'Jump', run: () => { jumpTo('#cli'); setTimeout(() => cliInput?.focus(), 400); } },
-  { label: 'Contact Section', cat: 'Jump', run: () => jumpTo('#contact') },
-  { label: 'Case Study: DSPM Access Exposure Engine', cat: 'Drawer', run: () => openBlueprint('dspm') },
-  { label: 'Case Study: Enterprise SSO & Passkey Auth', cat: 'Drawer', run: () => openBlueprint('auth') },
-  { label: 'Case Study: B2B Reseller Console', cat: 'Drawer', run: () => openBlueprint('reseller') },
-  { label: 'Case Study: Django 2.2 → 4.2 Migration', cat: 'Drawer', run: () => openBlueprint('migration') },
-  { label: 'Case Study: Billing & CRM Sync', cat: 'Drawer', run: () => openBlueprint('billing') },
-  { label: 'Case Study: Async & Campaigns', cat: 'Drawer', run: () => openBlueprint('async') },
-  { label: 'Save Clean Resume PDF', cat: 'Action', run: () => window.print() },
+  { label: 'Lab: DB Locking & Atomic Transactions', cat: 'Lab', run: () => openLabScenario('locking') },
+  { label: 'Lab: Celery Async & Retries', cat: 'Lab', run: () => openLabScenario('async') },
+  { label: 'System: DSPM Access Exposure Engine', cat: 'Drawer', run: () => openBlueprint('dspm') },
+  { label: 'System: SSO, JWT & Passkey (WebAuthn)', cat: 'Drawer', run: () => openBlueprint('auth') },
+  { label: 'System: Reseller Console ($50K+)', cat: 'Drawer', run: () => openBlueprint('reseller') },
+  { label: 'System: Django 2.2 → 4.2 & SQL Tuning', cat: 'Drawer', run: () => openBlueprint('migration') },
+  { label: 'System: Paddle Billing & CRM Syncs', cat: 'Drawer', run: () => openBlueprint('billing') },
+  { label: 'System: Celery Async, Campaigns & Locking', cat: 'Drawer', run: () => openBlueprint('async') },
+  { label: 'Jump to Experience Ledger', cat: 'Jump', run: () => jumpTo('#experience') },
+  { label: 'Jump to Skills & Interactive CLI', cat: 'Jump', run: () => { jumpTo('#cli'); setTimeout(() => cliInput?.focus(), 400); } },
+  { label: 'Jump to Contact', cat: 'Jump', run: () => jumpTo('#contact') },
+  { label: 'Save Resume PDF (Print)', cat: 'Action', run: () => window.print() },
   { label: 'Copy Email (shubhamkmishra409@gmail.com)', cat: 'Action', run: () => copyText('shubhamkmishra409@gmail.com', 'email') },
   { label: 'Copy Phone (+91 8810215362)', cat: 'Action', run: () => copyText('+918810215362', 'phone') },
   { label: 'Toggle Light / Dark Theme', cat: 'Theme', run: toggleTheme },
-  { label: 'Open GitHub', cat: 'Link', run: () => window.open('https://github.com/shubham409', '_blank', 'noopener') },
-  { label: 'Open LinkedIn', cat: 'Link', run: () => window.open('https://linkedin.com/in/shubham409', '_blank', 'noopener') },
-  { label: 'Open LeetCode (270+ solved)', cat: 'Link', run: () => window.open('https://leetcode.com/u/shubham_409', '_blank', 'noopener') },
-  { label: 'Open Codeforces (650+ solved)', cat: 'Link', run: () => window.open('https://codeforces.com/profile/shubham_409', '_blank', 'noopener') },
+  { label: 'Open GitHub (shubham409)', cat: 'Link', run: () => window.open('https://github.com/shubham409', '_blank', 'noopener') },
+  { label: 'Open LinkedIn (shubham409)', cat: 'Link', run: () => window.open('https://linkedin.com/in/shubham409', '_blank', 'noopener') },
+  { label: 'Open LeetCode (1600+ · 280+ solved)', cat: 'Link', run: () => window.open('https://leetcode.com/u/shubham_409', '_blank', 'noopener') },
 ];
 let filtered = [...ACTIONS];
 

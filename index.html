@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shubham Kumar Mishra — Backend Software Developer</title>
+  <title>Shubham Kumar Mishra — Backend &amp; GenAI Developer</title>
   <meta
     name="description"
-    content="Portfolio of Shubham Kumar Mishra — Backend Software Developer with 4+ years building scalable B2B SaaS systems, SSO & Passkey authentication, payment & CRM pipelines, DSPM security engines, and PostgreSQL optimizations serving 1M+ users."
+    content="Portfolio of Shubham Kumar Mishra — Backend &amp; GenAI Developer with 4+ years building B2B SaaS in Python, Django, and PostgreSQL, plus RAG applications with FastAPI and LangGraph."
   />
-  <meta property="og:title" content="Shubham Kumar Mishra — Backend Software Developer" />
+  <meta property="og:title" content="Shubham Kumar Mishra — Backend &amp; GenAI Developer" />
   <meta
     property="og:description"
-    content="Backend engineering portfolio featuring an interactive system topology, 3-scenario performance lab, production architecture blueprints, and interactive CLI."
+    content="Python, Django &amp; PostgreSQL backend developer (Enpass 1M+ users, Leegality DSPM) and builder of CodeLens AST &amp; Multi-Source Corrective RAG Studio."
   />
+  <meta property="og:url" content="https://shubham409.github.io/" />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#070a0e" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070a0e'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2310b981' stroke-opacity='0.5' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='22' fill='%2310b981'%3ESM%3C/text%3E%3C/svg%3E" />
@@ -23,13 +24,11 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=5.1" />
+  <link rel="stylesheet" href="styles.css?v=6.1" />
 </head>
 <body>
-  <!-- Scroll progress indicator -->
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Subtle architectural backdrop -->
   <div class="bg-layer" aria-hidden="true">
     <div class="bg-layer__grid"></div>
     <div class="bg-layer__glow bg-layer__glow--a"></div>
@@ -48,10 +47,11 @@
 
       <nav class="nav-pill" id="primary-nav" aria-label="Primary navigation">
         <span class="nav-glider" id="nav-glider" aria-hidden="true"></span>
-        <a href="#architecture" class="nav__link">Architecture</a>
+        <a href="#projects" class="nav__link">Projects</a>
+        <a href="#architecture" class="nav__link">Systems</a>
         <a href="#lab" class="nav__link">Lab</a>
         <a href="#experience" class="nav__link">Experience</a>
-        <a href="#cli" class="nav__link">Skills &amp; CLI</a>
+        <a href="#cli" class="nav__link">Skills</a>
         <a href="#contact" class="nav__link">Contact</a>
       </nav>
 
@@ -97,7 +97,7 @@
 
   <main class="site-main">
     <!-- ================================================================
-         HERO — Balanced Two-Column Bento + Live Topology Below
+         HERO
          ================================================================ -->
     <section class="hero">
       <div class="container">
@@ -105,25 +105,24 @@
           <div class="hero__copy reveal">
             <div class="status-pill">
               <span class="status-dot" aria-hidden="true"></span>
-              <span>Open to Backend Engineering Roles · Delhi, India</span>
+              <span>Delhi, India · Open to Delhi NCR &amp; Remote</span>
             </div>
 
             <h1 class="hero__title">
-              Backend systems built to
-              <span class="text-accent">scale reliably</span>
-              under real load.
+              Backend &amp; GenAI Developer<br />
+              <span class="text-accent">Python, Django &amp; PostgreSQL.</span>
             </h1>
 
             <p class="hero__desc">
-              I’m <strong>Shubham Kumar Mishra</strong>, a Backend Software Developer with 4+ years at
-              <strong>Enpass Technologies</strong> and <strong>Leegality</strong>. I specialize in
-              enterprise auth (SSO &amp; Passkeys), PostgreSQL query tuning, payment &amp; CRM pipelines,
-              async orchestration, and DSPM security engines.
+              I’m <strong>Shubham Kumar Mishra</strong> — a backend developer with <strong>4+ years</strong> building
+              B2B SaaS in Python, Django, and PostgreSQL. At <strong>Enpass (1M+ users)</strong>, owned authentication,
+              billing, integrations, and the Reseller Console; at <strong>Leegality</strong>, built exposure scoring for
+              a data security (DSPM) product. Also builds <strong>RAG applications</strong> with FastAPI and LangGraph.
             </p>
 
             <div class="hero__actions">
-              <a href="#architecture" class="btn btn--primary">
-                <span>View Case Studies</span>
+              <a href="#projects" class="btn btn--primary">
+                <span>View Projects</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14M13 5l7 7-7 7"></path>
                 </svg>
@@ -149,24 +148,23 @@
                   <polyline points="16 18 22 12 16 6"></polyline>
                   <polyline points="8 6 2 12 8 18"></polyline>
                 </svg>
-                <span>LeetCode · 270+</span>
+                <span>LeetCode · 1600+ · 280+</span>
               </a>
-              <a href="https://codeforces.com/profile/shubham_409" target="_blank" rel="noopener noreferrer" class="social-link">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <rect x="3" y="10" width="4.5" height="10" rx="1.2"></rect>
-                  <rect x="9.75" y="4" width="4.5" height="16" rx="1.2"></rect>
-                  <rect x="16.5" y="13" width="4.5" height="7" rx="1.2"></rect>
+              <a href="https://shubham409.github.io" target="_blank" rel="noopener noreferrer" class="social-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
                 </svg>
-                <span>Codeforces · 650+</span>
+                <span>shubham409.github.io</span>
               </a>
             </div>
           </div>
 
-          <!-- Production Impact Telemetry Dashboard Card -->
-          <div class="telemetry-card spotlight-card reveal" aria-label="Production impact metrics summary">
+          <!-- Verified Impact Snapshot -->
+          <div class="telemetry-card spotlight-card reveal" aria-label="Verified impact snapshot">
             <div class="telemetry-card__head">
               <div>
-                <span class="telemetry-card__kicker">Production Track Record</span>
+                <span class="telemetry-card__kicker">Production &amp; GenAI</span>
                 <strong class="telemetry-card__title">Verified Impact Snapshot</strong>
               </div>
               <span class="status-tag">
@@ -183,7 +181,7 @@
               </button>
               <button type="button" class="kpi" data-kpi-action="bp:billing" title="Open Billing & CRM blueprint">
                 <span class="kpi__value" data-count="500" data-suffix="+">500+</span>
-                <span class="kpi__label">B2B enterprises</span>
+                <span class="kpi__label">B2B clients</span>
                 <span class="kpi__sub">CRM blueprint ↗</span>
               </button>
               <button type="button" class="kpi kpi--accent" data-kpi-action="lab:nplus1" title="See N+1 Query Elimination lab">
@@ -191,20 +189,20 @@
                 <span class="kpi__label">Fewer DB queries</span>
                 <span class="kpi__sub">SQL lab ↗</span>
               </button>
-              <button type="button" class="kpi" data-kpi-action="bp:reseller" title="Open B2B Reseller Console blueprint">
+              <button type="button" class="kpi" data-kpi-action="bp:reseller" title="Open Reseller Console blueprint">
                 <span class="kpi__value">$50K+</span>
-                <span class="kpi__label">Revenue enabled</span>
+                <span class="kpi__label">Revenue driven</span>
                 <span class="kpi__sub">Reseller ↗</span>
               </button>
-              <button type="button" class="kpi" data-kpi-action="trace:sso" title="Trace SSO Login flow">
-                <span class="kpi__value" data-count="5000" data-suffix="+">5,000+</span>
-                <span class="kpi__label">Enterprise admins</span>
-                <span class="kpi__sub">Trace SSO ↗</span>
+              <button type="button" class="kpi" data-kpi-action="bp:codelens" title="Open CodeLens AST blueprint">
+                <span class="kpi__value">~83%</span>
+                <span class="kpi__label">Less RAG context</span>
+                <span class="kpi__sub">CodeLens AST ↗</span>
               </button>
-              <button type="button" class="kpi" data-kpi-action="bp:migration" title="Open Django 2.2 → 4.2 blueprint">
-                <span class="kpi__value" data-count="20" data-suffix="+">20+</span>
-                <span class="kpi__label">Apps migrated</span>
-                <span class="kpi__sub">Upgrade ↗</span>
+              <button type="button" class="kpi" data-kpi-action="bp:ragstudio" title="Open Corrective RAG Studio blueprint">
+                <span class="kpi__value">20.6→1.4s</span>
+                <span class="kpi__label">Reranker latency</span>
+                <span class="kpi__sub">RAG Studio ↗</span>
               </button>
             </div>
 
@@ -212,12 +210,12 @@
               <div class="stack-pills">
                 <span>Python</span>
                 <span>Django</span>
-                <span>DRF</span>
                 <span>PostgreSQL</span>
+                <span>FastAPI</span>
+                <span>LangGraph</span>
                 <span>Celery</span>
-                <span>Redis</span>
               </div>
-              <span class="telemetry-card__cgpa">CGPA 9.1 · 920+ DSA</span>
+              <span class="telemetry-card__cgpa">CGPA 9.3 / 10 · LC 280+</span>
             </div>
           </div>
         </div>
@@ -256,24 +254,19 @@
                 <path id="e-pg-dspm" class="topo-edge" data-from="pg" data-to="dspm" d="M 814 72 L 854 72" />
                 <path id="e-celery-crm" class="topo-edge" data-from="celery" data-to="crm" d="M 814 228 L 854 228" />
                 <path id="e-celery-pg" class="topo-edge" data-from="celery" data-to="pg" d="M 748 196 L 748 106" />
-                <!-- Continuous end-to-end routes (strictly behind opaque cards, zero dead ends) -->
                 <path id="rt-sso-dspm" fill="none" stroke="none" d="M 94 150 L 164 150 C 210 150, 210 88, 248 88 L 388 88 C 420 88, 420 138, 452 138 L 598 138 C 640 138, 640 72, 682 72 L 916 72" />
                 <path id="rt-api-crm" fill="none" stroke="none" d="M 94 150 L 452 150 L 598 162 C 640 162, 640 228, 682 228 L 916 228" />
                 <path id="rt-worker-dspm" fill="none" stroke="none" d="M 748 228 L 748 72 L 916 72" />
               </g>
 
               <g class="topo-packets" id="topo-ambient-packets" aria-hidden="true">
-                <!-- Route 1: Clients -> Auth -> Core -> PostgreSQL -> DSPM (calm, readable speed) -->
                 <circle r="3" fill="#10b981"><animateMotion dur="9s" begin="0s" repeatCount="indefinite"><mpath href="#rt-sso-dspm" /></animateMotion></circle>
                 <circle r="3" fill="#60a5fa"><animateMotion dur="9s" begin="-4.5s" repeatCount="indefinite"><mpath href="#rt-sso-dspm" /></animateMotion></circle>
-                <!-- Route 2: Clients -> Core -> Celery -> Billing & CRM -->
                 <circle r="3" fill="#60a5fa"><animateMotion dur="8.5s" begin="-1.5s" repeatCount="indefinite"><mpath href="#rt-api-crm" /></animateMotion></circle>
                 <circle r="3" fill="#10b981"><animateMotion dur="8.5s" begin="-5.75s" repeatCount="indefinite"><mpath href="#rt-api-crm" /></animateMotion></circle>
-                <!-- Route 3: Celery -> PostgreSQL -> DSPM -->
                 <circle r="2.8" fill="#10b981"><animateMotion dur="6.5s" begin="-1.2s" repeatCount="indefinite"><mpath href="#rt-worker-dspm" /></animateMotion></circle>
               </g>
 
-              <!-- Dynamic trace runner packet layer -->
               <g id="topo-trace-layer" aria-hidden="true"></g>
 
               <g class="topo-node" data-node="clients" tabindex="0" role="button" aria-label="Inspect Enterprise Clients node">
@@ -315,7 +308,7 @@
                 <rect x="854" y="40" width="124" height="64" rx="12" />
                 <text class="tn-k" x="870" y="61">SECURITY</text>
                 <text class="tn-l" x="870" y="81">DSPM Scorer</text>
-                <text class="tn-s" x="870" y="96">Column → Schema</text>
+                <text class="tn-s" x="870" y="96">Parallel 3-tier</text>
               </g>
 
               <g class="topo-node" data-node="crm" tabindex="0" role="button" aria-label="Inspect Billing and CRM node">
@@ -333,12 +326,11 @@
               <strong id="topo-title">Django + DRF Platform (20+ Apps)</strong>
             </div>
             <p id="topo-desc">
-              Migrated 20+ Django apps from 2.2 to 4.2 with zero downtime. Built API contracts, the $50K+ Reseller Console, custom Admin tooling, and atomic transaction guards.
+              Led zero-downtime Django 2.2 → 4.2 migration across 20+ apps and third-party libraries. Owned the $50K+ Reseller Console, SSO/Passkey auth, and concurrent DB locking.
             </p>
             <span class="topo-inspector__metric" id="topo-metric">0 downtime</span>
           </div>
 
-          <!-- Live Step-by-Step Request Trace Strip -->
           <div class="trace-strip" id="trace-strip" hidden>
             <span class="trace-strip__label" id="trace-label">Request Trace</span>
             <div class="trace-steps" id="trace-steps"></div>
@@ -348,7 +340,7 @@
     </section>
 
     <!-- ================================================================
-         HOW I WORK — Evidence-Backed Engineering Principles
+         ENGINEERING PRINCIPLES (Strictly Resume-Grounded)
          ================================================================ -->
     <section class="section section--tight" aria-label="Engineering principles">
       <div class="container">
@@ -356,81 +348,191 @@
           <article class="principle">
             <span class="principle__num">01</span>
             <h3>Measure before optimizing</h3>
-            <p>Profile real bottlenecks using Silk, Django Debug Toolbar, Grafana, and PostgreSQL <code>EXPLAIN ANALYZE</code> — cutting query counts 4–10× instead of guessing.</p>
+            <p>Tune PostgreSQL APIs using bulk ops, aggregations, composite indexes, and <code>EXPLAIN ANALYZE</code> — achieving 4–10× fewer queries, backed by Silk, Debug Toolbar, and Grafana.</p>
           </article>
           <article class="principle">
             <span class="principle__num">02</span>
             <h3>Zero-downtime discipline</h3>
-            <p>Upgrade legacy systems safely — migrated 20+ Django apps (2.2 → 4.2) with backward-compatible refactors, Pytest coverage, and thorough Confluence docs.</p>
+            <p>Led the Django 2.2 → 4.2 migration across 20+ apps and third-party libraries, refactoring deprecated APIs and breaking changes with zero downtime.</p>
           </article>
           <article class="principle">
             <span class="principle__num">03</span>
-            <h3>End-to-end ownership</h3>
-            <p>Own features from relational data modeling and API contracts to B2B launches ($50K+ Reseller Console) and self-serve Admin tooling for ops teams.</p>
+            <h3>Evaluated GenAI systems</h3>
+            <p>Ship RAG workflows with offline eval dashboards, benchmark labs (~83% fewer prompt tokens), prompt-injection delimiters, and two-tier Flash routing cutting reranker latency 20.6s → 1.4s.</p>
           </article>
         </div>
       </div>
     </section>
 
     <!-- ================================================================
-         SELECTED ARCHITECTURE — Asymmetric Bento + Tabbed Drawer
+         PROJECTS — Featured GenAI & Backend Engineering Builds
+         ================================================================ -->
+    <section class="section section--surface" id="projects">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <p class="eyebrow">Featured Projects</p>
+            <h2 class="section__title">RAG, AST &amp; developer tooling builds</h2>
+          </div>
+          <p class="section__lead">
+            End-to-end Python, FastAPI, and Vue 3 applications with measurable retrieval benchmarks and latency optimizations.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: CodeLens AST -->
+          <article class="project-card spotlight-card reveal">
+            <div class="project-card__top">
+              <div class="project-card__badges">
+                <span class="card-pill card-pill--accent">Python · FastAPI · Vue 3</span>
+              </div>
+              <a href="https://github.com/shubham409" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="GitHub profile for CodeLens AST">
+                GitHub ↗
+              </a>
+            </div>
+
+            <h3 class="project-card__title">CodeLens AST — Codebase Q&amp;A &amp; PR Impact Reviewer</h3>
+            <p class="project-card__stack">
+              Stack: tree-sitter, SQLite, BM25, NumPy, Git, pytest, OpenAI/Gemini Embeddings
+            </p>
+
+            <div class="mini-diagram" data-mini-flow="codelens" aria-hidden="true"></div>
+
+            <ul class="bullet-list project-card__bullets">
+              <li>
+                Built a <strong>Python/JS/TS/TSX ingestion pipeline</strong> with <strong>tree-sitter AST parsing</strong> and a <strong>SQLite cross-file call/import graph</strong>, combining identifier-split <strong>BM25 + dense vector hybrid search (RRF)</strong> with <strong>SHA-256 incremental re-indexing</strong> and <strong>regex secret redaction</strong>.
+              </li>
+              <li>
+                Developed a <strong>grounded Q&amp;A agent</strong>, sandboxed <strong>git diff PR reviewer</strong> (1–2 hop blast radius, <code>file:line</code> citations, unsafe pattern checks), and <strong>Benchmark Lab</strong> comparing naive chunking vs. AST + Graph — cutting prompt context by <strong>~83% (~725 vs. ~4,334 tokens)</strong>.
+              </li>
+            </ul>
+
+            <div class="project-card__metrics">
+              <div class="p-metric">
+                <strong>~83%</strong>
+                <span>Prompt context cut</span>
+              </div>
+              <div class="p-metric">
+                <strong>~725 vs 4,334</strong>
+                <span>Tokens (AST vs naive)</span>
+              </div>
+              <div class="p-metric">
+                <strong>1–2 hop</strong>
+                <span>PR blast radius</span>
+              </div>
+            </div>
+
+            <div class="project-card__foot">
+              <button type="button" class="btn btn--sm btn--ghost" data-system="codelens">Inspect Blueprint →</button>
+            </div>
+          </article>
+
+          <!-- Project 2: Multi-Source Corrective RAG Studio -->
+          <article class="project-card spotlight-card reveal">
+            <div class="project-card__top">
+              <div class="project-card__badges">
+                <span class="card-pill card-pill--accent">Python · FastAPI · Vue 3</span>
+              </div>
+              <a href="https://github.com/shubham409" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="GitHub profile for Multi-Source Corrective RAG Studio">
+                GitHub ↗
+              </a>
+            </div>
+
+            <h3 class="project-card__title">Multi-Source Corrective RAG Studio</h3>
+            <p class="project-card__stack">
+              Stack: LangGraph, Gemini API &amp; Vision, ChromaDB, SQLite, BM25, RRF, SSE
+            </p>
+
+            <div class="mini-diagram" data-mini-flow="ragstudio" aria-hidden="true"></div>
+
+            <ul class="bullet-list project-card__bullets">
+              <li>
+                Built a <strong>multimodal RAG app</strong> (<strong>Gemini Vision</strong> charts/tables) with an <strong>8-node LangGraph workflow</strong> routing Docs (BM25 + RRF), read-only SQLite <strong>Text-to-SQL</strong> (<code>SELECT</code>-only + retry), and web fallback with <strong>prompt-injection delimiters</strong>.
+              </li>
+              <li>
+                Added <strong>SSE node-level streaming</strong>, <strong>two-tier Gemini Flash routing</strong> (HTTP 503/429 fallback), and an <strong>offline eval dashboard</strong>; routing helper nodes to a lighter model cut <strong>reranker latency 20.6s → 1.4s</strong> and <strong>grader latency 4.3s → 0.8s</strong>.
+              </li>
+            </ul>
+
+            <div class="project-card__metrics">
+              <div class="p-metric">
+                <strong>20.6s → 1.4s</strong>
+                <span>Reranker latency</span>
+              </div>
+              <div class="p-metric">
+                <strong>4.3s → 0.8s</strong>
+                <span>Grader latency</span>
+              </div>
+              <div class="p-metric">
+                <strong>8-node</strong>
+                <span>LangGraph workflow</span>
+              </div>
+            </div>
+
+            <div class="project-card__foot">
+              <button type="button" class="btn btn--sm btn--ghost" data-system="ragstudio">Inspect Blueprint →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SELECTED PRODUCTION SYSTEMS — Unified 6-Card Grid
          ================================================================ -->
     <section class="section" id="architecture">
       <div class="container">
         <div class="section__head reveal">
           <div>
-            <p class="eyebrow">Selected Production Systems</p>
-            <h2 class="section__title">Architecture case studies</h2>
+            <p class="eyebrow">Production Systems</p>
+            <h2 class="section__title">Work architecture case studies</h2>
           </div>
           <p class="section__lead">
-            Systems shipped in production across Leegality and Enpass Technologies. Open any card to inspect the SVG blueprint, design trade-offs, and impact.
+            Core backend systems built at Leegality and Enpass Technologies. Open any card for the blueprint, key decisions, and verified impact.
           </p>
         </div>
 
         <div class="bento-grid bento-grid--unified">
-          <!-- 1. DSPM Access Exposure Engine -->
           <button type="button" class="bento-card spotlight-card reveal" data-system="dspm">
             <div class="bento-card__head">
-              <span class="card-pill">Leegality · Security Engineering</span>
+              <span class="card-pill">Leegality · SDE II</span>
               <span class="card-arrow" aria-hidden="true">↗</span>
             </div>
             <h3 class="bento-card__title">DSPM Access Exposure Engine</h3>
             <p class="bento-card__desc">
-              Analyzes fintech database permissions at schema, table, and column granularity to surface over-permissioned roles and compute unified posture scores.
+              Analyzes role and user permissions at schema, table, and column levels across fintech client databases, with async workers computing exposure and encryption gap scores in parallel.
             </p>
             <div class="mini-diagram" data-mini-flow="dspm" aria-hidden="true"></div>
             <div class="bento-card__foot">
-              <span>Column → Schema aggregation workers</span>
+              <span>Parallel column → schema scoring</span>
               <span class="foot-cta">Inspect blueprint</span>
             </div>
           </button>
 
-          <!-- 2. Enterprise SSO & Passkey Auth -->
           <button type="button" class="bento-card spotlight-card reveal" data-system="auth">
             <div class="bento-card__head">
-              <span class="card-pill">Enpass · Identity &amp; Access</span>
+              <span class="card-pill">Enpass · Auth &amp; Security</span>
               <span class="card-arrow" aria-hidden="true">↗</span>
             </div>
-            <h3 class="bento-card__title">Enterprise SSO &amp; Passkey Auth</h3>
+            <h3 class="bento-card__title">SSO, JWT &amp; Passkey (WebAuthn)</h3>
             <p class="bento-card__desc">
-              Unified identity pipeline combining Okta, Azure AD, and Google Workspace (SAML2 / OAuth 2.0) with WebAuthn Passkeys and JWT session management.
+              Implemented SSO (Okta, Azure AD, Google Workspace) and JWT for 5,000+ enterprise admins, plus Passkey (WebAuthn) login in Enpass Console.
             </p>
             <div class="mini-diagram" data-mini-flow="auth" aria-hidden="true"></div>
             <div class="bento-card__foot">
-              <span>5,000+ enterprise admins secured</span>
+              <span>5,000+ enterprise admins</span>
               <span class="foot-cta">Inspect blueprint</span>
             </div>
           </button>
 
-          <!-- 3. B2B Reseller Console -->
           <button type="button" class="bento-card spotlight-card reveal" data-system="reseller">
             <div class="bento-card__head">
-              <span class="card-pill">Enpass · 0→1 Product</span>
+              <span class="card-pill">Enpass · End-to-End</span>
               <span class="card-arrow" aria-hidden="true">↗</span>
             </div>
-            <h3 class="bento-card__title">B2B Reseller Console</h3>
+            <h3 class="bento-card__title">Reseller Console</h3>
             <p class="bento-card__desc">
-              End-to-end enterprise licensing portal empowering 10–20 channel resellers to provision and manage corporate accounts safely.
+              Designed and led the Reseller Console end-to-end for 10–20 corporate resellers, directly driving $50K+ in subscription revenue.
             </p>
             <div class="mini-diagram" data-mini-flow="reseller" aria-hidden="true"></div>
             <div class="bento-card__foot">
@@ -439,53 +541,50 @@
             </div>
           </button>
 
-          <!-- 4. Django 2.2 -> 4.2 Upgrade -->
           <button type="button" class="bento-card spotlight-card reveal" data-system="migration">
             <div class="bento-card__head">
-              <span class="card-pill">Enpass · Core Upgrade</span>
+              <span class="card-pill">Enpass · Upgrade &amp; Tuning</span>
               <span class="card-arrow" aria-hidden="true">↗</span>
             </div>
-            <h3 class="bento-card__title">Django 2.2 → 4.2 Migration</h3>
+            <h3 class="bento-card__title">Django 2.2 → 4.2 &amp; SQL Tuning</h3>
             <p class="bento-card__desc">
-              Upgraded 20+ Django apps and dependencies while resolving breaking changes and cutting N+1 query count by 4–10× with zero downtime.
+              Led zero-downtime migration across 20+ apps and third-party libraries, and fixed N+1 queries via bulk ops, aggregations &amp; composite indexes (4–10× fewer queries).
             </p>
             <div class="mini-diagram" data-mini-flow="migration" aria-hidden="true"></div>
             <div class="bento-card__foot">
-              <span>20+ apps · Zero downtime rollout</span>
+              <span>20+ apps · 4–10× fewer queries</span>
               <span class="foot-cta">Inspect blueprint</span>
             </div>
           </button>
 
-          <!-- 5. Billing & CRM Sync -->
           <button type="button" class="bento-card spotlight-card reveal" data-system="billing">
             <div class="bento-card__head">
               <span class="card-pill">Enpass · Integrations</span>
               <span class="card-arrow" aria-hidden="true">↗</span>
             </div>
-            <h3 class="bento-card__title">Billing &amp; CRM Sync</h3>
+            <h3 class="bento-card__title">Paddle Billing &amp; CRM Syncs</h3>
             <p class="bento-card__desc">
-              Paddle B2B payment automation synchronized with Pipedrive, HubSpot, and ChartMogul across enterprise customer accounts.
+              Integrated Paddle B2B billing and CRM syncs (Pipedrive, HubSpot, ChartMogul) across 500+ clients &amp; 10,000+ financial records.
             </p>
             <div class="mini-diagram" data-mini-flow="billing" aria-hidden="true"></div>
             <div class="bento-card__foot">
-              <span>500+ orgs · 10,000+ records</span>
+              <span>500+ clients · 10,000+ records</span>
               <span class="foot-cta">Inspect blueprint</span>
             </div>
           </button>
 
-          <!-- 6. Async & Campaigns -->
           <button type="button" class="bento-card spotlight-card reveal" data-system="async">
             <div class="bento-card__head">
               <span class="card-pill">Enpass · Concurrency</span>
               <span class="card-arrow" aria-hidden="true">↗</span>
             </div>
-            <h3 class="bento-card__title">Async &amp; Campaigns</h3>
+            <h3 class="bento-card__title">Celery Async, Campaigns &amp; Locking</h3>
             <p class="bento-card__desc">
-              Celery periodic tasks, retry logic, DB locking, and atomic transactions powering background jobs and campaigns at scale.
+              Built Celery async workflows (periodic, retries), campaign commands, DB locking &amp; atomic transactions for 1M+ users under concurrent load.
             </p>
             <div class="mini-diagram" data-mini-flow="async" aria-hidden="true"></div>
             <div class="bento-card__foot">
-              <span>1M+ users · Race-condition free</span>
+              <span>1M+ users under concurrent load</span>
               <span class="foot-cta">Inspect blueprint</span>
             </div>
           </button>
@@ -494,22 +593,21 @@
     </section>
 
     <!-- ================================================================
-         3-SCENARIO BACKEND PERFORMANCE LAB
+         3-SCENARIO INTERACTIVE PERFORMANCE LAB
          ================================================================ -->
     <section class="section section--surface" id="lab">
       <div class="container">
         <div class="section__head reveal">
           <div>
             <p class="eyebrow">Interactive Performance Lab</p>
-            <h2 class="section__title">See how I solve real backend problems</h2>
+            <h2 class="section__title">See how backend bottlenecks get fixed</h2>
           </div>
           <p class="section__lead">
-            Pick a scenario and toggle Before vs. After. Each visualization is an illustrative architectural pattern modeled on work verified in production.
+            Pick a scenario and toggle Before vs. After. Diagrams illustrate the architectural patterns behind the verified production outcomes.
           </p>
         </div>
 
         <div class="lab-shell spotlight-card reveal">
-          <!-- Scenario Picker with Sliding Underline Indicator -->
           <div class="lab-scenarios" id="lab-scenarios" role="tablist" aria-label="Backend scenarios">
             <span class="scenario-indicator" id="scenario-indicator" aria-hidden="true"></span>
             <button type="button" class="scenario-tab is-active" role="tab" aria-selected="true" data-scenario="nplus1">
@@ -518,15 +616,14 @@
             </button>
             <button type="button" class="scenario-tab" role="tab" aria-selected="false" data-scenario="locking">
               <span class="scenario-tab__num">02</span>
-              <span>Concurrent License Locking</span>
+              <span>DB Locking &amp; Atomic Tx</span>
             </button>
             <button type="button" class="scenario-tab" role="tab" aria-selected="false" data-scenario="async">
               <span class="scenario-tab__num">03</span>
-              <span>Async Campaign Queue</span>
+              <span>Celery Async &amp; Retries</span>
             </button>
           </div>
 
-          <!-- Before / After Switch with Sliding Pill + Replay -->
           <div class="lab-toolbar">
             <div class="lab-toolbar__left">
               <div class="mode-switch" id="mode-switch" role="group" aria-label="Toggle unoptimized or optimized pattern">
@@ -540,23 +637,22 @@
                   After (Production Fix)
                 </button>
               </div>
-              <button type="button" class="replay-btn" id="lab-replay" title="Replay data flow animation">
+              <button type="button" class="replay-btn" id="lab-replay" title="Replay transition">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
                   <path d="M3 3v5h5"></path>
                 </svg>
-                <span>Replay flow</span>
+                <span>Replay</span>
               </button>
             </div>
-            <span class="lab-note" id="lab-note">Verified in production: 4–10× reduction in query count</span>
+            <span class="lab-note" id="lab-note">EXPLAIN ANALYZE verified: 4–10× fewer queries</span>
           </div>
 
-          <!-- LIVE ANIMATED DATA-FLOW LANE (See packets flow between components!) -->
-          <div class="flow-lane" id="lab-flow-lane" aria-label="Live data flow simulation"></div>
+          <div class="flow-lane" id="lab-flow-lane" aria-label="Illustrative data flow diagram"></div>
 
           <div class="lab-body" id="lab-body">
             <div class="lab-code">
-              <div class="lab-code__caption" id="lab-caption">views.py — unoptimized loop</div>
+              <div class="lab-code__caption" id="lab-caption">views.py — illustrative N+1 loop</div>
               <pre id="lab-code-pre"><code></code></pre>
             </div>
 
@@ -571,7 +667,7 @@
     </section>
 
     <!-- ================================================================
-         EXPERIENCE — Ruled Career Ledger
+         WORK EXPERIENCE — Exact Resume Points Only
          ================================================================ -->
     <section class="section" id="experience">
       <div class="container">
@@ -581,15 +677,15 @@
             <h2 class="section__title">Career ledger</h2>
           </div>
           <p class="section__lead">
-            High-ownership backend engineering across security-focused fintech SaaS and enterprise password management.
+            Every role, date, and metric matches the resume verbatim.
           </p>
         </div>
 
         <div class="ledger">
           <article class="ledger__row reveal">
             <div class="ledger__meta">
-              <span class="ledger__period">Jun 2026 — Aug 2026</span>
-              <span class="ledger__sub">2+ months · Remote</span>
+              <span class="ledger__period">Jun 2026 – Aug 2026</span>
+              <span class="ledger__sub">Remote</span>
               <div class="ledger__tags">
                 <span class="card-pill">DSPM</span>
                 <span class="card-pill">Fintech</span>
@@ -600,10 +696,10 @@
               <p class="ledger__company">Leegality</p>
               <ul class="bullet-list">
                 <li>
-                  Built <strong>access exposure detection</strong> for a Data Security Posture Management (DSPM) product, analyzing permissions at the <strong>schema, table, and column level</strong> across fintech clients’ databases to surface over-permissioned roles and users.
+                  Engineered <strong>access exposure detection</strong> for a DSPM product, analyzing role and user permissions at the <strong>schema, table, and column levels</strong> across fintech client databases to surface over-permissioned access.
                 </li>
                 <li>
-                  Built <strong>background workers</strong> that compute access exposure and encryption gap scores at each level (column, table, schema) and aggregate them into a single posture score per database.
+                  Designed and built <strong>async background workers</strong> that compute access exposure and encryption gap scores <strong>in parallel</strong> across columns, tables, and schemas, aggregating them into a unified posture score per database.
                 </li>
               </ul>
             </div>
@@ -611,8 +707,8 @@
 
           <article class="ledger__row reveal">
             <div class="ledger__meta">
-              <span class="ledger__period">Feb 2022 — Apr 2026</span>
-              <span class="ledger__sub">4+ years · Delhi, India</span>
+              <span class="ledger__period">Feb 2022 – Apr 2026</span>
+              <span class="ledger__sub">Delhi, India</span>
               <div class="ledger__tags">
                 <span class="card-pill">B2B SaaS</span>
                 <span class="card-pill">1M+ Users</span>
@@ -624,28 +720,21 @@
 
               <div class="filter-head">
                 <div class="filter-bar" role="group" aria-label="Filter Enpass achievements">
-                  <button type="button" class="filter-chip is-active" data-filter="all">All (12)</button>
-                  <button type="button" class="filter-chip" data-filter="architecture">Architecture</button>
-                  <button type="button" class="filter-chip" data-filter="auth">Auth &amp; Security</button>
-                  <button type="button" class="filter-chip" data-filter="integrations">Billing &amp; CRM</button>
-                  <button type="button" class="filter-chip" data-filter="performance">Performance &amp; Async</button>
+                  <button type="button" class="filter-chip is-active" data-filter="all">All (6)</button>
+                  <button type="button" class="filter-chip" data-filter="product-auth">Product &amp; Auth</button>
+                  <button type="button" class="filter-chip" data-filter="perf">Performance &amp; Migration</button>
+                  <button type="button" class="filter-chip" data-filter="billing-async">Billing &amp; Async</button>
                 </div>
-                <span class="filter-count" id="filter-count">Showing 12 of 12</span>
+                <span class="filter-count" id="filter-count">Showing 6 of 6</span>
               </div>
 
               <ul class="bullet-list" id="enpass-list">
-                <li data-category="architecture">Designed and led end-to-end development of the <strong>Reseller Console</strong> supporting 10–20 resellers to distribute Enpass enterprise licenses to corporate clients — directly contributing to <strong>$50K+ in subscription revenue</strong>.</li>
-                <li data-category="auth">Implemented authentication flows including <strong>SSO (Okta, Azure AD, Google Workspace)</strong>, <strong>Passkey (WebAuthn)</strong>, and JWT-based session management — delivering secure, scalable access control for <strong>5,000+ enterprise admins</strong>.</li>
-                <li data-category="integrations">Onboarded <strong>Paddle</strong> as the B2B payment gateway, enabling automated billing workflows and subscription management for enterprise customers.</li>
-                <li data-category="integrations">Designed CRM integrations with <strong>Pipedrive, HubSpot, and ChartMogul</strong> — synchronizing data across <strong>500+ business clients</strong> and <strong>10,000+ financial records</strong> for actionable visibility into customer activity and revenue trends.</li>
-                <li data-category="performance">Led the <strong>Django 2.2 to 4.2 migration</strong> across <strong>20+ Django apps</strong> and third-party libraries, resolving breaking changes and refactoring deprecated classes and functions with <strong>zero downtime</strong>.</li>
-                <li data-category="performance">Identified and resolved <strong>N+1 query problems</strong>, optimizing APIs and admin endpoints using bulk operations, PostgreSQL aggregation functions, and composite indexes — verified with <strong>EXPLAIN ANALYZE</strong> for a <strong>4–10× reduction</strong> in query count.</li>
-                <li data-category="performance">Built and maintained <strong>Celery-based async workflows</strong> including periodic tasks, runtime async functions, and retry logic powering background operations across <strong>1M+ users</strong>.</li>
-                <li data-category="performance">Implemented <strong>database-level locking and atomic transactions</strong> to eliminate race conditions and guarantee data consistency under concurrent load.</li>
-                <li data-category="architecture">Built management commands powering automated campaign email workflows at scale — reaching <strong>1M+ users</strong> and <strong>500+ business clients</strong> across targeted campaigns.</li>
-                <li data-category="architecture">Designed backend architecture including <strong>API contracts, relational data models, and data flow pipelines</strong> to ensure consistency, scalability, and seamless external integrations.</li>
-                <li data-category="architecture">Overhauled <strong>Django Admin</strong> with custom filters, column views, and CSV export actions — purpose-built for sales and marketing to run data operations without engineering intervention.</li>
-                <li data-category="architecture">Maintained high code quality through unit test coverage, performance bottleneck profiling, structured KT sessions, and thorough API documentation in <strong>Confluence</strong>.</li>
+                <li data-category="product-auth">Designed and led the <strong>Reseller Console</strong> end-to-end for <strong>10–20 corporate resellers</strong>, directly driving <strong>$50K+ in subscription revenue</strong>.</li>
+                <li data-category="product-auth">Implemented <strong>SSO (Okta, Azure AD, Google Workspace) &amp; JWT</strong> for <strong>5,000+ enterprise admins</strong>; <strong>Passkey (WebAuthn)</strong> login in Enpass Console.</li>
+                <li data-category="perf">Fixed <strong>N+1 queries</strong> and tuned APIs via bulk ops, PostgreSQL aggregations &amp; composite indexes (<code>EXPLAIN ANALYZE</code>) — <strong>4–10× fewer queries</strong>.</li>
+                <li data-category="perf">Led zero-downtime <strong>Django 2.2 → 4.2 migration</strong> across <strong>20+ apps</strong> and third-party libraries, refactoring deprecated APIs and breaking changes.</li>
+                <li data-category="billing-async">Integrated <strong>Paddle</strong> B2B billing and <strong>CRM syncs (Pipedrive, HubSpot, ChartMogul)</strong> across <strong>500+ clients &amp; 10,000+ financial records</strong>.</li>
+                <li data-category="billing-async">Built <strong>Celery async workflows</strong> (periodic, retries), campaign commands, <strong>DB locking &amp; atomic transactions</strong> for <strong>1M+ users</strong> under concurrent load.</li>
               </ul>
             </div>
           </article>
@@ -654,52 +743,106 @@
     </section>
 
     <!-- ================================================================
-         SKILLS MATRIX, INTERACTIVE CLI & CREDENTIALS
+         TECHNICAL SKILLS (7 Resume Categories), CLI & CREDENTIALS
          ================================================================ -->
     <section class="section section--surface" id="cli">
       <div class="container">
         <div class="section__head reveal">
           <div>
-            <p class="eyebrow">Technical Stack &amp; Shell</p>
-            <h2 class="section__title">Skills, credentials &amp; interactive CLI</h2>
+            <p class="eyebrow">Technical Skills &amp; Shell</p>
+            <h2 class="section__title">Skills, education &amp; interactive CLI</h2>
           </div>
           <p class="section__lead">
-            Scan the full stack matrix below or query my profile directly from the terminal — try <code>help</code> or <code>sudo hire shubham</code>.
+            Exact 7 skill categories from the resume — click highlighted tags to jump straight to the matching project, lab, or blueprint.
           </p>
         </div>
 
         <div class="stack-grid reveal">
           <div class="stack-card">
             <h3>Languages</h3>
-            <div class="tag-group"><span class="tag tag--accent">Python</span><span class="tag">Java</span><span class="tag">C++</span><span class="tag">JavaScript</span></div>
+            <div class="tag-group">
+              <span class="tag tag--accent">Python</span>
+              <button type="button" class="tag tag--accent tag--link" data-kpi-action="lab:nplus1">SQL ↗</button>
+              <span class="tag">Java</span>
+              <span class="tag">C++</span>
+              <span class="tag">JavaScript</span>
+            </div>
           </div>
+
           <div class="stack-card">
-            <h3>Frameworks &amp; Async</h3>
-            <div class="tag-group"><button type="button" class="tag tag--accent tag--link" data-kpi-action="bp:migration">Django ↗</button><button type="button" class="tag tag--accent tag--link" data-kpi-action="bp:reseller">DRF ↗</button><button type="button" class="tag tag--link" data-kpi-action="lab:async">Celery ↗</button><button type="button" class="tag tag--link" data-kpi-action="lab:async">Redis ↗</button><button type="button" class="tag tag--link" data-kpi-action="bp:async">AWS SQS ↗</button></div>
+            <h3>Backend &amp; Frameworks</h3>
+            <div class="tag-group">
+              <button type="button" class="tag tag--accent tag--link" data-kpi-action="bp:migration">Django ↗</button>
+              <button type="button" class="tag tag--accent tag--link" data-kpi-action="bp:reseller">DRF ↗</button>
+              <button type="button" class="tag tag--accent tag--link" data-kpi-action="bp:codelens">FastAPI ↗</button>
+              <button type="button" class="tag tag--link" data-kpi-action="lab:async">Celery ↗</button>
+              <button type="button" class="tag tag--link" data-kpi-action="bp:ragstudio">LangGraph ↗</button>
+              <span class="tag">Vue 3 (Vite)</span>
+              <button type="button" class="tag tag--link" data-kpi-action="bp:ragstudio">SSE ↗</button>
+            </div>
           </div>
+
           <div class="stack-card">
-            <h3>Databases &amp; Tuning</h3>
-            <div class="tag-group"><button type="button" class="tag tag--accent tag--link" data-kpi-action="lab:nplus1">PostgreSQL ↗</button><span class="tag">Redis</span><button type="button" class="tag tag--link" data-kpi-action="lab:locking">Django ORM ↗</button><button type="button" class="tag tag--link" data-kpi-action="lab:nplus1">SQL Optimization ↗</button></div>
+            <h3>GenAI &amp; Retrieval</h3>
+            <div class="tag-group">
+              <button type="button" class="tag tag--accent tag--link" data-kpi-action="bp:ragstudio">RAG ↗</button>
+              <button type="button" class="tag tag--link" data-kpi-action="bp:codelens">Hybrid Search (BM25/RRF) ↗</button>
+              <button type="button" class="tag tag--link" data-kpi-action="bp:codelens">tree-sitter AST ↗</button>
+              <button type="button" class="tag tag--link" data-kpi-action="bp:codelens">Code Graphs ↗</button>
+              <span class="tag">Gemini API/Vision</span>
+              <span class="tag">Text-to-SQL</span>
+              <span class="tag">Prompt Hardening</span>
+              <span class="tag">RAG Eval</span>
+            </div>
           </div>
+
+          <div class="stack-card">
+            <h3>Databases &amp; Storage</h3>
+            <div class="tag-group">
+              <button type="button" class="tag tag--accent tag--link" data-kpi-action="lab:nplus1">PostgreSQL ↗</button>
+              <button type="button" class="tag tag--link" data-kpi-action="bp:codelens">SQLite ↗</button>
+              <button type="button" class="tag tag--link" data-kpi-action="bp:ragstudio">ChromaDB ↗</button>
+              <button type="button" class="tag tag--link" data-kpi-action="lab:async">Redis ↗</button>
+              <button type="button" class="tag tag--link" data-kpi-action="lab:locking">Django ORM ↗</button>
+              <button type="button" class="tag tag--link" data-kpi-action="lab:nplus1">EXPLAIN ANALYZE ↗</button>
+            </div>
+          </div>
+
           <div class="stack-card">
             <h3>Auth &amp; Security</h3>
-            <div class="tag-group"><button type="button" class="tag tag--accent tag--link" data-kpi-action="trace:sso">SSO (Okta / Azure / Google) ↗</button><button type="button" class="tag tag--link" data-kpi-action="bp:auth">WebAuthn / Passkey ↗</button><button type="button" class="tag tag--link" data-kpi-action="bp:auth">JWT ↗</button><span class="tag">SAML2</span><span class="tag">OAuth 2.0</span></div>
+            <div class="tag-group">
+              <button type="button" class="tag tag--accent tag--link" data-kpi-action="trace:sso">SSO (Okta, Azure AD, Google) ↗</button>
+              <button type="button" class="tag tag--link" data-kpi-action="bp:auth">WebAuthn / Passkey ↗</button>
+              <button type="button" class="tag tag--link" data-kpi-action="bp:auth">JWT ↗</button>
+              <span class="tag">SAML2</span>
+              <span class="tag">OAuth 2.0</span>
+            </div>
           </div>
+
           <div class="stack-card">
-            <h3>Billing &amp; CRM</h3>
-            <div class="tag-group"><button type="button" class="tag tag--link" data-kpi-action="trace:billing">Paddle ↗</button><button type="button" class="tag tag--link" data-kpi-action="bp:billing">Pipedrive ↗</button><button type="button" class="tag tag--link" data-kpi-action="bp:billing">HubSpot ↗</button><button type="button" class="tag tag--link" data-kpi-action="bp:billing">ChartMogul ↗</button></div>
+            <h3>Cloud, DevOps &amp; Quality</h3>
+            <div class="tag-group">
+              <span class="tag">AWS (S3, SQS, Fargate, EC2)</span>
+              <span class="tag">Docker</span>
+              <span class="tag">Docker Compose</span>
+              <span class="tag">Nginx</span>
+              <span class="tag">Gunicorn</span>
+              <span class="tag">Git</span>
+              <span class="tag">pytest</span>
+              <span class="tag">Grafana</span>
+              <button type="button" class="tag tag--link" data-kpi-action="lab:nplus1">Silk ↗</button>
+              <button type="button" class="tag tag--link" data-kpi-action="lab:nplus1">Django Debug Toolbar ↗</button>
+            </div>
           </div>
-          <div class="stack-card">
-            <h3>DevOps &amp; Cloud</h3>
-            <div class="tag-group"><span class="tag">Docker</span><span class="tag">Compose</span><span class="tag">Nginx</span><span class="tag">Gunicorn</span><span class="tag">AWS (S3, SQS, Fargate, EC2)</span><span class="tag">Git</span></div>
-          </div>
-          <div class="stack-card">
-            <h3>Testing &amp; Profiling</h3>
-            <div class="tag-group"><span class="tag">Pytest</span><span class="tag">Unit Testing</span><button type="button" class="tag tag--link" data-kpi-action="lab:nplus1">Silk ↗</button><button type="button" class="tag tag--link" data-kpi-action="lab:nplus1">Debug Toolbar ↗</button><span class="tag">Grafana</span></div>
-          </div>
-          <div class="stack-card">
-            <h3>API &amp; Docs</h3>
-            <div class="tag-group"><span class="tag">Postman</span><span class="tag">Confluence</span></div>
+
+          <div class="stack-card stack-card--wide">
+            <h3>Integrations</h3>
+            <div class="tag-group">
+              <button type="button" class="tag tag--accent tag--link" data-kpi-action="trace:billing">Paddle ↗</button>
+              <button type="button" class="tag tag--link" data-kpi-action="bp:billing">Pipedrive ↗</button>
+              <button type="button" class="tag tag--link" data-kpi-action="bp:billing">HubSpot ↗</button>
+              <button type="button" class="tag tag--link" data-kpi-action="bp:billing">ChartMogul ↗</button>
+            </div>
           </div>
         </div>
 
@@ -707,12 +850,13 @@
         <div class="cli-shell reveal">
           <div class="cli-shell__chrome">
             <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-            <span class="cli-shell__title">shubham.dev — interactive shell</span>
+            <span class="cli-shell__title">shubham409.github.io — interactive shell</span>
             <div class="cli-presets">
               <button type="button" class="cli-chip" data-cmd="whoami">whoami</button>
+              <button type="button" class="cli-chip" data-cmd="projects">projects</button>
               <button type="button" class="cli-chip" data-cmd="experience">experience</button>
               <button type="button" class="cli-chip" data-cmd="skills">skills</button>
-              <button type="button" class="cli-chip" data-cmd="cp">cp</button>
+              <button type="button" class="cli-chip" data-cmd="leetcode">leetcode</button>
               <button type="button" class="cli-chip" data-cmd="sudo hire shubham">sudo hire</button>
               <button type="button" class="cli-chip" data-cmd="clear">clear</button>
             </div>
@@ -722,46 +866,38 @@
           </div>
           <form class="cli-shell__input-row" id="cli-form" autocomplete="off">
             <span class="cli-prompt" aria-hidden="true">visitor@shubham.dev:~$</span>
-            <input type="text" id="cli-input" aria-label="Terminal command" placeholder="help, experience --enpass, cp, contact..." spellcheck="false" />
+            <input type="text" id="cli-input" aria-label="Terminal command" placeholder="help, projects, experience --enpass, leetcode, contact..." spellcheck="false" />
           </form>
         </div>
 
-        <!-- CP & Education -->
+        <!-- Education & Competitive Programming (Exact Resume Items Only) -->
         <div class="cred-grid reveal">
           <div class="cred-card spotlight-card">
             <div class="cred-card__head">
-              <h3>Competitive Programming</h3>
-              <span class="card-pill card-pill--accent">920+ solved</span>
+              <h3>Education</h3>
+              <span class="card-pill card-pill--accent">CGPA 9.3 / 10</span>
             </div>
-            <a href="https://leetcode.com/u/shubham_409" target="_blank" rel="noopener noreferrer" class="cred-row cred-row--bar">
-              <div class="cred-row__top">
-                <div><strong>LeetCode</strong><span>leetcode.com/u/shubham_409</span></div>
-                <div class="cred-row__right"><strong>1600+ Rating</strong><span>270+ solved</span></div>
+            <div class="cred-row cred-row--static">
+              <div>
+                <strong>B.Tech in Computer Science</strong>
+                <span>Dr. Akhilesh Das Gupta Institute of Technology and Management, Delhi</span>
               </div>
-              <div class="cp-track" aria-hidden="true"><span class="cp-fill cp-fill--em" style="width:78%"></span></div>
-            </a>
-            <a href="https://codeforces.com/profile/shubham_409" target="_blank" rel="noopener noreferrer" class="cred-row cred-row--bar">
-              <div class="cred-row__top">
-                <div><strong>Codeforces</strong><span>codeforces.com/profile/shubham_409</span></div>
-                <div class="cred-row__right"><strong>1160 Rating</strong><span>650+ solved</span></div>
-              </div>
-              <div class="cp-track" aria-hidden="true"><span class="cp-fill cp-fill--sky" style="width:86%"></span></div>
-            </a>
+              <span class="cred-year">2018 – 2022</span>
+            </div>
           </div>
 
           <div class="cred-card spotlight-card">
             <div class="cred-card__head">
-              <h3>Education</h3>
-              <span class="card-pill card-pill--accent">CGPA 9.1</span>
+              <h3>Competitive Programming</h3>
+              <span class="card-pill card-pill--accent">Rating 1600+</span>
             </div>
-            <div class="cred-row cred-row--static">
-              <div><strong>B.Tech — Computer Science</strong><span>Dr. Akhilesh Das Gupta Institute of Technology and Management</span></div>
-              <span class="cred-year">2018–2022</span>
-            </div>
-            <div class="cred-row cred-row--static">
-              <div><strong>12th Standard</strong><span>Govt. Sarvodaya Boys Sr. Sec. School</span></div>
-              <span class="cred-year">2016</span>
-            </div>
+            <a href="https://leetcode.com/u/shubham_409" target="_blank" rel="noopener noreferrer" class="cred-row cred-row--bar">
+              <div class="cred-row__top">
+                <div><strong>LeetCode</strong><span>leetcode.com/u/shubham_409</span></div>
+                <div class="cred-row__right"><strong>Rating 1600+</strong><span>280+ problems solved</span></div>
+              </div>
+              <div class="cp-track" aria-hidden="true"><span class="cp-fill cp-fill--em" style="width:82%"></span></div>
+            </a>
           </div>
         </div>
       </div>
@@ -777,7 +913,7 @@
             <p class="eyebrow">Contact</p>
             <h2 class="section__title">Let’s build something reliable together</h2>
             <p class="contact-sub">
-              Looking for backend engineering roles where I can contribute to scalable B2B SaaS systems, clean API architecture, and high-throughput databases.
+              Backend &amp; GenAI Developer based in Delhi, India — open to Delhi NCR &amp; Remote roles.
             </p>
 
             <div class="contact-list">
@@ -797,8 +933,14 @@
               </div>
               <div class="contact-item">
                 <div>
+                  <span class="contact-item__label">Portfolio</span>
+                  <a href="https://shubham409.github.io" target="_blank" rel="noopener noreferrer" class="contact-item__val">shubham409.github.io</a>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div>
                   <span class="contact-item__label">Location</span>
-                  <span class="contact-item__val">Delhi, India · Open to Remote &amp; Hybrid</span>
+                  <span class="contact-item__val">Delhi, India · Open to Delhi NCR &amp; Remote</span>
                 </div>
               </div>
             </div>
@@ -815,7 +957,7 @@
             </div>
             <div class="form-field">
               <label for="sender-subject">Subject</label>
-              <input type="text" id="sender-subject" placeholder="Backend Engineering Role" required />
+              <input type="text" id="sender-subject" placeholder="Backend / GenAI Role" required />
             </div>
             <div class="form-field">
               <label for="sender-message">Message</label>
@@ -833,50 +975,72 @@
 
   <footer class="footer">
     <div class="container footer__inner">
-      <p class="footer__copy">© <span id="year">2026</span> Shubham Kumar Mishra · Backend Software Developer</p>
+      <p class="footer__copy">© <span id="year">2026</span> Shubham Kumar Mishra · Backend &amp; GenAI Developer</p>
       <div class="footer__links">
         <a href="https://github.com/shubham409" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://linkedin.com/in/shubham409" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://leetcode.com/u/shubham_409" target="_blank" rel="noopener noreferrer">LeetCode</a>
-        <a href="https://codeforces.com/profile/shubham_409" target="_blank" rel="noopener noreferrer">Codeforces</a>
+        <a href="https://shubham409.github.io" target="_blank" rel="noopener noreferrer">shubham409.github.io</a>
         <a href="#top">Back to top ↑</a>
       </div>
     </div>
   </footer>
 
   <!-- ================================================================
-       DEDICATED ATS-FRIENDLY PRINT RESUME (Visible only when printing)
+       ATS-FRIENDLY PRINT RESUME (100% Mirror of Attached Resume)
        ================================================================ -->
   <section class="print-resume" aria-hidden="true">
     <h1>Shubham Kumar Mishra</h1>
-    <p class="pr-sub">Backend Software Developer · shubhamkmishra409@gmail.com · +91 8810215362 · Delhi, India · linkedin.com/in/shubham409 · github.com/shubham409</p>
-    <p class="pr-summary">Backend developer with 4+ years of experience building scalable B2B SaaS products at Enpass Technologies and Leegality. Specialized in authentication flows, payment integrations, PostgreSQL optimization, and backend architecture serving 1M+ users and 500+ enterprise businesses.</p>
+    <p class="pr-sub">Backend &amp; GenAI Developer | Python, Django &amp; PostgreSQL</p>
+    <p class="pr-sub">shubhamkmishra409@gmail.com | +91 8810215362 | linkedin.com/in/shubham409 | github.com/shubham409 | shubham409.github.io | Delhi, India | Open to Delhi NCR &amp; Remote</p>
+    <p class="pr-summary">Backend developer with 4+ years building B2B SaaS in Python, Django, and PostgreSQL. At Enpass (1M+ users), owned authentication, billing, integrations, and the Reseller Console; at Leegality, built exposure scoring for a data security (DSPM) product. Also builds RAG applications with FastAPI and LangGraph.</p>
 
     <h2>Work Experience</h2>
-    <h3>Software Development Engineer II | Leegality <span>Jun 2026 – Aug 2026 · Remote</span></h3>
+    <h3>Software Development Engineer II | Leegality <span>Jun 2026 – Aug 2026 • Remote</span></h3>
     <ul>
-      <li>Built access exposure detection for a DSPM product analyzing permissions at the schema, table, and column level across fintech clients' databases.</li>
-      <li>Built background workers computing access exposure and encryption gap scores at each level and aggregating them into a single posture score per database.</li>
+      <li>Engineered access exposure detection for a DSPM product, analyzing role and user permissions at the schema, table, and column levels across fintech client databases to surface over-permissioned access.</li>
+      <li>Designed and built async background workers that compute access exposure and encryption gap scores in parallel across columns, tables, and schemas, aggregating them into a unified posture score per database.</li>
     </ul>
 
-    <h3>Backend Developer | Enpass Technologies <span>Feb 2022 – Apr 2026 · Delhi, India</span></h3>
+    <h3>Backend Developer | Enpass Technologies <span>Feb 2022 – Apr 2026 • Delhi, India</span></h3>
     <ul>
-      <li>Designed and led end-to-end development of the Reseller Console (10–20 resellers), directly contributing to $50K+ in subscription revenue.</li>
-      <li>Implemented SSO (Okta, Azure AD, Google Workspace), Passkey (WebAuthn), and JWT session management for 5,000+ enterprise admins.</li>
-      <li>Onboarded Paddle for automated B2B billing; integrated Pipedrive, HubSpot, and ChartMogul across 500+ business clients and 10,000+ financial records.</li>
-      <li>Led Django 2.2 to 4.2 migration across 20+ apps with zero downtime; resolved N+1 queries with EXPLAIN ANALYZE achieving 4–10× query reduction.</li>
-      <li>Built Celery async workflows, database-level locking/atomic transactions, campaign email commands (1M+ users), and custom Django Admin tooling.</li>
+      <li>Designed and led the Reseller Console end-to-end for 10–20 corporate resellers, directly driving $50K+ in subscription revenue.</li>
+      <li>Implemented SSO (Okta, Azure AD, Google Workspace) &amp; JWT for 5,000+ enterprise admins; Passkey (WebAuthn) login in Enpass Console.</li>
+      <li>Fixed N+1 queries and tuned APIs via bulk ops, PostgreSQL aggregations &amp; composite indexes (EXPLAIN ANALYZE) — 4–10× fewer queries.</li>
+      <li>Led zero-downtime Django 2.2 → 4.2 migration across 20+ apps and third-party libraries, refactoring deprecated APIs and breaking changes.</li>
+      <li>Integrated Paddle B2B billing and CRM syncs (Pipedrive, HubSpot, ChartMogul) across 500+ clients &amp; 10,000+ financial records.</li>
+      <li>Built Celery async workflows (periodic, retries), campaign commands, DB locking &amp; atomic transactions for 1M+ users under concurrent load.</li>
     </ul>
 
-    <h2>Education</h2>
-    <p><strong>B.Tech — Computer Science | CGPA: 9.1</strong> · Dr. Akhilesh Das Gupta Institute of Technology and Management (2018 – 2022)</p>
-    <p><strong>12th Standard</strong> · Govt. Sarvodaya Boys Sr. Sec. School (2016)</p>
+    <h2>Projects</h2>
+    <h3>CodeLens AST — Codebase Q&amp;A &amp; PR Impact Reviewer <span>Python • FastAPI • Vue 3</span></h3>
+    <p>Stack: tree-sitter, SQLite, BM25, NumPy, Git, pytest, OpenAI/Gemini Embeddings</p>
+    <ul>
+      <li>Built a Python/JS/TS/TSX ingestion pipeline with tree-sitter AST parsing and a SQLite cross-file call/import graph, combining identifier-split BM25 + dense vector hybrid search (RRF) with SHA-256 incremental re-indexing and regex secret redaction.</li>
+      <li>Developed a grounded Q&amp;A agent, sandboxed git diff PR reviewer (1–2 hop blast radius, file:line citations, unsafe pattern checks), and Benchmark Lab comparing naive chunking vs. AST + Graph — cutting prompt context by ~83% (~725 vs. ~4,334 tokens).</li>
+    </ul>
+
+    <h3>Multi-Source Corrective RAG Studio <span>Python • FastAPI • Vue 3</span></h3>
+    <p>Stack: LangGraph, Gemini API &amp; Vision, ChromaDB, SQLite, BM25, RRF, SSE</p>
+    <ul>
+      <li>Built a multimodal RAG app (Gemini Vision charts/tables) with an 8-node LangGraph workflow routing Docs (BM25 + RRF), read-only SQLite Text-to-SQL (SELECT-only + retry), and web fallback with prompt-injection delimiters.</li>
+      <li>Added SSE node-level streaming, two-tier Gemini Flash routing (HTTP 503/429 fallback), and an offline eval dashboard; routing helper nodes to a lighter model cut reranker latency 20.6s → 1.4s and grader latency 4.3s → 0.8s.</li>
+    </ul>
 
     <h2>Technical Skills</h2>
-    <p><strong>Languages:</strong> Python, Java, C++, JavaScript · <strong>Frameworks:</strong> Django, DRF, Celery · <strong>Databases:</strong> PostgreSQL, Redis · <strong>Auth:</strong> SSO (Okta/Azure AD/Google Workspace), WebAuthn/Passkey, JWT, SAML2, OAuth 2.0 · <strong>Integrations:</strong> Paddle, Pipedrive, HubSpot, ChartMogul · <strong>DevOps:</strong> Docker, Nginx, Gunicorn, AWS (S3, SQS, Fargate, EC2), Git · <strong>Testing/Profiling:</strong> Pytest, Silk, Django Debug Toolbar, Grafana, Postman, Confluence</p>
+    <p><strong>Languages:</strong> Python, SQL, Java, C++, JavaScript</p>
+    <p><strong>Backend &amp; Frameworks:</strong> Django, Django REST Framework (DRF), FastAPI, Celery, LangGraph, Vue 3 (Vite), SSE</p>
+    <p><strong>GenAI &amp; Retrieval:</strong> RAG, Hybrid Search (BM25/RRF), tree-sitter AST, Code Graphs, Gemini API/Vision, Text-to-SQL, Prompt Hardening, RAG Eval</p>
+    <p><strong>Databases &amp; Storage:</strong> PostgreSQL, SQLite, ChromaDB, Redis, Django ORM, Query Optimization (EXPLAIN ANALYZE)</p>
+    <p><strong>Auth &amp; Security:</strong> SSO (Okta, Azure AD, Google Workspace), WebAuthn / Passkey, JWT, SAML2, OAuth 2.0</p>
+    <p><strong>Cloud, DevOps &amp; Quality:</strong> AWS (S3, SQS, Fargate, EC2), Docker, Docker Compose, Nginx, Gunicorn, Git, pytest, Grafana, Silk, Django Debug Toolbar</p>
+    <p><strong>Integrations:</strong> Paddle, Pipedrive, HubSpot, ChartMogul</p>
+
+    <h2>Education</h2>
+    <p><strong>B.Tech in Computer Science | CGPA: 9.3 / 10</strong> · Dr. Akhilesh Das Gupta Institute of Technology and Management, Delhi (2018 – 2022)</p>
 
     <h2>Competitive Programming</h2>
-    <p>LeetCode: Rating 1600+ · 270+ solved (leetcode.com/u/shubham_409) &nbsp;|&nbsp; Codeforces: Rating 1160 · 650+ solved (codeforces.com/profile/shubham_409)</p>
+    <p>LeetCode: Rating 1600+ • 280+ problems solved — leetcode.com/u/shubham_409</p>
   </section>
 
   <!-- ================================================================
@@ -906,17 +1070,17 @@
 
       <div class="drawer__body">
         <div class="drawer-pane" data-dpane="overview">
-          <h4>Problem</h4>
+          <h4>Summary</h4>
           <p id="drawer-problem"></p>
           <h4>Architecture Blueprint</h4>
           <div class="drawer-svg-box" id="drawer-svg"></div>
         </div>
         <div class="drawer-pane" data-dpane="decisions" hidden>
-          <h4>Engineering Decisions &amp; Trade-offs</h4>
+          <h4>Technical Highlights</h4>
           <div class="decision-list" id="drawer-decisions"></div>
         </div>
         <div class="drawer-pane" data-dpane="impact" hidden>
-          <h4>Production Impact</h4>
+          <h4>Resume-Verified Outcomes</h4>
           <ul class="bullet-list" id="drawer-highlights"></ul>
           <h4>Technologies Used</h4>
           <div class="tag-group" id="drawer-tech"></div>
@@ -936,22 +1100,21 @@
           <circle cx="11" cy="11" r="7"></circle>
           <path d="m20 20-3.5-3.5"></path>
         </svg>
-        <input type="text" id="palette-input" placeholder="Jump to section, open case study, run lab scenario, toggle theme..." autocomplete="off" />
+        <input type="text" id="palette-input" placeholder="Jump to projects, systems, lab, resume PDF, toggle theme..." autocomplete="off" />
         <kbd>ESC</kbd>
       </div>
       <ul class="palette__list" id="palette-list" role="listbox"></ul>
     </div>
   </div>
 
-  <!-- Subtle Exploration Tracker Pill -->
-  <button type="button" class="explore-pill" id="explore-pill" aria-label="Exploration progress" title="Explore blueprints, labs & traces">
+  <button type="button" class="explore-pill" id="explore-pill" aria-label="Exploration progress" title="Explore projects, systems, labs & traces">
     <span class="explore-pill__bar" id="explore-pill-bar" aria-hidden="true"></span>
     <span class="explore-pill__dot" aria-hidden="true"></span>
-    <span id="explore-pill-text">Explored 0 / 12 interactions</span>
+    <span id="explore-pill-text">Explored 0 / 14 interactions</span>
   </button>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js?v=5.1"></script>
+  <script src="script.js?v=6.1"></script>
 </body>
 </html>

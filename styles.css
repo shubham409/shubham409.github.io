@@ -976,7 +976,7 @@ a.contact-item__val:hover { color: var(--accent-hi); }
 .form-field input:focus, .form-field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .form-actions { display: grid; grid-template-columns: 1fr auto; gap: 0.65rem; }
 
-.footer { border-top: 1px solid var(--border); padding: 1.65rem 0; }
+.footer { border-top: 1px solid var(--border); padding: 1.65rem 0 3.75rem; }
 .footer__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .footer__copy { font-size: 0.84rem; color: var(--text-3); }
 .footer__links { display: flex; gap: 1.25rem; font-size: 0.84rem; font-weight: 600; color: var(--text-2); flex-wrap: wrap; }
@@ -1537,29 +1537,34 @@ a.contact-item__val:hover { color: var(--accent-hi); }
 .cp-fill--em { background: linear-gradient(90deg, var(--accent), #34d399); }
 .cp-fill--sky { background: linear-gradient(90deg, var(--sky), #34d399); }
 
-/* Subtle Bottom-Left Exploration Progress Pill */
+/* Subtle Centered-Bottom Exploration Progress Pill (zero title overlap) */
 .explore-pill {
   position: fixed;
-  bottom: 1.25rem;
-  left: 1.25rem;
+  bottom: 0.9rem;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 90;
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0.48rem 0.9rem;
+  gap: 0.5rem;
+  padding: 0.4rem 0.85rem;
   border-radius: var(--r-pill);
   border: 1px solid var(--border-hi);
-  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   color: var(--text-2);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 600;
   box-shadow: var(--shadow-sm);
   overflow: hidden;
-  transition: all var(--tr);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform var(--tr), border-color var(--tr), color var(--tr);
 }
-.explore-pill:hover { border-color: var(--accent-line); color: var(--text); transform: translateY(-1px); }
+.explore-pill.is-visible { opacity: 1; pointer-events: auto; }
+.explore-pill:hover { border-color: var(--accent-line); color: var(--text); transform: translateX(-50%) translateY(-1px); }
 .explore-pill.is-complete {
   border-color: var(--accent);
   background: var(--accent-soft);
@@ -1584,4 +1589,144 @@ a.contact-item__val:hover { color: var(--accent-hi); }
 @media (max-width: 760px) {
   .bento-grid, .bento-grid--unified { grid-template-columns: 1fr; }
   .explore-pill { display: none; }
+}
+
+/* ==========================================================================
+   VERSION 6 — Projects Section & Exact 7-Category Skills Layout
+   ========================================================================== */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.15rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.6rem;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--border-hi);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--tr), transform var(--tr);
+}
+
+.project-card:hover {
+  border-color: var(--accent-line);
+  transform: translateY(-2px);
+}
+
+.project-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.project-link {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent-hi);
+  padding: 0.28rem 0.68rem;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--accent-line);
+  background: var(--accent-soft);
+  transition: all var(--tr);
+}
+
+.project-link:hover {
+  background: var(--accent);
+  color: #041b13;
+}
+
+[data-theme='light'] .project-link:hover {
+  color: #ffffff;
+}
+
+.project-card__title {
+  font-size: 1.24rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  margin-bottom: 0.4rem;
+}
+
+.project-card__stack {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-3);
+  margin-bottom: 1rem;
+}
+
+.project-card__bullets {
+  margin-bottom: 1.25rem;
+  gap: 0.65rem;
+}
+
+.project-card__bullets li {
+  font-size: 0.9rem;
+}
+
+.project-card__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  margin-top: auto;
+  margin-bottom: 1.15rem;
+}
+
+.p-metric {
+  padding: 0.68rem 0.75rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-alt);
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.p-metric strong {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--accent-hi);
+  font-variant-numeric: tabular-nums;
+}
+
+.p-metric span {
+  font-size: 0.72rem;
+  color: var(--text-3);
+}
+
+.project-card__foot {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.stack-card--wide {
+  grid-column: span 2;
+}
+
+/* Also ensure new project links appear nicely in print */
+@media (max-width: 1040px) {
+  .projects-grid { grid-template-columns: 1fr; }
+  .stack-card--wide { grid-column: span 1; }
+}
+
+@media (max-width: 560px) {
+  .project-card__metrics { grid-template-columns: 1fr; }
+}
+
+/* Compact nav spacing so 6 links fit cleanly in pill */
+.nav__link {
+  padding: 0.36rem 0.66rem;
+}
+
+/* Ensure CodeLens / RAG long KPI fits neatly */
+.kpi__value {
+  font-size: clamp(1.18rem, 1.8vw, 1.48rem);
 }
